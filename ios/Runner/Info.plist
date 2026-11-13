@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>Hardware</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>hardware</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(FLUTTER_BUILD_NAME)</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+	<key>UIMainStoryboardFile</key>
+	<string>Main</string>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+	<key>UIApplicationSupportsIndirectInputEvents</key>
+	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Se usa la cámara para mostrar la vista previa y capturar fotos o video en la demo de cámara.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Se usa el micrófono para grabar y reproducir audio en la demo de audio.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Se usa la ubicación mientras la app está abierta para mostrar coordenadas y el nombre de la red Wi-Fi.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Se usa Face ID para demostrar la autenticación biométrica del dispositivo.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Se usa Bluetooth para buscar y conectarse a dispositivos cercanos en la demo BLE.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>Se usa Bluetooth para buscar y conectarse a dispositivos cercanos en la demo BLE.</string>
+	<key>NFCReaderUsageDescription</key>
+	<string>Se usa NFC para leer etiquetas cercanas en la demo de NFC.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>Se usan los sensores de movimiento para mostrar acelerómetro y giroscopio en tiempo real.</string>
+</dict>
+</plist>

@@ -1,0 +1,1228 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Configurar dependencias y plataformas": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435914930
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435922542
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794439194421
+      }
+    ],
+    "1.2 Crear estructura de capas y modelos de dominio": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435915061
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794439196683
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440679450
+      }
+    ],
+    "2.1 Implementar validadores y normalizadores": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435915180
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440683053
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440747374
+      }
+    ],
+    "2.3 Implementar reductor de punteros y tasa de refresco": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435915260
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440683119
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440748988
+      }
+    ],
+    "2.5 Implementar reglas de decisión": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435915334
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440683837
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440749321
+      }
+    ],
+    "3.1 Implementar `PlatformSelector`, `SupportMatrix` y `AvailabilityResolver`": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435915402
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440849762
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440952524
+      }
+    ],
+    "4.1 Implementar `UiRateLimiter`": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435915480
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440684324
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440748190
+      }
+    ],
+    "4.3 Implementar `SecureLogger`": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435915554
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440684861
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440746870
+      }
+    ],
+    "4.5 Implementar `guard` y `guardStream`": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435915621
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440755935
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440846070
+      }
+    ],
+    "5.1 Definir las interfaces abstractas de los Servicio_Hardware": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435915687
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440756669
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440845421
+      }
+    ],
+    "6.1 Implementar `PermissionGateway` real y mock": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435915764
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440849890
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440951690
+      }
+    ],
+    "6.3 Implementar el flujo de permisos Just-In-Time en presentación": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435915828
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440956016
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794441333790
+      }
+    ],
+    "7. Checkpoint - Verificar el núcleo": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435915919
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794447664576
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794447692504
+      }
+    ],
+    "8.1 Implementar `RealBiometricService` y `MockBiometricService`": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435915975
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440956812
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794441334609
+      }
+    ],
+    "8.3 Implementar `BiometricBloc`": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435916029
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794441338090
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794441499716
+      }
+    ],
+    "8.5 Crear la vista de la demo de biometría": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435916084
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794441503502
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794441651859
+      }
+    ],
+    "9.1 Implementar `RealAccelerometerService` y `MockAccelerometerService`": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435916141
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440957603
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794441333019
+      }
+    ],
+    "9.2 Implementar `AccelerometerBloc`": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435916196
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794441338846
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794441499832
+      }
+    ],
+    "9.4 Crear la vista y el `Indicador_Acelerometro`": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435916255
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794441504514
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794441651064
+      }
+    ],
+    "10.1 Implementar `RealGpsService`, `MockGpsService`, `HttpIpLocationService` y mock": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435916310
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440958265
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794441331916
+      }
+    ],
+    "10.2 Implementar `GpsBloc`": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435916364
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794441339436
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794441500648
+      }
+    ],
+    "10.4 Crear la vista de GPS": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435916418
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794441505132
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794441650283
+      }
+    ],
+    "11. Checkpoint - Verificar demos prioritarias": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435916475
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794447696670
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794447699386
+      }
+    ],
+    "12.1 Implementar `HardwareRegistry` y `service_locator`": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435916526
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794442722759
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794442869734
+      }
+    ],
+    "12.2 Implementar `LifecycleCoordinator` y `PausableSubscription`": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435916584
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440850490
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440950873
+      }
+    ],
+    "13.1 Implementar tema estándar y de alto contraste": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435916651
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440757187
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440844596
+      }
+    ],
+    "13.3 Crear `DemoScaffold`": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435916720
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440851323
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440953351
+      }
+    ],
+    "13.4 Implementar `HomePage`, `HomeBloc`, `HardwareCard`, `app.dart`, rutas con `go_router` y `main.dart`": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435916779
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794443003428
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794445583945
+      }
+    ],
+    "14.1 Implementar la demo de cámara": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435916837
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794441655785
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794442186321
+      }
+    ],
+    "14.2 Implementar demos de giroscopio, magnetómetro, barómetro, luz y proximidad": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435916905
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794441656518
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794442186426
+      }
+    ],
+    "14.3 Implementar demos de multi-touch y refresco de pantalla": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435916964
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794441657344
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794442188985
+      }
+    ],
+    "14.4 Implementar demos de conectividad (red, BLE, NFC)": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435917039
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794441658091
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794442189073
+      }
+    ],
+    "14.5 Implementar la demo de audio": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435917119
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794441658853
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794442189129
+      }
+    ],
+    "14.6 Implementar la demo de háptica": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435917179
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794442190025
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794442362631
+      }
+    ],
+    "14.7 Implementar demos de batería, almacenamiento y periféricos de entrada": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435917234
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794442190748
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794442363447
+      }
+    ],
+    "14.8 Conectar el `LifecycleCoordinator` con las demos de sensores, GPS, cámara y audio": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435917310
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794442369054
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794442717864
+      }
+    ],
+    "15.1 Implementar el canal de información del dispositivo con Pigeon": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435917367
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794442191594
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794442364292
+      }
+    ],
+    "15.2 Implementar el `EventChannel` `hardware/ticker`": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435917430
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794442369946
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794442719772
+      }
+    ],
+    "15.3 Implementar el módulo FFI de Fibonacci": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435917485
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794442192778
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794442365294
+      }
+    ],
+    "15.4 Implementar la Vista_Nativa de Platform Views": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435917547
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794442723511
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794442870948
+      }
+    ],
+    "15.7 Crear las vistas de Platform Channels, FFI y Platform Views": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435917615
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794442873382
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794443000632
+      }
+    ],
+    "16.1 Implementar `TheoryPage` y su contenido": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435917685
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794442193175
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794442366108
+      }
+    ],
+    "16.3 Implementar `PermissionsDebugPage` y la acción \"Borrar datos de la demo\"": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435917747
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794442370660
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794442718988
+      }
+    ],
+    "17.1 Aplicar semántica, foco y teclado en todas las pantallas": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435917804
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794445587124
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794446167341
+      }
+    ],
+    "18.1 Declarar permisos en plataformas": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435917901
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794445588129
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794446166540
+      }
+    ],
+    "18.2 Crear infraestructura de pruebas de aislamiento y arquitectura": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435917965
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794446170076
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794447661623
+      }
+    ],
+    "18.3 Crear flujo de CI para compilar las seis plataformas": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435918034
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794446170858
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794447660922
+      }
+    ],
+    "19. Checkpoint final - Verificar todo el sistema": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794435918099
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794447702062
+      },
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794447704628
+      }
+    ],
+    "1. Configuración del proyecto y modelos base": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440679540
+      }
+    ],
+    "2. Reglas puras de dominio": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440749391
+      }
+    ],
+    "5. Interfaces de dominio": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440845499
+      }
+    ],
+    "4. Utilidades de núcleo": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440846178
+      }
+    ],
+    "3. Detección de plataforma y disponibilidad": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794440952601
+      }
+    ],
+    "6. Gestor de permisos": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794441333837
+      }
+    ],
+    "10. Demo de GPS con fallback": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794441650351
+      }
+    ],
+    "9. Demo de acelerómetro": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794441651133
+      }
+    ],
+    "8. Demo de biometría": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794441651931
+      }
+    ],
+    "14. Demos restantes de hardware": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794442717921
+      }
+    ],
+    "16. Sección teórica, depuración y borrado de datos": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794442719044
+      }
+    ],
+    "12. Inyección de dependencias y ciclo de vida": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794442869816
+      }
+    ],
+    "15. Integración nativa": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794443000707
+      }
+    ],
+    "13. Interfaz base de la aplicación": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794445584053
+      }
+    ],
+    "17. Accesibilidad y navegación por teclado": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794446167424
+      }
+    ],
+    "18. Configuración de plataforma y pruebas transversales": [
+      {
+        "executionId": "12c3968c-098b-4a6a-bca7-6a1393ebc0a3",
+        "chatSessionId": "sess_152c7b89-684e-4831-8d9f-016a1c4d6f87",
+        "timestamp": 1794447661685
+      }
+    ],
+    "2.2 Escribir pruebas de propiedades de las reglas numéricas y de validación": [
+      {
+        "executionId": "e91fb457-d6df-4908-9b04-803664534760",
+        "chatSessionId": "sess_28e635ad-7aa3-48e4-89be-03e82206eed5",
+        "timestamp": 1794447756583
+      },
+      {
+        "executionId": "e91fb457-d6df-4908-9b04-803664534760",
+        "chatSessionId": "sess_28e635ad-7aa3-48e4-89be-03e82206eed5",
+        "timestamp": 1794447823494
+      }
+    ],
+    "2.4 Escribir pruebas de propiedades de punteros y refresco": [
+      {
+        "executionId": "f71a3577-d705-4ad0-851a-ac6e8a2fec2c",
+        "chatSessionId": "sess_b2bd2aa0-30fa-47d5-b190-9fd83b116422",
+        "timestamp": 1794447842607
+      },
+      {
+        "executionId": "f71a3577-d705-4ad0-851a-ac6e8a2fec2c",
+        "chatSessionId": "sess_b2bd2aa0-30fa-47d5-b190-9fd83b116422",
+        "timestamp": 1794447887657
+      }
+    ],
+    "2.6 Escribir pruebas de propiedades de las reglas de decisión": [
+      {
+        "executionId": "8f0bdd06-bdcb-483b-baef-939d82391ed4",
+        "chatSessionId": "sess_c525c08b-f782-4933-bc63-34c334034c46",
+        "timestamp": 1794447908533
+      },
+      {
+        "executionId": "8f0bdd06-bdcb-483b-baef-939d82391ed4",
+        "chatSessionId": "sess_c525c08b-f782-4933-bc63-34c334034c46",
+        "timestamp": 1794447977385
+      }
+    ],
+    "3.2 Escribir pruebas de la matriz, el selector y el resolvedor": [
+      {
+        "executionId": "b1c7b13b-9e27-4a45-8570-ade24992941d",
+        "chatSessionId": "sess_490e7fe8-c511-4eeb-aa57-0f87b3a44484",
+        "timestamp": 1794448002522
+      },
+      {
+        "executionId": "b1c7b13b-9e27-4a45-8570-ade24992941d",
+        "chatSessionId": "sess_490e7fe8-c511-4eeb-aa57-0f87b3a44484",
+        "timestamp": 1794448079740
+      }
+    ],
+    "4.2 Escribir prueba de propiedad del limitador": [
+      {
+        "executionId": "807778ad-509d-4413-9e56-69b795442070",
+        "chatSessionId": "sess_5a99365c-d05e-466a-ad7f-736ac1419964",
+        "timestamp": 1794448102021
+      },
+      {
+        "executionId": "807778ad-509d-4413-9e56-69b795442070",
+        "chatSessionId": "sess_5a99365c-d05e-466a-ad7f-736ac1419964",
+        "timestamp": 1794448136014
+      }
+    ],
+    "4.6 Escribir prueba de propiedad de `guard`": [
+      {
+        "executionId": "745a6167-158c-4a8b-a254-c05f0eace3c8",
+        "chatSessionId": "sess_f3b9932b-b26d-4540-8ce7-32d7a5c71573",
+        "timestamp": 1794448187252
+      },
+      {
+        "executionId": "745a6167-158c-4a8b-a254-c05f0eace3c8",
+        "chatSessionId": "sess_f3b9932b-b26d-4540-8ce7-32d7a5c71573",
+        "timestamp": 1794448238095
+      }
+    ],
+    "4.4 Escribir prueba de propiedad del registro seguro": [
+      {
+        "executionId": "1b5868a0-4c94-468d-bf5b-575251e28a13",
+        "chatSessionId": "sess_d90bd0a8-57e3-4375-980f-19def59159e9",
+        "timestamp": 1794448272779
+      },
+      {
+        "executionId": "1b5868a0-4c94-468d-bf5b-575251e28a13",
+        "chatSessionId": "sess_d90bd0a8-57e3-4375-980f-19def59159e9",
+        "timestamp": 1794448330156
+      }
+    ],
+    "6.2 Escribir pruebas del gestor de permisos": [
+      {
+        "executionId": "868ddb9b-175a-4657-9b9f-1442135240f3",
+        "chatSessionId": "sess_c6168490-d151-4103-b24a-96a21a874bd4",
+        "timestamp": 1794448362332
+      },
+      {
+        "executionId": "868ddb9b-175a-4657-9b9f-1442135240f3",
+        "chatSessionId": "sess_c6168490-d151-4103-b24a-96a21a874bd4",
+        "timestamp": 1794448478850
+      }
+    ],
+    "8.2 Escribir prueba de propiedad del mapeo de errores biométricos": [
+      {
+        "executionId": "d39a6bfd-0d85-49e6-a9e1-dac71f0aba48",
+        "chatSessionId": "sess_cd99fda3-c09c-4aa8-bacc-dd21521678d3",
+        "timestamp": 1794448516529
+      },
+      {
+        "executionId": "d39a6bfd-0d85-49e6-a9e1-dac71f0aba48",
+        "chatSessionId": "sess_cd99fda3-c09c-4aa8-bacc-dd21521678d3",
+        "timestamp": 1794448674836
+      }
+    ],
+    "8.4 Escribir pruebas de `BiometricBloc`": [
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794448764315
+      },
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794448967900
+      },
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794449850266
+      }
+    ],
+    "9.3 Escribir pruebas de `AccelerometerBloc`": [
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794448764383
+      },
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794448969938
+      },
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794449851050
+      }
+    ],
+    "10.3 Escribir pruebas de `GpsBloc`": [
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794448764466
+      },
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794448970020
+      },
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794449852106
+      }
+    ],
+    "12.3 Escribir prueba de propiedad del ciclo de vida": [
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794448764531
+      },
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794448883915
+      },
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794448965425
+      }
+    ],
+    "13.2 Escribir prueba de propiedad de contraste": [
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794448764603
+      },
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794448769234
+      },
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794448880492
+      }
+    ],
+    "13.5 Escribir pruebas de widget del Menu_Principal": [
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794448764664
+      },
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794450706536
+      },
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794450896051
+      }
+    ],
+    "14.9 Escribir pruebas de ejemplo de los Bloc de las demos restantes": [
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794448764746
+      },
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794449858632
+      },
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794450704316
+      }
+    ],
+    "15.5 Escribir prueba de propiedad de ida y vuelta de `DeviceInfo`": [
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794448764815
+      },
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794449859759
+      },
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794450702420
+      }
+    ],
+    "15.6 Escribir prueba de propiedad de Fibonacci": [
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794448764890
+      },
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794449860002
+      },
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794450703715
+      }
+    ],
+    "16.2 Escribir prueba de propiedad del contenido teórico": [
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794448764953
+      },
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794449861820
+      },
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794450703233
+      }
+    ],
+    "17.2 Escribir pruebas de widget de accesibilidad": [
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794448765019
+      },
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794450898468
+      },
+      {
+        "executionId": "00e8ef51-3ff6-48fc-8c3e-474ceeeb945f",
+        "chatSessionId": "sess_5eb7cf85-5074-4457-a0c1-9314653c7ab2",
+        "timestamp": 1794451973511
+      }
+    ]
+  }
+}

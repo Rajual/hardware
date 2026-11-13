@@ -1,0 +1,67 @@
+import 'package:flutter/material.dart';
+
+import '../../../../core/theme/app_theme.dart';
+
+/// Plugin federado del proyecto con sus paquetes de plataforma (Req. 11.12).
+class FederatedPlugin {
+  const FederatedPlugin(this.name, this.platformPackages);
+  final String name;
+  final List<String> platformPackages;
+}
+
+const List<FederatedPlugin> kFederatedPlugins = [
+  FederatedPlugin('geolocator', [
+    'geolocator_platform_interface',
+    'geolocator_android',
+    'geolocator_apple',
+    'geolocator_web',
+  ]),
+  FederatedPlugin('connectivity_plus', [
+    'connectivity_plus_platform_interface',
+    'implementaciones por plataforma incluidas en el paquete',
+  ]),
+];
+
+abstract final class FederatedPluginsStrings {
+  static const String title = 'Plugins federados del proyecto';
+  static const String intro =
+      'Cada plugin se compone de una interfaz de plataforma y una '
+      'implementación por plataforma.';
+}
+
+class FederatedPluginsCard extends StatelessWidget {
+  const FederatedPluginsCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    return Card(
+      key: const Key('federated_plugins_card'),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(FederatedPluginsStrings.title, style: textTheme.titleMedium),
+            const Text(
+              FederatedPluginsStrings.intro,
+              style: TextStyle(fontSize: kMinFontSize),
+            ),
+            for (final p in kFederatedPlugins) ...[
+              const SizedBox(height: 8),
+              Text(
+                p.name,
+                style: const TextStyle(
+                  fontSize: kMinFontSize,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              for (final pkg in p.platformPackages)
+                Text('• $pkg', style: const TextStyle(fontSize: kMinFontSize)),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}

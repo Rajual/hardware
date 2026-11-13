@@ -1,0 +1,17 @@
+{
+  "feature_name": "hardware-real-only",
+  "workflow": "refactor-feature",
+  "spec_level": "full",
+  "status": "approved_for_execution",
+  "checkpoints": {
+    "initial_spec": {
+      "status": "approved",
+      "presented_as": "review.md",
+      "approved_at": "human_turn_1",
+      "decision": "Sí, procede con el plan completo tal cual"
+    }
+  },
+  "completed_steps": [],
+  "phase_results": {},
+  "notes": "Spec aprobado por el usuario sin cambios. Inicia phase-1-apply-verify (ejecución de los 15 pasos atómicos)."
+}

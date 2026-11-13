@@ -1,0 +1,493 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Crear entidades, claves y constantes del dominio": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606597550
+      },
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606606494
+      }
+    ],
+    "1.2 Implementar `ChallengeEngine` y la interfaz `StepDetector`": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606597631
+      }
+    ],
+    "1.3 Escribir pruebas de propiedades del motor de retos": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606597724
+      }
+    ],
+    "1.4 Implementar `SampleWindow`": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606597797
+      }
+    ],
+    "1.5 Escribir pruebas de propiedades de la ventana de muestras": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606597863
+      }
+    ],
+    "1.6 Implementar los mapeos de visualización": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606597944
+      }
+    ],
+    "1.7 Escribir pruebas de propiedades de los mapeos": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606598084
+      }
+    ],
+    "2.1 Implementar reglas del acelerómetro": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606598150
+      }
+    ],
+    "2.2 Escribir pruebas de propiedades del acelerómetro": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606598214
+      }
+    ],
+    "2.3 Implementar reglas de distancia y rastro": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606598280
+      }
+    ],
+    "2.4 Escribir pruebas de propiedades de distancia y rastro": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606598350
+      }
+    ],
+    "2.5 Implementar reglas de luz": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606598446
+      }
+    ],
+    "2.6 Escribir pruebas de propiedades de luz": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606598520
+      }
+    ],
+    "2.7 Implementar interpretaciones y explicación de fallos": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606598587
+      }
+    ],
+    "2.8 Escribir pruebas de propiedades del explicador de fallos": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606598655
+      }
+    ],
+    "2.9 Crear el catálogo de retos de la fase 1": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606598726
+      }
+    ],
+    "3.1 Crear el catálogo de textos en español": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606598799
+      }
+    ],
+    "3.2 Escribir la prueba de propiedades del catálogo de textos": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606598864
+      }
+    ],
+    "3.3 Implementar la gráfica viva y la paleta de visualización": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606598940
+      }
+    ],
+    "3.4 Implementar `SeriesCubit`": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606599005
+      }
+    ],
+    "3.5 Escribir pruebas del limitador y de `SeriesCubit`": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606599074
+      }
+    ],
+    "3.6 Implementar `ChallengeCubit`": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606599154
+      }
+    ],
+    "3.7 Escribir pruebas de `ChallengeCubit`": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606599230
+      }
+    ],
+    "3.8 Implementar los widgets explicativos y de reto": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606599303
+      }
+    ],
+    "3.9 Implementar `InteractiveDemoTemplate`": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606599389
+      }
+    ],
+    "3.10 Escribir pruebas de widget de la plantilla y los widgets explicativos": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606599449
+      }
+    ],
+    "3.11 Añadir temas teóricos de la fase 1": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606599512
+      }
+    ],
+    "3.12 Escribir la prueba de fragmentos de código reales": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606599572
+      }
+    ],
+    "4.1 Migrar la demo de acelerómetro": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606599632
+      }
+    ],
+    "4.2 Migrar la demo de GPS": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606599691
+      }
+    ],
+    "4.3 Migrar la demo de luz": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606599752
+      }
+    ],
+    "4.4 Escribir pruebas de las demos piloto": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606599807
+      }
+    ],
+    "4.5 Ampliar las pruebas arquitectónicas": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606599868
+      }
+    ],
+    "5. Checkpoint de la fase 1": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606599919
+      }
+    ],
+    "6.1 Implementar reglas de ángulo y rumbo": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606599980
+      }
+    ],
+    "6.2 Escribir pruebas de propiedades de ángulo y rumbo": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606600031
+      }
+    ],
+    "6.3 Implementar reglas de altura, filtro de paso bajo y proximidad": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606600082
+      }
+    ],
+    "6.4 Escribir pruebas de propiedades de altura y proximidad": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606600130
+      }
+    ],
+    "6.5 Implementar reglas de audio": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606600188
+      }
+    ],
+    "6.6 Escribir pruebas de propiedades de audio": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606600263
+      }
+    ],
+    "6.7 Extender interpretaciones, catálogo de retos y textos de la fase 2": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606600338
+      }
+    ],
+    "7.1 Implementar brújula y rotación del teléfono": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606600420
+      }
+    ],
+    "7.2 Migrar la demo de giroscopio": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606600504
+      }
+    ],
+    "7.3 Migrar la demo de magnetómetro": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606600620
+      }
+    ],
+    "7.4 Migrar la demo de barómetro": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606600704
+      }
+    ],
+    "7.5 Migrar la demo de proximidad": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606600771
+      }
+    ],
+    "7.6 Migrar la demo de háptica": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606600846
+      }
+    ],
+    "7.7 Migrar la demo de audio": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606600915
+      }
+    ],
+    "7.8 Migrar las demos de batería, cámara y biometría": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606600995
+      }
+    ],
+    "7.9 Añadir temas teóricos y fragmentos de la fase 2": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606601055
+      }
+    ],
+    "7.10 Escribir pruebas de las demos de la fase 2": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606601117
+      }
+    ],
+    "8. Checkpoint de la fase 2": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606601185
+      }
+    ],
+    "9.1 Implementar el filtro complementario": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606601254
+      }
+    ],
+    "9.2 Escribir pruebas de propiedades de los filtros": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606601322
+      }
+    ],
+    "9.3 Implementar el sugeridor de modo oscuro": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606601385
+      }
+    ],
+    "9.4 Escribir pruebas de propiedades del sugeridor": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606601463
+      }
+    ],
+    "10.1 Mini-aplicación de sacudida y pasos": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606601539
+      }
+    ],
+    "10.2 Mini-aplicación de nivel de burbuja": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606601606
+      }
+    ],
+    "10.3 Mini-aplicación de altímetro relativo": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606601670
+      }
+    ],
+    "10.4 Mini-aplicación de sugerencia de modo oscuro": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606601760
+      }
+    ],
+    "10.5 Mini-aplicación de medidor de decibelios": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606601829
+      }
+    ],
+    "10.6 Mini-aplicación de brújula": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606601897
+      }
+    ],
+    "10.7 Registrar las mini-aplicaciones y probarlas": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606601974
+      }
+    ],
+    "11.1 Implementar el laboratorio de orientación": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606602046
+      }
+    ],
+    "11.2 Añadir la comparación de datos crudos y filtrados": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606602127
+      }
+    ],
+    "11.3 Extender el selector de frecuencia a todos los sensores": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606602187
+      }
+    ],
+    "11.4 Implementar la tarjeta de datos curiosos": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606602257
+      }
+    ],
+    "11.5 Escribir pruebas del laboratorio": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606602321
+      }
+    ],
+    "12. Checkpoint final": [
+      {
+        "executionId": "36e27c0e-bf27-440c-8d02-6d5dcecc60d1",
+        "chatSessionId": "sess_66775889-6f05-4332-84c3-b1999a42f3a6",
+        "timestamp": 1794606602397
+      }
+    ]
+  }
+}

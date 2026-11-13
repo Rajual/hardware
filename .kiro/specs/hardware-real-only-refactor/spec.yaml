@@ -1,0 +1,228 @@
+workflow: refactor-feature
+spec_level: full
+execution_mode: propose_then_apply
+feature_name: hardware-real-only
+feature_path: lib/
+scope: refactor
+target_location: same
+topology: single_repo
+target_root: .
+
+constraints:
+  - "No cambiar versiones de dependencias ni de Gradle/AGP/Kotlin/permission_handler."
+  - "No hacer commits."
+  - "Código y mensajes de usuario en español."
+  - "El dispositivo objetivo real es un teléfono Android; en Android la matriz de soporte ya marca todos los componentes como 'available', por lo que el comportamiento visible en Android no debe degradarse."
+  - "Un fallo de hardware debe mostrarse como error tipado con acción de reintentar, nunca como cambio silencioso a una implementación simulada."
+
+human_review:
+  initial_spec_approval: required
+  layer_checkpoints: required
+
+current_state:
+  architecture: "Clean Architecture (domain/data/presentation) con inyección vía GetIt + HardwareRegistry."
+  state_management: "flutter_bloc (Bloc/Cubit) en cada demo + Equatable states."
+  di: "GetIt manual (HardwareRegistry.register / setupServiceLocator), sin injectable."
+  error_handling: "Either<HardwareFailure, T> (fpdart) en todos los servicios de dominio; jerarquía sellada en domain/failures/hardware_failure.dart."
+  freezed: "no se usa (clases Equatable manuales)."
+  tests: "~39 archivos de test (unit/widget/property); 22 de ellos referencian Mock/isMock/forceMock/simulado y requieren actualización."
+  simulation_mechanism: >
+    Availability tiene 3 valores (available/simulated/unsupported). HardwareRegistry decide
+    Real* vs Mock* por componente combinando la matriz de soporte, una sonda en tiempo de
+    ejecución (availability_resolver.resolve, parámetro hasMock) y el interruptor global
+    forceMock (domain/rules/mock_selection.shouldUseMock). Varios servicios Real* (gyroscopio,
+    magnetómetro, barómetro, proximidad, luz, acelerómetro) caen a su Mock* interno ante
+    MissingPluginException. El fibonacci real calcula en Dart y lo marca isMock=true si la
+    biblioteca FFI no carga. GPS tiene un PositionSource.mock con coordenadas fijas cuando no
+    hay consentimiento o falla la resolución por IP. DemoScaffold muestra un chip "Simulado"
+    (parámetro isMock) en casi todas las demos. Home tiene un interruptor "Forzar modo
+    simulado" que re-registra todo el DI en caliente.
+
+impact_analysis:
+  risk: medium
+  breaking_changes: true
+  breaking_change_details:
+    - "Availability pierde el valor 'simulated' (enum con 2 valores: available, unsupported)."
+    - "availability_resolver.resolve() pierde el parámetro hasMock; resolveAll() pierde el parámetro mocks."
+    - "HardwareRegistry pierde forceMock/setForceMock/forceMockListenable/usesMock/isMockFor; constructor pierde forceMock."
+    - "setupServiceLocator/setForceMockMode pierden el parámetro forceMock / se elimina la función."
+    - "HomeBloc/HomeState pierden forceMock y HomeForceMockChanged."
+    - "DemoScaffold pierde el parámetro isMock y el chip 'Simulado'."
+    - "SensorStreamBloc/SensorStreamState/SensorStreamEvent pierden fallbackWatch/isMockProbe/isMock/initialMockValue/onMockValue/SensorMockValueChanged."
+    - "AccelerometerBloc pierde isMock/fallbackService/onDrag; AccelDragged puede eliminarse si ya no se usa."
+    - "BiometricEvent pierde BiometricSimulatedResult."
+    - "GeoPosition.source pierde PositionSource.mock; ip_fallback.dart cambia de forma (ya no hay 'fuente simulada')."
+    - "FibonacciResult.isMock se renombra/reinterpreta (ya no existe 'simulado', solo 'solo Dart medido')."
+    - "BatteryBloc/BatteryDemoPage pierden el parámetro/servicio mock de respaldo."
+    - "NativeView pierde forceSimulated y se elimina SimulatedNativeView."
+  files_affected_lib_estimate: "~80 archivos (ver evidence/refactoring-analysis.md para el listado completo por categoría)"
+  files_to_delete_estimate: "17 archivos mock_*.dart en lib/data + lib/domain/rules/mock_selection.dart (candidatos; se mueven a test/support/mocks/ si las pruebas los siguen necesitando)"
+  tests_affected_estimate: "22 archivos de test con referencias directas; se revisa la suite completa (~39 archivos)"
+  dependents_outside_feature: "ninguno (proyecto de una sola app, sin paquetes Melos)"
+
+refactoring_plan:
+  steps:
+    - id: 1
+      action: "Dominio: quitar Availability.simulated, simplificar availability_resolver (sin hasMock/mocks), convertir 'simulated'->'unsupported' en support_matrix, canOpenDemo solo 'available', availabilityText sin 'Simulado', borrar mock_selection.dart"
+      files: "~6 modificados, 1 eliminado"
+      risk: medium
+      reversible: true
+    - id: 2
+      action: "DI: HardwareRegistry siempre Real*; permisos por plataforma (NFC Android/iOS, luz/proximidad Android) devuelven UnsupportedFailure en vez de Mock*; storage siempre RealStorageService; quitar forceMock/setForceMock/usesMock/isMockFor/forceMockListenable de HardwareRegistry y setForceMockMode de service_locator"
+      files: "2 modificados"
+      risk: medium
+      reversible: true
+    - id: 3
+      action: "Sensores reales (giroscopio, magnetómetro, barómetro, proximidad, luz, acelerómetro): quitar fallback a Mock*, MissingPluginException -> UnsupportedFailure con mensaje en español vía sensor_stream_adapter"
+      files: "6 modificados"
+      risk: low
+      reversible: true
+    - id: 4
+      action: "Fibonacci: quitar la etiqueta 'simulado'; si la biblioteca FFI no carga, devolver el resultado de Dart marcado como 'solo Dart medido' (sin nativeMicros) en vez de isMock"
+      files: "3 modificados"
+      risk: low
+      reversible: true
+    - id: 5
+      action: "GPS: quitar PositionSource.mock y MockGpsService/MockIpLocationService de producción; sin consentimiento o con fallo de red, mostrar el fallo tipado con reintento en vez de coordenadas fijas"
+      files: "5 modificados"
+      risk: medium
+      reversible: true
+    - id: 6
+      action: "DemoScaffold: quitar el parámetro isMock y el chip 'Simulado'; actualizar cada vista que lo usa"
+      files: "1 + ~16 vistas modificadas"
+      risk: low
+      reversible: true
+    - id: 7
+      action: "SensorStreamBloc/State/Event genérico: quitar fallbackWatch/isMockProbe/isMock/initialMockValue/onMockValue/SensorMockValueChanged; actualizar BarometerBloc/LightBloc/ProximityBloc/GyroscopeBloc/MagnetometerBloc y sus vistas; quitar MockSlider y los deslizantes de luz/proximidad"
+      files: "~12 modificados"
+      risk: medium
+      reversible: true
+    - id: 8
+      action: "AccelerometerBloc: quitar isMock/fallbackService/onDrag y AccelDragged si solo servía al mock"
+      files: "3 modificados"
+      risk: low
+      reversible: true
+    - id: 9
+      action: "Biometría: quitar BiometricSimulatedResult y los botones de simulación"
+      files: "3 modificados"
+      risk: low
+      reversible: true
+    - id: 10
+      action: "Batería: quitar el servicio mock de respaldo de BatteryBloc/BatteryDemoPage; un fallo se muestra con reintento"
+      files: "3 modificados"
+      risk: low
+      reversible: true
+    - id: 11
+      action: "Platform Views: quitar SimulatedNativeView y forceSimulated de NativeView"
+      files: "2 modificados"
+      risk: low
+      reversible: true
+    - id: 12
+      action: "Home: quitar el interruptor 'Forzar modo simulado' de HomeBloc/HomeState/home_page/home_strings/app_router"
+      files: "4 modificados"
+      risk: low
+      reversible: true
+    - id: 13
+      action: "demo_pages.dart: quitar todo uso de Mock* y de isMock al construir cada demo"
+      files: "1 modificado"
+      risk: medium
+      reversible: true
+    - id: 14
+      action: "Mover las clases Mock* de lib/data/** a test/support/mocks/** (o borrarlas si ninguna prueba las necesita); actualizar imports de las pruebas"
+      files: "17 movidos/eliminados, tests actualizados"
+      risk: low
+      reversible: true
+    - id: 15
+      action: "Actualizar/generar pruebas afectadas (unit/widget/property) para el nuevo comportamiento; verificar AndroidManifest.xml (ya completo, sin cambios esperados)"
+      files: "~22 tests modificados"
+      risk: medium
+      reversible: true
+
+artifact_plan:
+  planned:
+    - target_id: lib_domain
+      path: lib/domain/entities/availability.dart
+      action: modify
+      owner: refactoring-advisor
+      group: code
+    - target_id: lib_domain
+      path: lib/core/platform/availability_resolver.dart
+      action: modify
+      owner: refactoring-advisor
+      group: code
+    - target_id: lib_domain
+      path: lib/core/platform/support_matrix.dart
+      action: modify
+      owner: refactoring-advisor
+      group: code
+    - target_id: lib_domain
+      path: lib/domain/rules/card_rules.dart
+      action: modify
+      owner: refactoring-advisor
+      group: code
+    - target_id: lib_domain
+      path: lib/domain/rules/mock_selection.dart
+      action: delete
+      owner: refactoring-advisor
+      group: code
+    - target_id: lib_di
+      path: lib/core/di/hardware_registry.dart
+      action: modify
+      owner: refactoring-advisor
+      group: code
+    - target_id: lib_di
+      path: lib/core/di/service_locator.dart
+      action: modify
+      owner: refactoring-advisor
+      group: code
+    - target_id: lib_data
+      path: "lib/data/**"
+      action: modify_or_delete
+      owner: refactoring-advisor
+      group: code
+    - target_id: lib_presentation
+      path: "lib/presentation/**"
+      action: modify
+      owner: refactoring-advisor
+      group: code
+    - target_id: lib_app
+      path: "lib/app/**"
+      action: modify
+      owner: refactoring-advisor
+      group: code
+    - target_id: test_support_mocks
+      path: "test/support/mocks/**"
+      action: create
+      owner: refactoring-advisor
+      group: code
+    - target_id: test_suite
+      path: "test/**"
+      action: modify
+      owner: refactoring-advisor
+      group: code
+    - target_id: project_docs
+      path: "docs/refactoring/hardware-real-only-refactoring-{date}.md"
+      action: create
+      owner: refactoring-advisor
+      group: docs
+    - target_id: project_docs
+      path: "docs/*.md"
+      action: create_or_modify
+      owner: refactoring-advisor
+      group: docs
+
+success_criteria:
+  compilation: "flutter analyze --fatal-infos sin errores ni advertencias nuevas"
+  tests: "flutter test (suite completa) en verde; pruebas obsoletas por la simulación eliminada, actualizadas o sustituidas"
+  build: "flutter build apk --debug compila correctamente"
+  audit: "@code-auditor aprueba (sin violaciones de capas, sin Mock* importado desde código de producción, sin código muerto)"
+  docs: "docs/refactoring/hardware-real-only-refactoring-{date}.md creado y verificado en disco"
+  evidence: "evidence/refactoring-analysis.md, evidence/step-N.md, evidence/test-validation.md y evidence/refactoring-report.md en el spec packet"
+
+handoffs:
+  - step: phase-1-apply-verify
+    read_sections: [refactoring_plan, impact_analysis, artifact_plan]
+  - step: phase-1-apply-verify-audit
+    read_sections: [artifact_plan, success_criteria]
+  - step: phase-2-documentation
+    read_sections: [refactoring_plan, success_criteria, artifact_plan]
