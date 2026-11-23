@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/domain/failures/hardware_failure.dart';
-import 'package:hardware/domain/services/audio_player_service.dart';
-import 'package:hardware/domain/services/audio_recorder_service.dart';
+import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/features/audio/domain/audio_player_service.dart';
+import 'package:hardware/features/audio/domain/audio_recorder_service.dart';
 
 /// Dobles de prueba para las demos de audio (no se usan en producción).
 ///

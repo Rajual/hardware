@@ -3,18 +3,20 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hardware/core/design_system/templates/theory_page.dart';
+import 'package:hardware/core/design_system/theme/app_theme.dart';
+import 'package:hardware/core/feature/component_id.dart';
+import 'package:hardware/core/feature/routes.dart';
+import 'package:hardware/core/infra/hardware_registry.dart';
+import 'package:hardware/core/permissions/permission_gateway.dart';
+import 'package:hardware/core/platform/availability.dart';
+import 'package:hardware/core/platform/device_hardware_probe.dart';
+import 'package:hardware/features/home/presentation/bloc/home_bloc.dart';
+import 'package:hardware/features/home/presentation/home_page.dart';
+import 'package:hardware/features/permissions_debug/presentation/bloc/permissions_debug_cubit.dart';
+import 'package:hardware/features/permissions_debug/presentation/permissions_debug_page.dart';
 
-import '../core/di/hardware_registry.dart';
-import '../core/theme/app_theme.dart';
-import '../domain/entities/availability.dart';
-import '../domain/entities/component_id.dart';
-import '../domain/services/permission_gateway.dart';
-import '../presentation/debug_permissions/permissions_debug_page.dart';
-import '../presentation/home/bloc/home_bloc.dart';
-import '../presentation/home/home_page.dart';
-import '../presentation/theory/theory_page.dart';
-import 'demo_data_deleters.dart';
-import 'demo_pages.dart';
+import 'features_catalog.dart';
 
 const String homePath = '/';
 const String permissionsPath = '/permissions';
@@ -32,6 +34,10 @@ GoRouter buildRouter(GetIt locator) {
             return HomeBloc(
               platform: registry.platform,
               permissions: locator<PermissionGateway>(),
+              deviceProbe: locator.isRegistered<DeviceHardwareProbe>()
+                  ? locator<DeviceHardwareProbe>()
+                  : const NativeDeviceHardwareProbe(),
+              detailProbes: buildCatalogDetailProbes(locator),
               onAvailabilityResolved: (map) =>
                   locator<HardwareRegistry>().updateAvailability(map),
             )..add(const HomeStarted());
@@ -45,16 +51,17 @@ GoRouter buildRouter(GetIt locator) {
           ),
         ),
       ),
-      for (final id in ComponentId.values)
+      for (final manifest in featuresCatalog)
         GoRoute(
-          path: demoPath(id),
-          builder: (context, state) => buildDemoPage(context, id, locator),
+          path: demoPath(manifest.id),
+          builder: (context, state) => manifest.buildDemo(context, locator),
         ),
       GoRoute(
         path: '/theory',
         builder: (context, state) {
           final registry = locator<HardwareRegistry>();
           return TheoryPage(
+            topics: catalogTheoryTopics,
             availability: <ComponentId, Availability>{
               for (final id in ComponentId.values)
                 id: registry.availabilityOf(id),
@@ -68,7 +75,14 @@ GoRouter buildRouter(GetIt locator) {
         path: permissionsPath,
         builder: (context, state) => PermissionsDebugPage(
           gateway: locator<PermissionGateway>(),
-          deleters: buildDemoDataDeleters(locator),
+          deleters: [
+            for (final m in featuresCatalog)
+              if (m.dataDeleter != null)
+                DemoDataDeleter(
+                  name: m.card.title,
+                  delete: () => m.dataDeleter!(locator),
+                ),
+          ],
         ),
       ),
     ],

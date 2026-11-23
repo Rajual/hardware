@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hardware/presentation/widgets/demo_lifecycle.dart';
-import 'package:hardware/presentation/widgets/demo_scaffold.dart';
+import 'package:hardware/core/design_system/templates/demo_scaffold.dart';
+import 'package:hardware/core/platform/demo_lifecycle.dart';
 
 void main() {
   testWidgets('pausa, reanuda y muestra fallo con indicador inactivo', (

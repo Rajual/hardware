@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart' as ft show expect;
 import 'package:glados/glados.dart';
-import 'package:hardware/core/rate/ui_rate_limiter.dart';
+import 'package:hardware/core/sensor_stream/ui_rate_limiter.dart';
 
 final _cfg = ExploreConfig(numRuns: 100);
 

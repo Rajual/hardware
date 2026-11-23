@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hardware/data/native/device_info_api.g.dart';
-import 'package:hardware/data/native/device_info_channel.dart';
-import 'package:hardware/domain/failures/hardware_failure.dart';
+import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/features/platform_channels/data/device_info_api.g.dart';
+import 'package:hardware/features/platform_channels/data/device_info_channel.dart';
 
 void main() {
   test('devuelve DeviceInfo del canal', () async {

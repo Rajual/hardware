@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hardware/core/design_system/theme/app_theme.dart';
+import 'package:hardware/core/infra/service_locator.dart';
 
-import '../core/di/service_locator.dart';
-import '../core/theme/app_theme.dart';
 import 'app_router.dart';
 
 /// Aplicación raíz: tema estándar o de alto contraste (Req. 17.10) y rutas.

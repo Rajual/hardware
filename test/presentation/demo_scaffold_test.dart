@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hardware/core/theme/app_theme.dart';
-import 'package:hardware/presentation/widgets/demo_scaffold.dart';
+import 'package:hardware/core/design_system/templates/demo_scaffold.dart';
+import 'package:hardware/core/design_system/theme/app_theme.dart';
 
 void main() {
   Widget host(Widget child) =>

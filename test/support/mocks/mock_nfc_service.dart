@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/domain/failures/hardware_failure.dart';
-import 'package:hardware/domain/rules/validators.dart';
-import 'package:hardware/domain/services/nfc_service.dart';
+import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/core/sensor_stream/validators.dart';
+import 'package:hardware/features/nfc/domain/nfc_service.dart';
 
 /// Doble de prueba para la demo NFC (no se usa en producción).
 class MockNfcService implements NfcService {

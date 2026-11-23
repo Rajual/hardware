@@ -1,11 +1,11 @@
 import 'dart:async';
 
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/domain/entities/accel_sample.dart';
-import 'package:hardware/domain/entities/sampling_rate.dart';
-import 'package:hardware/domain/failures/hardware_failure.dart';
-import 'package:hardware/domain/services/accelerometer_service.dart';
-import 'package:hardware/domain/services/light_sensor_service.dart';
+import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/core/sensor_stream/sampling_rate.dart';
+import 'package:hardware/features/accelerometer/domain/accel_sample.dart';
+import 'package:hardware/features/accelerometer/domain/accelerometer_service.dart';
+import 'package:hardware/features/light_sensor/domain/light_sensor_service.dart';
 
 import 'mock_accelerometer_service.dart';
 import 'mock_light_sensor_service.dart';

@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart' as ft show expect, isTrue;
 import 'package:glados/glados.dart';
-import 'package:hardware/domain/entities/component_id.dart';
-import 'package:hardware/domain/entities/learning/challenge.dart';
-import 'package:hardware/domain/entities/learning/failure_explanation.dart';
-import 'package:hardware/domain/entities/learning/interpretation.dart';
-import 'package:hardware/domain/rules/learning/interpretation_rules.dart';
-import 'package:hardware/presentation/learning/content/learning_texts.dart';
+import 'package:hardware/core/feature/component_id.dart';
+import 'package:hardware/core/learning/challenge.dart';
+import 'package:hardware/core/learning/failure_explanation.dart';
+import 'package:hardware/core/learning/interpretation.dart';
+import 'package:hardware/core/learning/interpretation_rules.dart';
+import 'package:hardware/core/learning/learning_texts.dart';
 
 final _cfg = ExploreConfig(numRuns: 100);
 

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hardware/presentation/learning/bloc/trail_cubit.dart';
+import 'package:hardware/features/gps/presentation/bloc/trail_cubit.dart';
 
 void main() {
   group('TrailCubit', () {

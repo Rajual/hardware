@@ -33,6 +33,7 @@ dependencies:
   sensors_plus: ^7.1.1
   vibration: ^3.1.8
 
+  pigeon: any
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -40,8 +41,9 @@ dev_dependencies:
   glados: ^1.1.7
   bloc_test: ^10.0.0
   mocktail: ^1.0.5
-  pigeon: ^26.1.0
   ffigen: ^20.1.1
 
+  permission_handler_platform_interface: any
+  plugin_platform_interface: any
 flutter:
   uses-material-design: true

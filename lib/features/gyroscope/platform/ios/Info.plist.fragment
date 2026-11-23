@@ -1,0 +1,4 @@
+<dict>
+	<key>NSMotionUsageDescription</key>
+	<string>Esta aplicación necesita acceder a los sensores de movimiento para registrar la velocidad angular con el giroscopio.</string>
+</dict>

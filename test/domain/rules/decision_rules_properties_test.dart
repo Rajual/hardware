@@ -1,11 +1,12 @@
-import 'package:flutter_test/flutter_test.dart' hide expect;
 import 'package:flutter_test/flutter_test.dart' as ft show expect;
 import 'package:glados/glados.dart';
-import 'package:hardware/domain/entities/availability.dart';
-import 'package:hardware/domain/entities/component_id.dart';
-import 'package:hardware/domain/entities/hardware_card_model.dart';
-import 'package:hardware/domain/entities/permission_state.dart';
-import 'package:hardware/domain/rules/decision_rules.dart';
+import 'package:hardware/core/feature/component_id.dart';
+import 'package:hardware/core/feature/deletion_report.dart';
+import 'package:hardware/core/permissions/permission_flow.dart';
+import 'package:hardware/core/permissions/permission_state.dart';
+import 'package:hardware/core/platform/availability.dart';
+import 'package:hardware/features/home/domain/card_rules.dart';
+import 'package:hardware/features/home/domain/hardware_card_model.dart';
 
 final _cfg = ExploreConfig(numRuns: 100);
 

@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hardware/core/theme/app_theme.dart';
-import 'package:hardware/domain/entities/sampling_rate.dart';
-import 'package:hardware/domain/services/accelerometer_service.dart';
-import 'package:hardware/presentation/demos/accelerometer/bloc/accelerometer_bloc.dart';
-import 'package:hardware/presentation/demos/accelerometer/view/accelerometer_view.dart';
-import 'package:hardware/presentation/widgets/demo_lifecycle.dart';
-import 'package:hardware/presentation/widgets/demo_scaffold.dart';
+import 'package:hardware/core/design_system/templates/demo_scaffold.dart';
+import 'package:hardware/core/design_system/theme/app_theme.dart';
+import 'package:hardware/core/platform/demo_lifecycle.dart';
+import 'package:hardware/core/sensor_stream/sampling_rate.dart';
+import 'package:hardware/features/accelerometer/domain/accelerometer_service.dart';
+import 'package:hardware/features/accelerometer/presentation/bloc/accelerometer_bloc.dart';
+import 'package:hardware/features/accelerometer/presentation/view/accelerometer_view.dart';
 
 import '../../../support/mocks/flaky_sensor_services.dart';
 import '../../../support/mocks/mock_accelerometer_service.dart';

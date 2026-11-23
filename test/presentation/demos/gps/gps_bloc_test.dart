@@ -3,12 +3,12 @@ import 'dart:async';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/domain/entities/accuracy_level.dart';
-import 'package:hardware/domain/entities/geo_position.dart';
-import 'package:hardware/domain/failures/hardware_failure.dart';
-import 'package:hardware/domain/services/gps_service.dart';
-import 'package:hardware/domain/services/ip_location_service.dart';
-import 'package:hardware/presentation/demos/gps/bloc/gps_bloc.dart';
+import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/features/gps/domain/accuracy_level.dart';
+import 'package:hardware/features/gps/domain/geo_position.dart';
+import 'package:hardware/features/gps/domain/gps_service.dart';
+import 'package:hardware/features/gps/domain/ip_location_service.dart';
+import 'package:hardware/features/gps/presentation/bloc/gps_bloc.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockGps extends Mock implements GpsService {}

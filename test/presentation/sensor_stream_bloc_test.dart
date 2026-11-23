@@ -1,14 +1,13 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/core/rate/ui_rate_limiter.dart';
-import 'package:hardware/data/sensors/real_barometer_service.dart';
-import 'package:hardware/domain/entities/sampling_rate.dart';
-import 'package:hardware/domain/failures/hardware_failure.dart';
-import 'package:hardware/domain/rules/environment_display.dart';
-import 'package:hardware/domain/services/gyroscope_service.dart';
-import 'package:hardware/presentation/demos/gyroscope/bloc/gyroscope_bloc.dart';
-import 'package:hardware/presentation/demos/light/bloc/light_bloc.dart';
+import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/core/sensor_stream/environment_display.dart';
+import 'package:hardware/core/sensor_stream/sampling_rate.dart';
+import 'package:hardware/core/sensor_stream/ui_rate_limiter.dart';
+import 'package:hardware/features/barometer/data/real_barometer_service.dart';
+import 'package:hardware/features/gyroscope/presentation/bloc/gyroscope_bloc.dart';
+import 'package:hardware/features/light_sensor/presentation/bloc/light_bloc.dart';
 
 import '../support/mocks/mock_light_sensor_service.dart';
 

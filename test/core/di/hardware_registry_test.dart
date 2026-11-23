@@ -3,20 +3,27 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
-import 'package:hardware/core/di/service_locator.dart';
+import 'package:hardware/app/features_catalog.dart';
+import 'package:hardware/core/feature/component_id.dart';
+import 'package:hardware/core/infra/service_locator.dart';
+import 'package:hardware/core/platform/availability.dart';
 import 'package:hardware/core/platform/platform_selector.dart';
-import 'package:hardware/data/connectivity/real_nfc_service.dart';
-import 'package:hardware/data/sensors/real_accelerometer_service.dart';
-import 'package:hardware/data/sensors/real_light_sensor_service.dart';
-import 'package:hardware/data/system/real_storage_service.dart';
-import 'package:hardware/domain/entities/availability.dart';
-import 'package:hardware/domain/entities/component_id.dart';
-import 'package:hardware/domain/services/services.dart';
+import 'package:hardware/features/accelerometer/data/real_accelerometer_service.dart';
+import 'package:hardware/features/accelerometer/domain/accelerometer_service.dart';
+import 'package:hardware/features/light_sensor/data/real_light_sensor_service.dart';
+import 'package:hardware/features/light_sensor/domain/light_sensor_service.dart';
+import 'package:hardware/features/nfc/data/real_nfc_service.dart';
+import 'package:hardware/features/nfc/domain/nfc_service.dart';
+import 'package:hardware/features/storage/data/real_storage_service.dart';
+import 'package:hardware/features/storage/domain/storage_service.dart';
 
 void main() {
   late GetIt getIt;
 
-  setUp(() => getIt = GetIt.asNewInstance());
+  setUp(() {
+    defaultHardwareRegistrar = registerCatalogDependencies;
+    getIt = GetIt.asNewInstance();
+  });
 
   Map<ComponentId, Availability> all(Availability a) => {
     for (final id in ComponentId.values) id: a,

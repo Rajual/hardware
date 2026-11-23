@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/domain/entities/sampling_rate.dart';
-import 'package:hardware/domain/failures/hardware_failure.dart';
-import 'package:hardware/domain/services/gyroscope_service.dart';
+import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/core/sensor_stream/sampling_rate.dart';
+import 'package:hardware/features/gyroscope/domain/gyroscope_service.dart';
 
 /// Doble de prueba para la demo de giroscopio (no se usa en producción):
 /// velocidades angulares sintéticas.

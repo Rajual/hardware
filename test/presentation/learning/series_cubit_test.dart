@@ -1,6 +1,6 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hardware/presentation/learning/bloc/series_cubit.dart';
+import 'package:hardware/core/learning/series_cubit.dart';
 
 final _t0 = DateTime.utc(2025, 1, 1);
 DateTime _at(int ms) => _t0.add(Duration(milliseconds: ms));

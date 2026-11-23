@@ -1,0 +1,4 @@
+<dict>
+    <key>NFCReaderUsageDescription</key>
+    <string>La demo NFC necesita usar el lector NFC para leer y escribir etiquetas.</string>
+</dict>

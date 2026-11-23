@@ -1,13 +1,13 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/domain/failures/hardware_failure.dart';
-import 'package:hardware/domain/services/ble_service.dart';
-import 'package:hardware/domain/services/network_service.dart';
-import 'package:hardware/domain/services/nfc_service.dart';
-import 'package:hardware/presentation/demos/ble/bloc/ble_bloc.dart';
-import 'package:hardware/presentation/demos/network/bloc/network_bloc.dart';
-import 'package:hardware/presentation/demos/nfc/bloc/nfc_bloc.dart';
+import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/features/ble/domain/ble_service.dart';
+import 'package:hardware/features/ble/presentation/bloc/ble_bloc.dart';
+import 'package:hardware/features/connectivity/domain/network_service.dart';
+import 'package:hardware/features/connectivity/presentation/bloc/network_bloc.dart';
+import 'package:hardware/features/nfc/domain/nfc_service.dart';
+import 'package:hardware/features/nfc/presentation/bloc/nfc_bloc.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockNetwork extends Mock implements NetworkService {}

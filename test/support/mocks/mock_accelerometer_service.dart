@@ -2,10 +2,10 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/domain/entities/accel_sample.dart';
-import 'package:hardware/domain/entities/sampling_rate.dart';
-import 'package:hardware/domain/failures/hardware_failure.dart';
-import 'package:hardware/domain/services/accelerometer_service.dart';
+import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/core/sensor_stream/sampling_rate.dart';
+import 'package:hardware/features/accelerometer/domain/accel_sample.dart';
+import 'package:hardware/features/accelerometer/domain/accelerometer_service.dart';
 
 /// Doble de prueba para la demo de acelerómetro (no se usa en producción):
 /// valores sintéticos y arrastre manual.

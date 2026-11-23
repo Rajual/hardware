@@ -2,8 +2,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart' hide expect;
 import 'package:flutter_test/flutter_test.dart' as ft show expect;
 import 'package:glados/glados.dart';
-import 'package:hardware/core/lifecycle/lifecycle_coordinator.dart';
-import 'package:hardware/core/lifecycle/pausable_subscription.dart';
+import 'package:hardware/core/platform/lifecycle_coordinator.dart';
+import 'package:hardware/core/platform/pausable_subscription.dart';
 
 final _cfg = ExploreConfig(numRuns: 100);
 

@@ -1,7 +1,7 @@
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/domain/entities/biometric_capability.dart';
-import 'package:hardware/domain/failures/hardware_failure.dart';
-import 'package:hardware/domain/services/biometric_service.dart';
+import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/features/biometrics/domain/biometric_capability.dart';
+import 'package:hardware/features/biometrics/domain/biometric_service.dart';
 
 /// Doble de prueba para la demo de biometría (no se usa en producción).
 class MockBiometricService implements BiometricService {

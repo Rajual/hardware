@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hardware/core/design_system/theme/app_theme.dart';
+import 'package:hardware/core/feature/component_id.dart';
+import 'package:hardware/core/permissions/permission_gateway.dart';
+import 'package:hardware/core/permissions/permission_state.dart';
+import 'package:hardware/core/platform/availability.dart';
+import 'package:hardware/core/platform/availability_resolver.dart';
+import 'package:hardware/core/platform/device_hardware_probe.dart';
 import 'package:hardware/core/platform/platform_selector.dart';
-import 'package:hardware/core/theme/app_theme.dart';
-import 'package:hardware/domain/entities/component_id.dart';
-import 'package:hardware/domain/entities/permission_state.dart';
-import 'package:hardware/domain/rules/card_rules.dart';
-import 'package:hardware/domain/services/permission_gateway.dart';
-import 'package:hardware/presentation/home/bloc/home_bloc.dart';
-import 'package:hardware/presentation/home/home_page.dart';
-import 'package:hardware/presentation/home/home_strings.dart';
-import 'package:hardware/presentation/home/widgets/hardware_card.dart';
+import 'package:hardware/features/home/domain/card_rules.dart';
+import 'package:hardware/features/home/presentation/bloc/home_bloc.dart';
+import 'package:hardware/features/home/presentation/home_page.dart';
+import 'package:hardware/features/home/presentation/home_strings.dart';
+import 'package:hardware/features/home/presentation/widgets/hardware_card.dart';
 
 import '../support/mocks/mock_permission_gateway.dart';
 
@@ -125,6 +128,81 @@ void main() {
       });
     });
   }
+
+  testWidgets(
+    'marca como No soportado y muestra motivo real cuando la sonda reporta ausencia de hardware',
+    (tester) async {
+      const fakeProbe = _FakeDeviceHardwareProbe({
+        ComponentId.accelerometer: HardwareProbeDetail(
+          outcome: ProbeOutcome.ok,
+          hardwareInfo: 'LSM6DSOTR Accelerometer · STM',
+        ),
+        ComponentId.barometer: HardwareProbeDetail(
+          outcome: ProbeOutcome.noHardware,
+          reason:
+              'Este dispositivo no cuenta con sensor barométrico (presión).',
+        ),
+      });
+
+      final probedBloc = HomeBloc(
+        platform: AppPlatform.android,
+        permissions: gateway,
+        deviceProbe: fakeProbe,
+      );
+      addTearDown(probedBloc.close);
+
+      final opened = <ComponentId>[];
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.standard,
+          home: HomePage(
+            contrast: HighContrastController(),
+            onOpenDemo: (id) async => opened.add(id),
+            onOpenTheory: () {},
+            onOpenPermissions: () {},
+          ),
+          builder: (context, child) =>
+              BlocProviderHost(bloc: probedBloc, child: child!),
+        ),
+      );
+      probedBloc.add(const HomeStarted());
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpAndSettle();
+
+      final cards = {for (final c in probedBloc.state.cards) c.id: c};
+      expect(cards[ComponentId.barometer]!.availability, Availability.unsupported);
+      expect(
+        cards[ComponentId.barometer]!.blockedReason,
+        'Este dispositivo no cuenta con sensor barométrico (presión).',
+      );
+      expect(
+        cards[ComponentId.accelerometer]!.hardwareInfo,
+        'LSM6DSOTR Accelerometer · STM',
+      );
+
+      expect(
+        find.text('LSM6DSOTR Accelerometer · STM'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('Este dispositivo no cuenta con sensor barométrico (presión).'),
+        findsOneWidget,
+      );
+      expect(
+        find.text(HomeStrings.hardwareSummary(20, 21)),
+        findsOneWidget,
+      );
+    },
+  );
+}
+
+class _FakeDeviceHardwareProbe implements DeviceHardwareProbe {
+  const _FakeDeviceHardwareProbe(this._details);
+  final Map<ComponentId, HardwareProbeDetail> _details;
+
+  @override
+  Future<Map<ComponentId, HardwareProbeDetail>> probeAll() async => _details;
 }
 
 /// Provee el [HomeBloc] ya creado a todo el árbol.

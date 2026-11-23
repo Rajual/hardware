@@ -3,18 +3,24 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hardware/app/app.dart';
-import 'package:hardware/core/di/service_locator.dart';
+import 'package:hardware/app/features_catalog.dart';
+import 'package:hardware/core/infra/service_locator.dart';
 
 import '../support/isolation.dart';
 
 const _permissionChannel = 'flutter.baseflow.com/permissions/methods';
+const _probesChannel = 'hardware/probes';
 
 void main() {
+  setUp(() {
+    defaultHardwareRegistrar = registerCatalogDependencies;
+  });
+
   tearDown(resetServiceLocator);
 
   testWidgets('el arranque no solicita permisos ni usa la red', (tester) async {
     final guard = installIsolation(
-      [_permissionChannel],
+      [_permissionChannel, _probesChannel],
       handlers: {
         // Solo se permiten consultas de estado; `requestPermissions` no.
         _permissionChannel: (call) async {
@@ -23,6 +29,7 @@ void main() {
           }
           return <int, int>{};
         },
+        _probesChannel: (call) async => <String, dynamic>{},
       },
     );
 

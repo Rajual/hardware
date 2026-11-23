@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart' hide expect;
 import 'package:flutter_test/flutter_test.dart' as ft show expect;
 import 'package:glados/glados.dart' hide test, group, setUp, tearDown;
-import 'package:hardware/core/theme/app_theme.dart';
-import 'package:hardware/core/theme/contrast.dart';
+import 'package:hardware/core/design_system/theme/app_theme.dart';
+import 'package:hardware/core/design_system/theme/contrast.dart';
 
 final _cfg = ExploreConfig(numRuns: 100);
 

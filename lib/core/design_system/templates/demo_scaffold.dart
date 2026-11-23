@@ -1,0 +1,227 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:hardware/core/design_system/atoms/ds_live_indicator.dart';
+import 'package:hardware/core/design_system/theme/app_theme.dart';
+import 'package:hardware/core/design_system/tokens/ds_colors.dart';
+import 'package:hardware/core/design_system/tokens/ds_spacing.dart';
+import 'package:hardware/core/platform/demo_lifecycle.dart';
+import 'package:hardware/core/platform/lifecycle_coordinator.dart';
+import 'package:hardware/core/platform/pausable_subscription.dart';
+
+/// Textos en español del envoltorio de las demos.
+abstract final class DemoScaffoldStrings {
+  static const String subscriptionActive = 'Suscripción activa';
+  static const String subscriptionInactive = 'Suscripción inactiva';
+  static const String theory = 'Teoría';
+  static const String theoryTooltip = 'Abrir el tema teórico relacionado';
+  static const String back = 'Volver';
+}
+
+/// Envoltorio común de las demos (Req. 2.7, 13.1, 13.8, 17.5, 17.6, 18.8,
+/// Stitch TPL-01).
+///
+/// - Muestra el indicador de suscripción activa/inactiva ([DsLiveIndicator])
+///   cuando [subscriptionActive] no es nulo; se actualiza al reconstruirse.
+/// - Ofrece un acceso visible al tema teórico mediante [onOpenTheory].
+/// - Vuelve a la pantalla anterior con la tecla Escape.
+/// - Ejecuta [onDispose] en `dispose` para cancelar suscripciones.
+class DemoScaffold extends StatefulWidget {
+  const DemoScaffold({
+    required this.title,
+    required this.body,
+    this.subscriptionActive,
+    this.onOpenTheory,
+    this.onBack,
+    this.onDispose,
+    this.lifecycle,
+    this.actions = const [],
+    super.key,
+  });
+
+  final DemoLifecycleBinding? lifecycle;
+  final String title;
+  final Widget body;
+  final bool? subscriptionActive;
+  final VoidCallback? onOpenTheory;
+  final VoidCallback? onBack;
+  final FutureOr<void> Function()? onDispose;
+  final List<Widget> actions;
+
+  @override
+  State<DemoScaffold> createState() => _DemoScaffoldState();
+}
+
+class _DemoScaffoldState extends State<DemoScaffold> {
+  PausableSubscription? _subscription;
+  StreamSubscription<ResumeFailure>? _failureSub;
+  LifecycleCoordinator? _coordinator;
+  bool _resumeFailed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _attach();
+  }
+
+  void _attach() {
+    final binding = widget.lifecycle;
+    final coordinator = binding?.coordinator;
+    if (binding == null || coordinator == null) return;
+    _coordinator = coordinator;
+    final subscription = binding.createSubscription();
+    _subscription = subscription;
+    coordinator.register(subscription);
+    _failureSub = coordinator.failures
+        .where((f) => f.subscriptionName == binding.name)
+        .listen(_onResumeFailure);
+  }
+
+  void _detach() {
+    unawaited(_failureSub?.cancel());
+    _failureSub = null;
+    final subscription = _subscription;
+    if (subscription != null) _coordinator?.unregister(subscription);
+    _subscription = null;
+    _coordinator = null;
+  }
+
+  void _onResumeFailure(ResumeFailure failure) {
+    if (!mounted) return;
+    setState(() => _resumeFailed = true);
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+      SnackBar(
+        content: Text(
+          DemoLifecycleStrings.resumeFailed(
+            failure.subscriptionName,
+            failure.reason,
+          ),
+          style: const TextStyle(fontSize: kMinFontSize),
+        ),
+      ),
+    );
+  }
+
+  @override
+  void didUpdateWidget(DemoScaffold oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final oldCoordinator = oldWidget.lifecycle?.coordinator;
+    final newCoordinator = widget.lifecycle?.coordinator;
+    if (oldCoordinator != newCoordinator ||
+        oldWidget.lifecycle?.name != widget.lifecycle?.name) {
+      _detach();
+      _attach();
+    }
+    if (_resumeFailed &&
+        widget.subscriptionActive == true &&
+        oldWidget.subscriptionActive != true) {
+      _resumeFailed = false;
+    }
+  }
+
+  void _goBack() {
+    final onBack = widget.onBack;
+    if (onBack != null) {
+      onBack();
+    } else {
+      Navigator.of(context).maybePop();
+    }
+  }
+
+  @override
+  void dispose() {
+    _detach();
+    final result = widget.onDispose?.call();
+    if (result is Future<void>) {
+      unawaited(result.catchError((Object _) {}));
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final onTheory = widget.onOpenTheory;
+    final ds = DsSemanticColors.of(context);
+    final active = _resumeFailed ? false : widget.subscriptionActive;
+
+    return CallbackShortcuts(
+      bindings: {const SingleActivator(LogicalKeyboardKey.escape): _goBack},
+      child: Focus(
+        autofocus: true,
+        child: FocusTraversalGroup(
+          policy: ReadingOrderTraversalPolicy(),
+          child: Scaffold(
+            appBar: AppBar(
+              title: Text(widget.title),
+              bottom: PreferredSize(
+                preferredSize: const Size.fromHeight(1),
+                child: Divider(
+                  height: 1,
+                  thickness: 1,
+                  color: ds.subtleBorder,
+                ),
+              ),
+              actions: [
+                if (onTheory != null)
+                  Semantics(
+                    button: true,
+                    label: DemoScaffoldStrings.theoryTooltip,
+                    excludeSemantics: true,
+                    child: TextButton.icon(
+                      onPressed: onTheory,
+                      icon: const Icon(Icons.menu_book),
+                      label: const Text(DemoScaffoldStrings.theory),
+                      style:
+                          TextButton.styleFrom(
+                            foregroundColor: Theme.of(
+                              context,
+                            ).appBarTheme.foregroundColor,
+                            minimumSize: const Size(48, 48),
+                          ).copyWith(
+                            side: focusRingSide(
+                              Theme.of(context).colorScheme.onSurface,
+                            ),
+                          ),
+                    ),
+                  ),
+                ...widget.actions,
+              ],
+            ),
+            body: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (active != null)
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: DsSpacing.lg,
+                      vertical: DsSpacing.sm,
+                    ),
+                    decoration: BoxDecoration(
+                      color: ds.highContrast ? ds.neutralBg : Colors.white,
+                      border: Border(
+                        bottom: BorderSide(color: ds.subtleBorder),
+                      ),
+                    ),
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        DsLiveIndicator(
+                          active: active,
+                          activeLabel: DemoScaffoldStrings.subscriptionActive,
+                          inactiveLabel:
+                              DemoScaffoldStrings.subscriptionInactive,
+                        ),
+                      ],
+                    ),
+                  ),
+                Expanded(child: widget.body),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

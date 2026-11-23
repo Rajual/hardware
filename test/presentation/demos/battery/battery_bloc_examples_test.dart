@@ -1,9 +1,9 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/domain/failures/hardware_failure.dart';
-import 'package:hardware/domain/services/battery_service.dart';
-import 'package:hardware/presentation/demos/battery/bloc/battery_bloc.dart';
+import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/features/battery/domain/battery_service.dart';
+import 'package:hardware/features/battery/presentation/bloc/battery_bloc.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockBattery extends Mock implements BatteryService {}

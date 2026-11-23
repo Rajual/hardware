@@ -1,8 +1,8 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hardware/domain/entities/learning/challenge.dart';
-import 'package:hardware/domain/rules/learning/challenge_engine.dart';
-import 'package:hardware/presentation/learning/bloc/challenge_cubit.dart';
+import 'package:hardware/core/learning/challenge.dart';
+import 'package:hardware/core/learning/challenge_cubit.dart';
+import 'package:hardware/core/learning/challenge_engine.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../support/generators/learning_generators.dart';

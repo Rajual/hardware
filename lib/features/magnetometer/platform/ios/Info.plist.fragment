@@ -1,0 +1,4 @@
+<dict>
+	<key>NSMotionUsageDescription</key>
+	<string>Esta aplicación necesita acceder a los sensores de movimiento para registrar el campo magnético con el magnetómetro.</string>
+</dict>

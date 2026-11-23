@@ -2,9 +2,9 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hardware/domain/services/haptics_service.dart';
-import 'package:hardware/presentation/demos/haptics/bloc/haptics_cubit.dart';
-import 'package:hardware/presentation/demos/haptics/view/haptics_view.dart';
+import 'package:hardware/features/haptics/domain/haptics_service.dart';
+import 'package:hardware/features/haptics/presentation/bloc/haptics_cubit.dart';
+import 'package:hardware/features/haptics/presentation/view/haptics_view.dart';
 
 import '../../../support/mocks/mock_haptics_service.dart';
 

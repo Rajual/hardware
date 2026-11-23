@@ -1,10 +1,10 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/domain/entities/biometric_capability.dart';
-import 'package:hardware/domain/failures/hardware_failure.dart';
-import 'package:hardware/domain/services/biometric_service.dart';
-import 'package:hardware/presentation/demos/biometrics/bloc/biometric_bloc.dart';
+import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/features/biometrics/domain/biometric_capability.dart';
+import 'package:hardware/features/biometrics/domain/biometric_service.dart';
+import 'package:hardware/features/biometrics/presentation/bloc/biometric_bloc.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockBiometricService extends Mock implements BiometricService {}

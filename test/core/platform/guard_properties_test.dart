@@ -1,11 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter/services.dart';
-import 'package:flutter_test/flutter_test.dart' hide expect, test, group;
 import 'package:flutter_test/flutter_test.dart' as ft show expect;
 import 'package:glados/glados.dart';
+import 'package:hardware/core/feature/hardware_failure.dart';
 import 'package:hardware/core/platform/guard.dart';
-import 'package:hardware/domain/failures/hardware_failure.dart';
 
 final _cfg = ExploreConfig(numRuns: 100);
 

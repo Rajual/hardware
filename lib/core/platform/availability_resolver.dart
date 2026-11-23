@@ -1,7 +1,8 @@
 import 'dart:async';
 
-import '../../domain/entities/availability.dart';
-import '../../domain/entities/component_id.dart';
+import 'package:hardware/core/feature/component_id.dart';
+
+import 'package:hardware/core/platform/availability.dart';
 import 'platform_selector.dart';
 import 'support_matrix.dart';
 

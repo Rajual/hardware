@@ -1,0 +1,4 @@
+<dict>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Se usa Face ID para demostrar la autenticación biométrica del dispositivo.</string>
+</dict>

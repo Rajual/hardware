@@ -1,0 +1,4 @@
+<dict>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>La demo de GPS necesita acceder a tu ubicación mientras la app está en uso para mostrar la posición del dispositivo.</string>
+</dict>

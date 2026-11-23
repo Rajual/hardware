@@ -1,0 +1,3 @@
+<!-- Magnetómetro no requiere permisos de runtime adicionales en Android -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+</manifest>

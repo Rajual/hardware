@@ -1,9 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hardware/domain/entities/component_id.dart';
-import 'package:hardware/presentation/learning/content/code_insights.dart';
-import 'package:hardware/presentation/theory/theory_content.dart';
+import 'package:hardware/app/features_catalog.dart';
+import 'package:hardware/core/feature/component_id.dart';
+import 'package:hardware/core/learning/code_insights.dart';
 
 String _normalize(String text) => text.replaceAll(RegExp(r'\s+'), ' ').trim();
 

@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:fpdart/fpdart.dart';
 
-import '../../domain/failures/hardware_failure.dart';
+import 'package:hardware/core/feature/hardware_failure.dart';
 
 /// Traduce cualquier excepción/error en un [HardwareFailure] tipado.
 ///

@@ -1,0 +1,53 @@
+import 'package:hardware/core/feature/component_id.dart';
+import 'package:hardware/core/feature/theory_topic.dart';
+
+const TheoryTopic cameraTheoryTopic = TheoryTopic(
+  id: 'camera',
+  title: 'Cámara y captura multimedia',
+  summary:
+      'El acceso a las cámaras físicas del dispositivo requiere inicializar un '
+      'CameraController sobre una lente disponible (trasera o frontal), '
+      'configurar la resolución, el modo de flash y los niveles de zoom, y '
+      'liberar siempre el controlador al salir o pasar a segundo plano. '
+      'Los archivos capturados se almacenan únicamente en el directorio '
+      'temporal de la aplicación para proteger la privacidad y facilitar su '
+      'purga controlada.',
+  codeSnippet:
+      'final cameras = await availableCameras();\n'
+      'final controller = CameraController(\n'
+      '  cameras.first,\n'
+      '  ResolutionPreset.medium,\n'
+      '  enableAudio: false,\n'
+      ');\n'
+      'await controller.initialize();\n'
+      'final photo = await controller.takePicture();',
+  relatedDemo: ComponentId.camera,
+);
+
+const TheoryTopic permissionFlowTheoryTopic = TheoryTopic(
+  id: 'permission_flow',
+  title: 'Flujo de permisos',
+  summary:
+      'Un buen flujo de permisos solicita el acceso en el momento en que '
+      'se necesita, no al abrir la aplicación. Primero se consulta el '
+      'estado actual. Si es denegado, se muestra una justificación en '
+      'español que explica para qué se usará el permiso y se vuelve a '
+      'preguntar. Si está bloqueado de forma permanente, o restringido '
+      'por el sistema, solo queda guiar al usuario a los ajustes. '
+      'Mientras el permiso no esté concedido, la demo no inicia la '
+      'captura ni la lectura. Conviene pedir siempre el nivel mínimo, por '
+      'ejemplo ubicación mientras se usa la app en lugar de ubicación en '
+      'segundo plano.',
+  codeSnippet:
+      'Future<PermissionState> ensure(Permission permission) async {\n'
+      '  var status = await permission.status;\n'
+      '  if (status.isDenied) {\n'
+      '    status = await permission.request();\n'
+      '  }\n'
+      '  if (status.isPermanentlyDenied) {\n'
+      '    await openAppSettings();\n'
+      '  }\n'
+      '  return mapStatus(status);\n'
+      '}',
+  relatedDemo: ComponentId.camera,
+);

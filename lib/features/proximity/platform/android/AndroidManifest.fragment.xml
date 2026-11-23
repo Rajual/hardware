@@ -1,0 +1,3 @@
+<!-- Sensor de proximidad no requiere permisos adicionales -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+</manifest>

@@ -1,0 +1,22 @@
+import 'package:hardware/core/feature/component_id.dart';
+import 'package:hardware/core/feature/theory_topic.dart';
+
+const TheoryTopic barometerTheory = TheoryTopic(
+  id: 'barometer',
+  title: 'Barómetro',
+  summary:
+      'El barómetro mide la presión atmosférica absoluta en hectopascales (hPa) '
+      'o milibares. Permite inferir tendencias meteorológicas a corto plazo y '
+      'calcular variaciones de altitud relativa con precisión de centímetros '
+      'mediante la fórmula barométrica internacional. Como no todos los '
+      'teléfonos incluyen un sensor de presión físico (TYPE_PRESSURE), la '
+      'sonda de hardware verifica su presencia antes de habilitar la demo.',
+  codeSnippet:
+      'Stream<Result<BarometerSample>> watch(SamplingRate rate) =>\n'
+      '    adaptSensorStream<BarometerEvent, BarometerSample>(\n'
+      '      source: () => _factory(Duration(milliseconds: rate.milliseconds)),\n'
+      '      map: (e) => BarometerSample(hectopascals: e.pressure, at: _clock()),\n'
+      "      sensorName: 'el barómetro',\n"
+      '    );',
+  relatedDemo: ComponentId.barometer,
+);

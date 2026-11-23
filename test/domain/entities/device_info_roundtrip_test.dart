@@ -1,7 +1,6 @@
-import 'package:flutter_test/flutter_test.dart' hide expect;
 import 'package:flutter_test/flutter_test.dart' as ft show expect;
 import 'package:glados/glados.dart';
-import 'package:hardware/domain/entities/device_info.dart';
+import 'package:hardware/features/platform_channels/domain/device_info.dart';
 
 final _cfg = ExploreConfig(numRuns: 100);
 

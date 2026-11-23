@@ -1,14 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart' show TargetPlatform;
-import 'package:flutter_test/flutter_test.dart' hide expect, test, group;
 import 'package:flutter_test/flutter_test.dart' as ft show expect;
 import 'package:glados/glados.dart';
+import 'package:hardware/core/feature/component_id.dart';
+import 'package:hardware/core/platform/availability.dart';
 import 'package:hardware/core/platform/availability_resolver.dart';
 import 'package:hardware/core/platform/platform_selector.dart';
 import 'package:hardware/core/platform/support_matrix.dart';
-import 'package:hardware/domain/entities/availability.dart';
-import 'package:hardware/domain/entities/component_id.dart';
 
 final _cfg = ExploreConfig(numRuns: 100);
 

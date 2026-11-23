@@ -1,0 +1,4 @@
+<dict>
+	<key>NSMotionUsageDescription</key>
+	<string>Esta aplicación necesita acceder a los sensores para registrar cambios de presión atmosférica.</string>
+</dict>

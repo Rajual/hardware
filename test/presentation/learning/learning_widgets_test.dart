@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hardware/core/theme/app_theme.dart';
-import 'package:hardware/domain/entities/component_id.dart';
-import 'package:hardware/domain/entities/learning/challenge.dart';
-import 'package:hardware/domain/entities/learning/failure_explanation.dart';
-import 'package:hardware/domain/entities/learning/interpretation.dart';
-import 'package:hardware/domain/entities/learning/sample_window.dart';
-import 'package:hardware/presentation/learning/content/code_insights.dart';
-import 'package:hardware/presentation/learning/content/learning_texts.dart';
-import 'package:hardware/presentation/learning/theme/viz_palette.dart';
-import 'package:hardware/presentation/learning/widgets/challenge_card.dart';
-import 'package:hardware/presentation/learning/widgets/code_insight_card.dart';
-import 'package:hardware/presentation/learning/widgets/explanation_panel.dart';
-import 'package:hardware/presentation/learning/widgets/failure_explainer.dart';
-import 'package:hardware/presentation/learning/widgets/legend.dart';
-import 'package:hardware/presentation/learning/widgets/live_chart.dart';
+import 'package:hardware/core/design_system/molecules/series_legend.dart';
+import 'package:hardware/core/design_system/organisms/challenge_card.dart';
+import 'package:hardware/core/design_system/organisms/code_insight_card.dart';
+import 'package:hardware/core/design_system/organisms/explanation_panel.dart';
+import 'package:hardware/core/design_system/organisms/failure_explainer.dart';
+import 'package:hardware/core/design_system/organisms/live_chart.dart';
+import 'package:hardware/core/design_system/theme/app_theme.dart';
+import 'package:hardware/core/design_system/theme/viz_palette.dart';
+import 'package:hardware/core/feature/component_id.dart';
+import 'package:hardware/core/learning/challenge.dart';
+import 'package:hardware/core/learning/code_insights.dart';
+import 'package:hardware/core/learning/failure_explanation.dart';
+import 'package:hardware/core/learning/interpretation.dart';
+import 'package:hardware/core/learning/learning_texts.dart';
+import 'package:hardware/core/learning/sample_window.dart';
 
 Widget _host(Widget child, {double width = 400, double scale = 1}) {
   return MaterialApp(

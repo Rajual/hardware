@@ -1,32 +1,42 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hardware/app/app.dart';
-import 'package:hardware/core/di/service_locator.dart';
+import 'package:hardware/app/features_catalog.dart';
+import 'package:hardware/core/infra/service_locator.dart';
 
 const _permissionChannel = MethodChannel(
   'flutter.baseflow.com/permissions/methods',
 );
+const _probesChannel = MethodChannel('hardware/probes');
 
 void main() {
   setUp(() {
-    // El arranque usa siempre PermissionGateway real; se responde al canal
-    // de inmediato para que las consultas de estado no dejen temporizadores
-    // pendientes en la prueba.
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(_permissionChannel, (call) async {
-          switch (call.method) {
-            case 'checkPermissionStatus':
-            case 'checkServiceStatus':
-              return 1;
-            default:
-              return null;
-          }
-        });
+    defaultHardwareRegistrar = registerCatalogDependencies;
+    // El arranque usa siempre PermissionGateway y DeviceHardwareProbe reales;
+    // se responde a ambos canales de inmediato para que las consultas de
+    // estado no dejen temporizadores pendientes en la prueba.
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(_permissionChannel, (call) async {
+      switch (call.method) {
+        case 'checkPermissionStatus':
+        case 'checkServiceStatus':
+          return 1;
+        default:
+          return null;
+      }
+    });
+    messenger.setMockMethodCallHandler(
+      _probesChannel,
+      (call) async => <String, dynamic>{},
+    );
   });
 
   tearDown(() async {
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(_permissionChannel, null);
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(_permissionChannel, null);
+    messenger.setMockMethodCallHandler(_probesChannel, null);
     await resetServiceLocator();
   });
 

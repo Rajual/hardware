@@ -1,0 +1,4 @@
+<dict>
+    <key>NSBluetoothAlwaysUsageDescription</key>
+    <string>La demo BLE necesita buscar dispositivos Bluetooth cercanos.</string>
+</dict>

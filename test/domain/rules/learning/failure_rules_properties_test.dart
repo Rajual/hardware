@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart' as ft show expect;
 import 'package:glados/glados.dart';
-import 'package:hardware/core/logging/secure_logger.dart';
-import 'package:hardware/domain/entities/learning/failure_explanation.dart';
-import 'package:hardware/domain/failures/hardware_failure.dart';
-import 'package:hardware/domain/rules/learning/failure_rules.dart';
+import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/core/infra/secure_logger.dart';
+import 'package:hardware/core/learning/failure_explanation.dart';
+import 'package:hardware/core/learning/failure_rules.dart';
 
 final _cfg = ExploreConfig(numRuns: 100);
 

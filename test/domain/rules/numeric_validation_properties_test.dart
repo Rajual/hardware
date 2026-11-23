@@ -1,9 +1,8 @@
-import 'package:flutter_test/flutter_test.dart' hide expect;
 import 'package:flutter_test/flutter_test.dart' as ft show expect;
 import 'package:glados/glados.dart';
-import 'package:hardware/domain/rules/layout.dart';
-import 'package:hardware/domain/rules/sensor_display.dart';
-import 'package:hardware/domain/rules/validators.dart';
+import 'package:hardware/core/sensor_stream/sensor_display.dart';
+import 'package:hardware/core/sensor_stream/validators.dart';
+import 'package:hardware/features/home/domain/layout.dart';
 
 final _cfg = ExploreConfig(numRuns: 100);
 

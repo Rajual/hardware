@@ -1,8 +1,7 @@
-import 'package:flutter_test/flutter_test.dart' hide expect;
 import 'package:flutter_test/flutter_test.dart' as ft show expect;
 import 'package:glados/glados.dart';
-import 'package:hardware/domain/entities/pointer_state.dart';
-import 'package:hardware/domain/rules/pointer_rules.dart';
+import 'package:hardware/features/multi_touch/domain/pointer_rules.dart';
+import 'package:hardware/features/multi_touch/domain/pointer_state.dart';
 
 final _cfg = ExploreConfig(numRuns: 100);
 

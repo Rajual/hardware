@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/domain/failures/hardware_failure.dart';
-import 'package:hardware/domain/services/ble_service.dart';
+import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/features/ble/domain/ble_service.dart';
 
 /// Doble de prueba para la demo BLE (no se usa en producción).
 class MockBleService implements BleService {

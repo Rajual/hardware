@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart' as ft show expect;
 import 'package:glados/glados.dart';
-import 'package:hardware/domain/entities/learning/sample_window.dart';
+import 'package:hardware/core/learning/sample_window.dart';
 
 import '../../../support/generators/learning_generators.dart';
 

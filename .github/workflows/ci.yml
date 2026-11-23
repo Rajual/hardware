@@ -20,6 +20,10 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
+      - name: Check Feature Portability
+        run: dart run tool/check_feature_portability.dart
+      - name: Verify Platform Declarations Sync
+        run: dart run tool/sync_platform_declarations.dart
       - run: flutter analyze
       - run: flutter test
 

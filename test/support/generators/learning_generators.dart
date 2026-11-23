@@ -1,6 +1,6 @@
 import 'package:glados/glados.dart';
-import 'package:hardware/domain/entities/learning/challenge.dart';
-import 'package:hardware/domain/rules/learning/challenge_engine.dart';
+import 'package:hardware/core/learning/challenge.dart';
+import 'package:hardware/core/learning/challenge_engine.dart';
 
 /// Instante base de los escenarios generados (UTC, sin reloj real).
 final DateTime kGeneratedEpoch = DateTime.utc(2025, 1, 1);

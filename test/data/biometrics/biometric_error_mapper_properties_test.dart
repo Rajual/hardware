@@ -1,10 +1,10 @@
 import 'package:flutter/services.dart';
-import 'package:flutter_test/flutter_test.dart' hide expect;
 import 'package:flutter_test/flutter_test.dart' as ft show expect;
+import 'package:flutter_test/flutter_test.dart' hide expect;
 import 'package:glados/glados.dart';
-import 'package:hardware/data/biometrics/biometric_error_mapper.dart';
-import 'package:hardware/data/biometrics/real_biometric_service.dart';
-import 'package:hardware/domain/failures/hardware_failure.dart';
+import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/features/biometrics/data/biometric_error_mapper.dart';
+import 'package:hardware/features/biometrics/data/real_biometric_service.dart';
 import 'package:local_auth/local_auth.dart';
 
 final _cfg = ExploreConfig(numRuns: 100);

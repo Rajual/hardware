@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hardware/core/theme/app_theme.dart';
-import 'package:hardware/domain/entities/geo_position.dart';
-import 'package:hardware/domain/entities/learning/challenge.dart';
-import 'package:hardware/domain/failures/hardware_failure.dart';
-import 'package:hardware/presentation/demos/gps/bloc/gps_bloc.dart';
-import 'package:hardware/presentation/demos/gps/view/gps_view.dart';
-import 'package:hardware/presentation/learning/bloc/trail_cubit.dart';
-import 'package:hardware/presentation/learning/content/learning_texts.dart';
-import 'package:hardware/presentation/widgets/demo_lifecycle.dart';
-import 'package:hardware/presentation/widgets/demo_scaffold.dart';
+import 'package:hardware/core/design_system/templates/demo_scaffold.dart';
+import 'package:hardware/core/design_system/theme/app_theme.dart';
+import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/core/learning/challenge.dart';
+import 'package:hardware/core/learning/learning_texts.dart';
+import 'package:hardware/core/platform/demo_lifecycle.dart';
+import 'package:hardware/features/gps/domain/geo_position.dart';
+import 'package:hardware/features/gps/presentation/bloc/gps_bloc.dart';
+import 'package:hardware/features/gps/presentation/bloc/trail_cubit.dart';
+import 'package:hardware/features/gps/presentation/view/gps_view.dart';
 
 import '../../../support/mocks/mock_gps_service.dart';
 import '../../../support/mocks/mock_permission_gateway.dart';

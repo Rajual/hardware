@@ -1,8 +1,7 @@
-import 'package:flutter_test/flutter_test.dart' hide expect;
 import 'package:flutter_test/flutter_test.dart' as ft show expect;
 import 'package:glados/glados.dart';
-import 'package:hardware/core/logging/secure_logger.dart';
-import 'package:hardware/domain/entities/sensitive_value.dart';
+import 'package:hardware/core/infra/secure_logger.dart';
+import 'package:hardware/core/infra/sensitive_value.dart';
 
 final _cfg = ExploreConfig(numRuns: 100);
 

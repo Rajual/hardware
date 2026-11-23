@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/domain/failures/hardware_failure.dart';
-import 'package:hardware/domain/services/network_service.dart';
+import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/features/connectivity/domain/network_service.dart';
 
 /// Doble de prueba para la demo de red (no se usa en producción): alterna
 /// entre Wi-Fi y sin conexión.

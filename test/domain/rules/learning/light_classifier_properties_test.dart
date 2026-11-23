@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart' as ft show expect;
 import 'package:glados/glados.dart';
-import 'package:hardware/domain/entities/learning/interpretation.dart';
-import 'package:hardware/domain/rules/learning/challenge_engine.dart';
-import 'package:hardware/domain/rules/learning/learning_constants.dart';
-import 'package:hardware/domain/rules/learning/light_rules.dart';
+import 'package:hardware/core/learning/challenge_engine.dart';
+import 'package:hardware/core/learning/interpretation.dart';
+import 'package:hardware/core/learning/learning_constants.dart';
+import 'package:hardware/features/light_sensor/domain/light_rules.dart';
 
 final _cfg = ExploreConfig(numRuns: 100);
 final _at = DateTime(2024);

@@ -12,6 +12,7 @@ import UIKit
       DeviceInfoRegistrar.register(with: registrar.messenger())
       TickerRegistrar.register(with: registrar.messenger())
       NativeViewRegistrar.register(with: registrar)
+      HardwareProbeRegistrar.register(with: registrar.messenger())
     }
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }

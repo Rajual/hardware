@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hardware/core/theme/app_theme.dart';
-import 'package:hardware/domain/entities/availability.dart';
-import 'package:hardware/domain/entities/component_id.dart';
-import 'package:hardware/domain/entities/hardware_card_model.dart';
-import 'package:hardware/domain/entities/permission_state.dart';
-import 'package:hardware/domain/rules/card_rules.dart';
-import 'package:hardware/presentation/home/home_strings.dart';
-import 'package:hardware/presentation/home/widgets/hardware_card.dart';
-import 'package:hardware/presentation/widgets/demo_scaffold.dart';
+import 'package:hardware/core/design_system/templates/demo_scaffold.dart';
+import 'package:hardware/core/design_system/theme/app_theme.dart';
+import 'package:hardware/core/feature/component_id.dart';
+import 'package:hardware/core/permissions/permission_state.dart';
+import 'package:hardware/core/platform/availability.dart';
+import 'package:hardware/features/home/domain/card_rules.dart';
+import 'package:hardware/features/home/domain/hardware_card_model.dart';
+import 'package:hardware/features/home/presentation/home_strings.dart';
+import 'package:hardware/features/home/presentation/widgets/hardware_card.dart';
 
 /// Pruebas de widget de accesibilidad (Req. 18.1, 18.2, 18.6, 18.7, 18.8).
 void main() {

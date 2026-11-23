@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart' as ft show expect;
 import 'package:glados/glados.dart';
-import 'package:hardware/domain/entities/learning/challenge.dart';
-import 'package:hardware/domain/rules/learning/challenge_engine.dart';
+import 'package:hardware/core/learning/challenge.dart';
+import 'package:hardware/core/learning/challenge_engine.dart';
 
 import '../../../support/generators/learning_generators.dart';
 

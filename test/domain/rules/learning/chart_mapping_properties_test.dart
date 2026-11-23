@@ -1,9 +1,8 @@
 import 'dart:math' as math;
 
-import 'package:flutter_test/flutter_test.dart' hide expect;
 import 'package:flutter_test/flutter_test.dart' as ft show expect;
 import 'package:glados/glados.dart';
-import 'package:hardware/domain/rules/learning/chart_mapping.dart';
+import 'package:hardware/core/learning/chart_mapping.dart';
 
 final _cfg = ExploreConfig(numRuns: 100);
 

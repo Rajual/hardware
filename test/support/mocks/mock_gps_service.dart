@@ -1,11 +1,11 @@
 import 'dart:async';
 
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/domain/entities/accuracy_level.dart';
-import 'package:hardware/domain/entities/geo_position.dart';
-import 'package:hardware/domain/failures/hardware_failure.dart';
-import 'package:hardware/domain/services/gps_service.dart';
-import 'package:hardware/domain/services/ip_location_service.dart';
+import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/features/gps/domain/accuracy_level.dart';
+import 'package:hardware/features/gps/domain/geo_position.dart';
+import 'package:hardware/features/gps/domain/gps_service.dart';
+import 'package:hardware/features/gps/domain/ip_location_service.dart';
 
 /// Doble de prueba para la demo de GPS (no se usa en producción): las
 /// posiciones se emiten con [emit] y los fallos con [emitFailure].

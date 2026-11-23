@@ -1,5 +1,6 @@
-import '../../domain/entities/availability.dart';
-import '../../domain/entities/component_id.dart';
+import 'package:hardware/core/feature/component_id.dart';
+
+import 'package:hardware/core/platform/availability.dart';
 import 'platform_selector.dart';
 
 /// Matriz de soporte 21×6 (Requisito 2.2).

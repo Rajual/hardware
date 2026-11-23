@@ -3,11 +3,11 @@ import 'dart:async';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/domain/entities/accel_sample.dart';
-import 'package:hardware/domain/entities/sampling_rate.dart';
-import 'package:hardware/domain/failures/hardware_failure.dart';
-import 'package:hardware/domain/services/accelerometer_service.dart';
-import 'package:hardware/presentation/demos/accelerometer/bloc/accelerometer_bloc.dart';
+import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/core/sensor_stream/sampling_rate.dart';
+import 'package:hardware/features/accelerometer/domain/accel_sample.dart';
+import 'package:hardware/features/accelerometer/domain/accelerometer_service.dart';
+import 'package:hardware/features/accelerometer/presentation/bloc/accelerometer_bloc.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockAccelerometerService extends Mock implements AccelerometerService {}

@@ -1,10 +1,10 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/domain/entities/permission_state.dart';
-import 'package:hardware/domain/failures/hardware_failure.dart';
-import 'package:hardware/domain/services/permission_gateway.dart';
-import 'package:hardware/presentation/permissions/permission_flow_bloc.dart';
+import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/core/permissions/permission_flow_bloc.dart';
+import 'package:hardware/core/permissions/permission_gateway.dart';
+import 'package:hardware/core/permissions/permission_state.dart';
 
 import '../support/mocks/mock_permission_gateway.dart';
 
