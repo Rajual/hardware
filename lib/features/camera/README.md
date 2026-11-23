@@ -1,42 +1,81 @@
-# Módulo de Cámara (`camera`)
+# Feature: Cámara CMOS (`camera`)
 
-Módulo autocontenido para captura de fotos, grabación de video, selección de lente (frontal/trasera), control de flash y zoom en dispositivos móviles, macOS y Web.
+Vista previa en vivo con retícula de tercios, captura de fotos/video, cambio de lente, flash y zoom lineal.
 
-## Capacidades de Hardware
-- Inicialización y control del ciclo de vida del sensor de cámara mediante el plugin `camera`.
-- Vista previa en tiempo real (`CameraPreview`) con manejo de orientación.
-- Captura de fotografía (`takePicture`) y grabación de video (`startVideoRecording`, `stopVideoRecording`).
-- Alternancia de lentes disponibles (`CameraLens.front`, `CameraLens.back`).
-- Control de modo de flash (`off`, `auto`, `always`, `torch`).
-- Control de nivel de zoom lineal dentro de los límites del sensor (`minZoom` a `maxZoom`).
-- Limpieza automática de recursos y captura de archivos solo en directorio temporal.
-- Manejo estricto de permisos mediante `PermissionGateway` y fallback tipado con `HardwareFailure`.
+- **Plataformas soportadas**: Android, iOS, Web, macOS
+- **Búsqueda rápida en el repositorio**: `[FEATURE: camera]`
 
-## Estructura del Feature
-```
-lib/features/camera/
-├── domain/
-│   └── camera_service.dart
-├── data/
-│   └── real_camera_service.dart
-├── presentation/
-│   ├── bloc/
-│   │   ├── camera_bloc.dart
-│   │   ├── camera_event.dart
-│   │   └── camera_state.dart
-│   └── view/
-│       └── camera_view.dart
-├── theory/
-│   └── camera_theory.dart
-├── platform/
-│   ├── android/AndroidManifest.fragment.xml
-│   └── ios/Info.plist.fragment
-├── camera_feature.dart
-└── README.md
+---
+
+## 1. Configuración en Flutter
+
+**Dependencias (`pubspec.yaml`)**:
+```yaml
+dependencies:
+  camera: ^0.12.0+1
+  image_picker: ^1.2.2
+  path_provider: ^2.1.5
+  permission_handler: 12.0.1
 ```
 
-## Portabilidad hacia otro proyecto
-1. Copiar la carpeta `lib/features/camera/` a tu proyecto.
-2. Asegurar que las dependencias `camera`, `flutter_bloc`, `get_it`, `fpdart` y el núcleo compartido (`lib/shared/`, `lib/core/`) estén en el proyecto.
-3. Declarar los permisos en `AndroidManifest.xml` e `Info.plist` guiándote con los fragmentos en `platform/`.
-4. Registrar el módulo mediante `cameraFeature` en tu catálogo de features.
+- **Plugin / API**: `camera: ^0.12.0+1`, `image_picker: ^1.2.2`, `path_provider: ^2.1.5`, `permission_handler: 12.0.1`
+- **Permisos en runtime**: Solicita `Permission.camera` vía `PermissionGateway` antes de inicializar el controlador.
+
+---
+
+## 2. Configuración Nativa
+
+### Android (`android/app/src/main/AndroidManifest.xml`)
+```xml
+<!-- [FEATURE: camera] Acceso a cámara CMOS (foto y video). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
+</manifest>
+```
+- **Notas Android**: Declarar `android.permission.CAMERA` y `<uses-feature android:name="android.hardware.camera" android:required="false"/>`.
+
+### iOS (`ios/Runner/Info.plist`)
+```xml
+<!-- [FEATURE: camera] Descripción de uso de cámara en iOS. -->
+<dict>
+    <key>NSCameraUsageDescription</key>
+    <string>Se usa la cámara para mostrar la vista previa y capturar fotos o video en la demo de cámara.</string>
+</dict>
+```
+
+**`ios/Podfile`** (`permission_handler`):
+```ruby
+# [FEATURE: camera] Macro requerida por permission_handler en ios/Podfile
+GCC_PREPROCESSOR_DEFINITIONS += [
+  'PERMISSION_CAMERA=1',
+]
+```
+- **Notas iOS**: Declarar `NSCameraUsageDescription` en `Info.plist` y habilitar `PERMISSION_CAMERA=1` en `ios/Podfile`.
+
+### Desktop / Web
+- En macOS habilitar `com.apple.security.device.camera` en entitlements.
+
+> **Nota clave para producción**: Libera siempre `CameraController.dispose()` al pasar a `paused` o salir de la vista; dejar la cámara abierta bloquea el hardware para todo el sistema.
+
+---
+
+## 3. Mapa de Archivos Clave (para presentar en vivo)
+
+| Capa / Rol | Archivo |
+| :--- | :--- |
+| Manifiesto y DI | [`camera_feature.dart`](camera_feature.dart) |
+| Dominio | [`domain/camera_service.dart`](domain/camera_service.dart) |
+| Servicio Flutter real | [`data/real_camera_service.dart`](data/real_camera_service.dart) |
+| Estado (BLoC) | [`presentation/bloc/camera_bloc.dart`](presentation/bloc/camera_bloc.dart) |
+| Vista e interactividad | [`presentation/view/camera_view.dart`](presentation/view/camera_view.dart) |
+| Teoría in-app | [`theory/camera_theory.dart`](theory/camera_theory.dart) |
+
+---
+
+## 4. Cómo reutilizar este módulo en otro proyecto
+
+1. Copia la carpeta `lib/features/camera/` a tu proyecto junto con el núcleo compartido `lib/core/` (o los contratos equivalentes de `FeatureManifest`, `HardwareFailure` y `PermissionGateway`).
+2. Agrega las dependencias de [`platform/pubspec_dependencies.yaml`](platform/pubspec_dependencies.yaml) a tu `pubspec.yaml`.
+3. Integra los fragmentos nativos de [`platform/android/AndroidManifest.fragment.xml`](platform/android/AndroidManifest.fragment.xml) y [`platform/ios/Info.plist.fragment`](platform/ios/Info.plist.fragment) (y los registradores en `platform/native/` si existen).
+4. Registra el manifiesto en tu catálogo de features (`lib/app/features_catalog.dart`).

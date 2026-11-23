@@ -1,3 +1,5 @@
+import 'dart:isolate';
+
 import 'package:fpdart/fpdart.dart';
 
 import 'package:hardware/core/feature/hardware_failure.dart';
@@ -7,6 +9,14 @@ import '../domain/fibonacci_service.dart';
 import 'fibonacci_dart.dart';
 import 'fibonacci_native.dart';
 
+/// Función top-level ejecutada dentro de `Isolate.run`.
+///
+/// No captura ningún `DynamicLibrary` ni closure del hilo principal: el
+/// Isolate trabajador abre `libfibonacci` localmente mediante `loadNativeFib()`,
+/// evitando `Illegal argument in isolate message: (object is a DynamicLibrary)`.
+Result<FibonacciResult> _computeTimedInWorker(int n) =>
+    RealFibonacciService().computeTimedSync(n);
+
 /// Fibonacci vía `dart:ffi` con comparación contra Dart (Req. 11.6, 2.6).
 ///
 /// Si la biblioteca nativa no se puede cargar (o en Web), el resultado de
@@ -14,8 +24,10 @@ import 'fibonacci_native.dart';
 /// comparar (Req. 11.8).
 class RealFibonacciService implements FibonacciService {
   RealFibonacciService({int Function(int)? nativeFib})
-    : _native = nativeFib ?? loadNativeFib();
+    : _hasCustomNative = nativeFib != null,
+      _native = nativeFib ?? loadNativeFib();
 
+  final bool _hasCustomNative;
   final int Function(int)? _native;
 
   /// Verdadero si la función C está disponible.
@@ -25,8 +37,8 @@ class RealFibonacciService implements FibonacciService {
   Future<Result<int>> compute(int n) async =>
       (await computeTimed(n)).map((r) => r.value);
 
-  /// Calcula con ambas implementaciones y mide cada una en µs.
-  Future<Result<FibonacciResult>> computeTimed(int n) async {
+  /// Calcula síncronamente con ambas implementaciones y mide cada una en µs.
+  Result<FibonacciResult> computeTimedSync(int n) {
     if (n < 0 || n > kFibMaxInput) {
       return left(const UnknownFailure('El valor debe estar entre 0 y 90.'));
     }
@@ -58,6 +70,26 @@ class RealFibonacciService implements FibonacciService {
       );
     } catch (e) {
       return left(UnknownFailure('Error al calcular Fibonacci: $e'));
+    }
+  }
+
+  /// Calcula con ambas implementaciones en el hilo actual y mide cada una en µs.
+  Future<Result<FibonacciResult>> computeTimed(int n) async =>
+      computeTimedSync(n);
+
+  /// Ejecuta el cálculo en un Isolate de fondo (`Isolate.run`), abriendo
+  /// `DynamicLibrary` dentro del propio Isolate trabajador.
+  Future<Result<FibonacciResult>> computeTimedInIsolate(int n) async {
+    if (_hasCustomNative) {
+      return computeTimedSync(n);
+    }
+    try {
+      return await Isolate.run(() => _computeTimedInWorker(n));
+    } on UnsupportedError {
+      // Web no soporta Isolate.run: degrada limpiamente al hilo actual.
+      return computeTimedSync(n);
+    } catch (e) {
+      return left(UnknownFailure('Error al ejecutar FFI en Isolate: $e'));
     }
   }
 }

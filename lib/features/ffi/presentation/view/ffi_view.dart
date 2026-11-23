@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hardware/core/design_system/design_system.dart';
+import 'package:hardware/core/feature/component_id.dart';
+import 'package:hardware/core/learning/code_insights.dart';
 
 import '../bloc/ffi_cubit.dart';
 
@@ -17,7 +19,8 @@ abstract final class FfiViewStrings {
   static String value(int v) => 'fib = $v';
 }
 
-/// Vista de FFI (Req. 11.6-11.8, Stitch Feature 21: Benchmark ABI C vs Dart).
+/// Vista de FFI (Req. 11.6-11.8, Stitch Feature 21: Direct Native Interop
+/// con bindings `ffigen` y modo `Isolate.run`).
 class FfiView extends StatefulWidget {
   const FfiView({this.onOpenTheory, this.onBack, super.key});
 
@@ -46,6 +49,8 @@ class _FfiViewState extends State<FfiView> {
         final r = state.result;
         final onlyDart = !cubit.nativeAvailable || state.onlyDart;
         const body = TextStyle(fontSize: kMinFontSize);
+        final insight = codeInsightFor(ComponentId.ffi);
+
         return DemoScaffold(
           title: FfiViewStrings.title,
           onOpenTheory: widget.onOpenTheory,
@@ -62,10 +67,10 @@ class _FfiViewState extends State<FfiView> {
                   ),
                 ),
               DsSectionCard(
-                eyebrow: 'INTEROPERABILIDAD C ABI • DART:FFI',
+                eyebrow: 'DIRECT NATIVE INTEROP • FFIGEN + DART:FFI',
                 title: 'Cálculo nativo de Fibonacci (64-bit)',
                 trailing: DsBadge(
-                  label: onlyDart ? 'Modo Dart' : 'C Nativo Activo',
+                  label: onlyDart ? 'Modo Dart' : 'ffigen Activo',
                   tone: onlyDart ? DsTone.warning : DsTone.success,
                   showDot: true,
                 ),
@@ -81,6 +86,17 @@ class _FfiViewState extends State<FfiView> {
                         labelText: FfiViewStrings.input,
                         border: OutlineInputBorder(),
                       ),
+                    ),
+                    const SizedBox(height: 12),
+                    DsChipSelector<bool>(
+                      label: 'Modelo de hilo (Direct Native Interop)',
+                      options: const [false, true],
+                      selected: state.useIsolate,
+                      labelOf: (iso) => iso
+                          ? 'Isolate.run (Sin bloqueo UI)'
+                          : 'Hilo principal (Síncrono)',
+                      onSelected: (iso) =>
+                          cubit.setIsolateMode(useIsolate: iso),
                     ),
                     const SizedBox(height: 12),
                     ElevatedButton(
@@ -115,6 +131,10 @@ class _FfiViewState extends State<FfiView> {
                 DsSectionCard(
                   eyebrow: 'BENCHMARK DE MICROSEGUNDOS',
                   title: FfiViewStrings.result,
+                  trailing: DsBadge(
+                    label: state.useIsolate ? 'Vía Isolate.run' : 'Síncrono',
+                    tone: DsTone.info,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -148,17 +168,17 @@ class _FfiViewState extends State<FfiView> {
               ],
               const SizedBox(height: 16),
               DsMissionChecklistCard(
-                title: 'Reto Rendimiento ABI C',
+                title: 'Reto Direct Native Interop (ffigen)',
                 missions: [
                   DsMissionItem(
-                    title: '1. Invocar función FFI de 64 bits',
+                    title: '1. Invocar binding tipado ffigen (64 bits)',
                     subtitle: 'Ingresa un valor n (0 a 90) y pulsa Ejecutar.',
                     done: r != null,
                   ),
                   DsMissionItem(
-                    title: '2. Comparar latencia en microsegundos (µs)',
-                    subtitle: 'Observa el tiempo medido entre Dart y C.',
-                    done: r != null,
+                    title: '2. Probar descarga a Isolate.run',
+                    subtitle: 'Selecciona Isolate.run para no bloquear el hilo UI.',
+                    done: state.useIsolate && r != null,
                   ),
                   DsMissionItem(
                     title: '3. Calcular orden alto (n ≥ 40)',
@@ -167,6 +187,13 @@ class _FfiViewState extends State<FfiView> {
                   ),
                 ],
               ),
+              if (insight != null) ...[
+                const SizedBox(height: 16),
+                CodeInsightCard(
+                  insight: insight,
+                  onOpenTheory: widget.onOpenTheory,
+                ),
+              ],
             ],
           ),
         );

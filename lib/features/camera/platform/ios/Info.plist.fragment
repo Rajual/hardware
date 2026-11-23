@@ -1,4 +1,5 @@
+<!-- [FEATURE: camera] Descripción de uso de cámara en iOS. -->
 <dict>
-	<key>NSCameraUsageDescription</key>
-	<string>Se usa la cámara para mostrar la vista previa y capturar fotos o video en la demo de cámara.</string>
+    <key>NSCameraUsageDescription</key>
+    <string>Se usa la cámara para mostrar la vista previa y capturar fotos o video en la demo de cámara.</string>
 </dict>

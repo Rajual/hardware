@@ -13,6 +13,12 @@ abstract final class TheoryStrings {
   static const String description = 'Descripción';
   static const String privacyTitle = 'Resumen de normativas de privacidad';
   static const String unsupportedPrefix = 'No se puede abrir la demo: ';
+  static const String nativeSetupTitle = 'Configuración Flutter y Nativa';
+  static const String flutterDepsLabel = 'Flutter (pubspec.yaml)';
+  static const String androidConfigLabel = 'Android';
+  static const String iosConfigLabel = 'iOS';
+  static const String desktopWebLabel = 'Desktop / Web';
+  static const String keyFilesLabel = 'Archivos clave en el repositorio';
 }
 
 /// Sección teórica alimentada dinámicamente por los temas de cada feature
@@ -152,12 +158,107 @@ class _TopicCard extends StatelessWidget {
             code: topic.codeSnippet,
             semanticsLabel: 'Fragmento de código de ${topic.title}',
           ),
+          if (topic.nativeSetup != null) ...[
+            const SizedBox(height: DsSpacing.lg),
+            _NativeSetupSection(setup: topic.nativeSetup!),
+          ],
           if (extra != null) ...[
             const SizedBox(height: DsSpacing.lg),
             extra!,
           ],
         ],
       ),
+    );
+  }
+}
+
+class _NativeSetupSection extends StatelessWidget {
+  const _NativeSetupSection({required this.setup});
+
+  final NativeSetupSpec setup;
+
+  @override
+  Widget build(BuildContext context) {
+    final ds = DsSemanticColors.of(context);
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.all(DsSpacing.md),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surfaceContainerLowest,
+        borderRadius: BorderRadius.circular(DsRadius.md),
+        border: Border.all(color: ds.subtleBorder),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const DsSectionHeader(title: TheoryStrings.nativeSetupTitle),
+          const SizedBox(height: DsSpacing.sm),
+          _SetupRow(
+            label: TheoryStrings.flutterDepsLabel,
+            value: setup.flutterDependencies,
+          ),
+          const SizedBox(height: DsSpacing.sm),
+          _SetupRow(
+            label: TheoryStrings.androidConfigLabel,
+            value: setup.androidConfig,
+          ),
+          const SizedBox(height: DsSpacing.sm),
+          _SetupRow(
+            label: TheoryStrings.iosConfigLabel,
+            value: setup.iosConfig,
+          ),
+          if (setup.desktopOrWebNotes != null) ...[
+            const SizedBox(height: DsSpacing.sm),
+            _SetupRow(
+              label: TheoryStrings.desktopWebLabel,
+              value: setup.desktopOrWebNotes!,
+            ),
+          ],
+          if (setup.keyFiles.isNotEmpty) ...[
+            const SizedBox(height: DsSpacing.sm),
+            Text(
+              TheoryStrings.keyFilesLabel,
+              style: _bold.copyWith(color: theme.colorScheme.onSurface),
+            ),
+            const SizedBox(height: DsSpacing.xs),
+            for (final file in setup.keyFiles)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 2),
+                child: Text(
+                  '• $file',
+                  style: TextStyle(
+                    fontFamily: 'monospace',
+                    fontSize: 13,
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _SetupRow extends StatelessWidget {
+  const _SetupRow({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: _bold.copyWith(color: theme.colorScheme.onSurface),
+        ),
+        const SizedBox(height: 2),
+        Text(value, style: _body),
+      ],
     );
   }
 }

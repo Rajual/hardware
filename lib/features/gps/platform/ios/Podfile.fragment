@@ -1,0 +1,4 @@
+# [FEATURE: gps] Macro requerida por permission_handler en ios/Podfile
+GCC_PREPROCESSOR_DEFINITIONS += [
+  'PERMISSION_LOCATION_WHENINUSE=1',
+]

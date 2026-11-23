@@ -1,0 +1,4 @@
+# [FEATURE: connectivity] Macro requerida por permission_handler para leer SSID en iOS
+GCC_PREPROCESSOR_DEFINITIONS += [
+  'PERMISSION_LOCATION_WHENINUSE=1',
+]

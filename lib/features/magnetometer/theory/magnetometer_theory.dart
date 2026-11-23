@@ -19,4 +19,15 @@ const TheoryTopic magnetometerTheory = TheoryTopic(
       "      sensorName: 'el magnetómetro',\n"
       '    );',
   relatedDemo: ComponentId.magnetometer,
+  nativeSetup: NativeSetupSpec(
+    flutterDependencies: 'sensors_plus: ^7.1.1',
+    androidConfig: 'Sin permisos de runtime en AndroidManifest.xml.',
+    iosConfig: 'Info.plist: NSMotionUsageDescription.',
+    desktopOrWebNotes: 'Solo disponible en Android e iOS.',
+    keyFiles: [
+      'lib/features/magnetometer/data/real_magnetometer_service.dart',
+      'lib/features/magnetometer/platform/ios/Info.plist.fragment',
+      'lib/features/magnetometer/README.md',
+    ],
+  ),
 );

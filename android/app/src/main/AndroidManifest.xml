@@ -1,28 +1,56 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Permisos declarados: solo los usados por las demos. -->
+    <!-- ===================================================================== -->
+    <!-- Permisos declarados por feature (solo los usados por las 21 demos).   -->
+    <!-- Usa Ctrl+Shift+F -> "[FEATURE: <id>]" para localizar cada hardware.   -->
+    <!-- ===================================================================== -->
+
+    <!-- [FEATURE: connectivity] [FEATURE: gps] Estado de red, Wi-Fi e IP -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+
+    <!-- [FEATURE: camera] Vista previa, fotografía y video -->
     <uses-permission android:name="android.permission.CAMERA"/>
+
+    <!-- [FEATURE: audio] Grabación de micrófono -->
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+
+    <!-- [FEATURE: gps] [FEATURE: connectivity] Posición GNSS y SSID Wi-Fi -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+
+    <!-- [FEATURE: ble] Escaneo y conexión BLE (Android 12+ con neverForLocation) -->
     <uses-permission android:name="android.permission.BLUETOOTH_SCAN"
         android:usesPermissionFlags="neverForLocation"/>
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
-    <!-- Bluetooth heredado (Android 11 e inferior) -->
+    <!-- [FEATURE: ble] Bluetooth heredado (Android 11 / API <= 30) -->
     <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30"/>
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30"/>
+
+    <!-- [FEATURE: nfc] Lectura y escritura de etiquetas NDEF (13.56 MHz) -->
     <uses-permission android:name="android.permission.NFC"/>
+
+    <!-- [FEATURE: haptics] Actuador de vibración LRA/ERM -->
     <uses-permission android:name="android.permission.VIBRATE"/>
+
+    <!-- [FEATURE: biometrics] BiometricPrompt (requiere MainActivity : FlutterFragmentActivity) -->
     <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
 
-    <!-- Hardware opcional: la app debe instalarse en dispositivos sin él. -->
+    <!-- ===================================================================== -->
+    <!-- Hardware opcional: android:required="false" permite instalar la app   -->
+    <!-- incluso en dispositivos que carezcan de alguno de estos sensores.     -->
+    <!-- ===================================================================== -->
+    <!-- [FEATURE: camera] -->
     <uses-feature android:name="android.hardware.camera" android:required="false"/>
+    <!-- [FEATURE: audio] -->
     <uses-feature android:name="android.hardware.microphone" android:required="false"/>
+    <!-- [FEATURE: gps] -->
     <uses-feature android:name="android.hardware.location.gps" android:required="false"/>
+    <!-- [FEATURE: ble] -->
     <uses-feature android:name="android.hardware.bluetooth_le" android:required="false"/>
+    <!-- [FEATURE: nfc] -->
     <uses-feature android:name="android.hardware.nfc" android:required="false"/>
+    <!-- [FEATURE: biometrics] -->
     <uses-feature android:name="android.hardware.fingerprint" android:required="false"/>
 
     <application

@@ -19,4 +19,15 @@ const TheoryTopic nfcTheoryTopic = TheoryTopic(
       '  },\n'
       ');',
   relatedDemo: ComponentId.nfc,
+  nativeSetup: NativeSetupSpec(
+    flutterDependencies: 'nfc_manager: ^4.1.1',
+    androidConfig: 'AndroidManifest.xml: android.permission.NFC y uses-feature android.hardware.nfc (required=false).',
+    iosConfig: 'Info.plist: NFCReaderUsageDescription + capacidad CoreNFC en Xcode.',
+    desktopOrWebNotes: 'Solo disponible en Android e iOS.',
+    keyFiles: [
+      'lib/features/nfc/data/real_nfc_service.dart',
+      'lib/features/nfc/platform/android/AndroidManifest.fragment.xml',
+      'lib/features/nfc/README.md',
+    ],
+  ),
 );

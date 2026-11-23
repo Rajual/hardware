@@ -65,6 +65,17 @@ const TheoryTopic gpsTheoryTopic = TheoryTopic(
       '  ),\n'
       ');',
   relatedDemo: ComponentId.gps,
+  nativeSetup: NativeSetupSpec(
+    flutterDependencies: 'geolocator: ^14.0.2, http: ^1.6.0, permission_handler: 12.0.1',
+    androidConfig: 'AndroidManifest.xml: ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, INTERNET, uses-feature location.gps.',
+    iosConfig: 'Info.plist: NSLocationWhenInUseUsageDescription. Podfile: PERMISSION_LOCATION_WHENINUSE=1.',
+    desktopOrWebNotes: 'macOS: com.apple.security.personal-information.location y network.client en entitlements.',
+    keyFiles: [
+      'lib/features/gps/data/real_gps_service.dart',
+      'lib/features/gps/platform/android/AndroidManifest.fragment.xml',
+      'lib/features/gps/README.md',
+    ],
+  ),
 );
 
 const TheoryTopic privacyTheoryTopic = TheoryTopic(

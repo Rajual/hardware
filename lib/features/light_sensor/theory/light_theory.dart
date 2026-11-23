@@ -18,4 +18,15 @@ const TheoryTopic lightSensorTheoryTopic = TheoryTopic(
       "  sensorName: 'el sensor de luz',\n"
       ');',
   relatedDemo: ComponentId.lightSensor,
+  nativeSetup: NativeSetupSpec(
+    flutterDependencies: 'Sin plugin externo: EventChannel("hardware/light").',
+    androidConfig: 'MainActivity.kt: LightSensorRegistrar.register(flutterEngine, applicationContext). Sin permisos.',
+    iosConfig: 'iOS no expone API pública para el sensor de luz ambiental.',
+    desktopOrWebNotes: 'Solo disponible en Android.',
+    keyFiles: [
+      'lib/features/light_sensor/data/real_light_sensor_service.dart',
+      'android/app/src/main/kotlin/com/example/hardware/LightSensorRegistrar.kt',
+      'lib/features/light_sensor/README.md',
+    ],
+  ),
 );

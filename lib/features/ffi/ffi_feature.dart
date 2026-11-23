@@ -44,7 +44,7 @@ const ffiFeature = FeatureManifest(
   },
   registerDependencies: _register,
   buildDemo: _buildDemo,
-  theoryTopics: [ffiTheoryTopic],
+  theoryTopics: [ffiTheoryTopic, directNativeInteropTheoryTopic],
   permissions: [],
   probe: _probeFfi,
 );
@@ -75,6 +75,7 @@ Widget _buildDemo(BuildContext context, GetIt locator) {
   return BlocProvider<FfiCubit>(
     create: (_) => FfiCubit(
       compute: real.computeTimed,
+      computeInIsolate: real.computeTimedInIsolate,
       nativeAvailable: real.nativeAvailable,
     ),
     child: FfiView(

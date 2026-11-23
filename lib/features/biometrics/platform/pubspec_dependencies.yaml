@@ -1,0 +1,2 @@
+dependencies:
+  local_auth: ^3.0.1

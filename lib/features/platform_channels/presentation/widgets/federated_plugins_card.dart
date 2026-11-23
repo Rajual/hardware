@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-
-import 'package:hardware/core/design_system/theme/app_theme.dart';
+import 'package:hardware/core/design_system/design_system.dart';
 
 /// Plugin federado del proyecto con sus paquetes de plataforma (Req. 11.12).
 class FederatedPlugin {
@@ -35,33 +34,69 @@ class FederatedPluginsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    return Card(
-      key: const Key('federated_plugins_card'),
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(FederatedPluginsStrings.title, style: textTheme.titleMedium),
-            const Text(
-              FederatedPluginsStrings.intro,
-              style: TextStyle(fontSize: kMinFontSize),
-            ),
-            for (final p in kFederatedPlugins) ...[
-              const SizedBox(height: 8),
-              Text(
-                p.name,
-                style: const TextStyle(
-                  fontSize: kMinFontSize,
-                  fontWeight: FontWeight.bold,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Card(
+          key: const Key('federated_plugins_card'),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  FederatedPluginsStrings.title,
+                  style: textTheme.titleMedium,
                 ),
-              ),
-              for (final pkg in p.platformPackages)
-                Text('• $pkg', style: const TextStyle(fontSize: kMinFontSize)),
-            ],
+                const SizedBox(height: 4),
+                const Text(
+                  FederatedPluginsStrings.intro,
+                  style: TextStyle(fontSize: kMinFontSize),
+                ),
+                for (final p in kFederatedPlugins) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    p.name,
+                    style: const TextStyle(
+                      fontSize: kMinFontSize,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  for (final pkg in p.platformPackages)
+                    Text(
+                      '• $pkg',
+                      style: const TextStyle(fontSize: kMinFontSize),
+                    ),
+                ],
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        const DsTelemetryPanel(
+          title: 'Evolución Native Interop (MethodChannel → Pigeon → ffigen/jnigen)',
+          children: [
+            DsKeyValueRow(
+              icon: Icons.swap_horiz,
+              label: '1. MethodChannel clásico',
+              value: 'Asíncrono · Serialización binaria · Strings en runtime',
+              liveRegion: false,
+            ),
+            DsKeyValueRow(
+              icon: Icons.verified_outlined,
+              label: '2. Pigeon (usado en esta demo)',
+              value: 'Asíncrono · Tipado en compilación (DeviceInfoApi.g.dart)',
+              liveRegion: false,
+            ),
+            DsKeyValueRow(
+              icon: Icons.bolt,
+              label: '3. Direct Interop (ffigen / jnigen)',
+              value: 'Síncrono FFI/JNI · Cero serialización · Requiere .release() e Isolate.run',
+              liveRegion: false,
+            ),
           ],
         ),
-      ),
+      ],
     );
   }
 }

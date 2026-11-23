@@ -18,4 +18,15 @@ const TheoryTopic bleTheoryTopic = TheoryTopic(
       '  }\n'
       '});',
   relatedDemo: ComponentId.ble,
+  nativeSetup: NativeSetupSpec(
+    flutterDependencies: 'flutter_blue_plus: ^2.3.15, permission_handler: 12.0.1',
+    androidConfig: 'BLUETOOTH_SCAN (neverForLocation), BLUETOOTH_CONNECT, BLUETOOTH/ADMIN (maxSdkVersion=30), uses-feature bluetooth_le.',
+    iosConfig: 'Info.plist: NSBluetoothAlwaysUsageDescription y NSBluetoothPeripheralUsageDescription. Podfile: PERMISSION_BLUETOOTH=1.',
+    desktopOrWebNotes: 'macOS: com.apple.security.device.bluetooth en entitlements.',
+    keyFiles: [
+      'lib/features/ble/data/real_ble_service.dart',
+      'lib/features/ble/platform/android/AndroidManifest.fragment.xml',
+      'lib/features/ble/README.md',
+    ],
+  ),
 );

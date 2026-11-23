@@ -17,4 +17,15 @@ const TheoryTopic hapticsTheoryTopic = TheoryTopic(
       '  await Vibration.vibrate(duration: 200);\n'
       '}',
   relatedDemo: ComponentId.haptics,
+  nativeSetup: NativeSetupSpec(
+    flutterDependencies: 'vibration: ^3.1.8 + HapticFeedback (package:flutter/services.dart)',
+    androidConfig: 'AndroidManifest.xml: android.permission.VIBRATE.',
+    iosConfig: 'Taptic Engine nativo; no requiere claves en Info.plist.',
+    desktopOrWebNotes: 'Solo disponible en Android e iOS.',
+    keyFiles: [
+      'lib/features/haptics/data/real_haptics_service.dart',
+      'lib/features/haptics/platform/android/AndroidManifest.fragment.xml',
+      'lib/features/haptics/README.md',
+    ],
+  ),
 );

@@ -1,0 +1,4 @@
+dependencies:
+  geolocator: ^14.0.2
+  http: ^1.6.0
+  permission_handler: 12.0.1

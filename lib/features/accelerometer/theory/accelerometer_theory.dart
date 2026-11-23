@@ -67,6 +67,17 @@ void start(AccelerometerService service) {
 
 Future<void> stop() async => _sub?.cancel();''',
   relatedDemo: ComponentId.accelerometer,
+  nativeSetup: NativeSetupSpec(
+    flutterDependencies: 'sensors_plus: ^7.1.1',
+    androidConfig: 'Sin permisos de runtime en AndroidManifest.xml.',
+    iosConfig: 'Info.plist: NSMotionUsageDescription.',
+    desktopOrWebNotes: 'No disponible en Web ni Desktop (reporta UnsupportedFailure).',
+    keyFiles: [
+      'lib/features/accelerometer/data/real_accelerometer_service.dart',
+      'lib/features/accelerometer/platform/ios/Info.plist.fragment',
+      'lib/features/accelerometer/README.md',
+    ],
+  ),
 );
 
 /// Tema transversal de buenas prácticas asociado al flujo del acelerómetro.

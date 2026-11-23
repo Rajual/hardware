@@ -19,4 +19,15 @@ const TheoryTopic gyroscopeTheory = TheoryTopic(
       "      sensorName: 'el giroscopio',\n"
       '    );',
   relatedDemo: ComponentId.gyroscope,
+  nativeSetup: NativeSetupSpec(
+    flutterDependencies: 'sensors_plus: ^7.1.1',
+    androidConfig: 'Sin permisos de runtime en AndroidManifest.xml.',
+    iosConfig: 'Info.plist: NSMotionUsageDescription.',
+    desktopOrWebNotes: 'Solo disponible en Android e iOS.',
+    keyFiles: [
+      'lib/features/gyroscope/data/real_gyroscope_service.dart',
+      'lib/features/gyroscope/platform/ios/Info.plist.fragment',
+      'lib/features/gyroscope/README.md',
+    ],
+  ),
 );

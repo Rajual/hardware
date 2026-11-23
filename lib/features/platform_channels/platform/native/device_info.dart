@@ -1,7 +1,7 @@
 import 'package:pigeon/pigeon.dart';
 
 /// Definición única del canal de información del dispositivo (Req. 11.13).
-/// Regenerar con: dart run pigeon --input pigeons/device_info.dart
+/// Regenerar con: dart run pigeon --input lib/features/platform_channels/platform/native/device_info.dart
 @ConfigurePigeon(
   PigeonOptions(
     dartPackageName: 'hardware',

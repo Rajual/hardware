@@ -1,2 +1,4 @@
-dev_dependencies:
-  pigeon: ^30.0.4
+dependencies:
+  jni: ^1.2.1
+  jni_flutter: ^1.1.0
+  pigeon: any

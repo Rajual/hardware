@@ -1,2 +1,5 @@
+<!-- [FEATURE: connectivity] Lectura del SSID Wi-Fi en iOS requiere ubicación en primer plano. -->
 <dict>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>Se usa la ubicación mientras la app está abierta para mostrar coordenadas y el nombre de la red Wi-Fi.</string>
 </dict>

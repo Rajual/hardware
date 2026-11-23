@@ -19,4 +19,14 @@ const TheoryTopic multiTouchTheory = TheoryTopic(
       '  return PointerState(active: active < 0 ? 0 : active, lastGesture: event.gesture);\n'
       '}',
   relatedDemo: ComponentId.multiTouch,
+  nativeSetup: NativeSetupSpec(
+    flutterDependencies: 'Nativo de Flutter: Listener + SchedulerBinding (cero plugins).',
+    androidConfig: 'Sin configuración adicional en AndroidManifest.xml.',
+    iosConfig: 'Info.plist: CADisableMinimumFrameDurationOnPhone=true para 120 Hz ProMotion.',
+    desktopOrWebNotes: 'Compatible con todas las plataformas.',
+    keyFiles: [
+      'lib/features/multi_touch/presentation/view/multitouch_view.dart',
+      'lib/features/multi_touch/README.md',
+    ],
+  ),
 );

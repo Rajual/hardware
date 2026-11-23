@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hardware/core/design_system/design_system.dart';
+import 'package:hardware/core/feature/component_id.dart';
+import 'package:hardware/core/learning/code_insights.dart';
 
 import '../bloc/platform_channels_cubit.dart';
 import '../widgets/federated_plugins_card.dart';
@@ -13,6 +15,7 @@ abstract final class PlatformChannelsViewStrings {
   static const String manufacturer = 'Fabricante';
   static const String retry = 'Reintentar';
   static const String load = 'Leer dispositivo';
+  static const String loadDirectJni = 'Leer vía Direct JNI (package:jni)';
   static const String ticker = 'Ticker nativo (EventChannel)';
   static const String start = 'Iniciar';
   static const String stop = 'Detener';
@@ -20,7 +23,8 @@ abstract final class PlatformChannelsViewStrings {
   static String tick(int v) => 'Contador: $v';
 }
 
-/// Vista de Platform Channels (Req. 11.1-11.5, 11.12, Stitch Feature 19).
+/// Vista de Platform Channels y Direct JNI Interop (`package:jni` / `jnigen`)
+/// (Req. 11.1-11.5, 11.12, Stitch Feature 19).
 class PlatformChannelsView extends StatelessWidget {
   const PlatformChannelsView({this.onOpenTheory, this.onBack, super.key});
 
@@ -35,6 +39,7 @@ class PlatformChannelsView extends StatelessWidget {
       builder: (context, state) {
         final cubit = context.read<PlatformChannelsCubit>();
         final info = state.deviceInfo;
+        final jniSample = state.jniSample;
         const body = TextStyle(fontSize: kMinFontSize);
         return DemoScaffold(
           title: PlatformChannelsViewStrings.title,
@@ -45,11 +50,15 @@ class PlatformChannelsView extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             children: [
               DsSectionCard(
-                eyebrow: 'PUENTE ASÍNCRONO • METHODCHANNEL',
+                eyebrow: 'PIGEON (ASYNC) VS DIRECT JNI (PACKAGE:JNI SYNC)',
                 title: PlatformChannelsViewStrings.device,
                 trailing: DsBadge(
-                  label: info != null ? 'Sincronizado' : 'En espera',
-                  tone: info != null ? DsTone.success : DsTone.neutral,
+                  label: jniSample != null
+                      ? 'JNI Directo Activo'
+                      : (info != null ? 'Pigeon Activo' : 'En espera'),
+                  tone: (info != null || jniSample != null)
+                      ? DsTone.success
+                      : DsTone.neutral,
                   showDot: true,
                 ),
                 child: Column(
@@ -70,6 +79,29 @@ class PlatformChannelsView extends StatelessWidget {
                       ),
                       const SizedBox(height: 8),
                     ],
+                    if (state.pigeonMicros != null || jniSample != null) ...[
+                      Wrap(
+                        spacing: DsSpacing.sm,
+                        runSpacing: DsSpacing.sm,
+                        children: [
+                          if (state.pigeonMicros != null)
+                            DsMetricTile(
+                              icon: Icons.swap_horiz,
+                              label: 'Pigeon (MethodChannel)',
+                              value: '${state.pigeonMicros} µs',
+                            ),
+                          if (jniSample != null)
+                            DsMetricTile(
+                              icon: Icons.bolt,
+                              label: 'Direct JNI (package:jni)',
+                              value: '${jniSample.elapsedMicros} µs',
+                              subtitle:
+                                  '${jniSample.releasedRefs} refs JNI liberadas (Arena)',
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                    ],
                     if (state.deviceError != null)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 8),
@@ -82,15 +114,48 @@ class PlatformChannelsView extends StatelessWidget {
                           ),
                         ),
                       ),
-                    ElevatedButton(
-                      key: const Key('platform_channels_fetch'),
-                      style: ElevatedButton.styleFrom(minimumSize: _minTarget),
-                      onPressed: state.loading ? null : cubit.fetchDeviceInfo,
-                      child: Text(
-                        state.deviceError != null
-                            ? PlatformChannelsViewStrings.retry
-                            : PlatformChannelsViewStrings.load,
+                    if (state.jniError != null)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: Text(
+                          state.jniError!,
+                          key: const Key('platform_channels_jni_error'),
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.error,
+                            fontSize: kMinFontSize,
+                          ),
+                        ),
                       ),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        ElevatedButton(
+                          key: const Key('platform_channels_fetch'),
+                          style: ElevatedButton.styleFrom(
+                            minimumSize: _minTarget,
+                          ),
+                          onPressed: state.loading
+                              ? null
+                              : cubit.fetchDeviceInfo,
+                          child: Text(
+                            state.deviceError != null
+                                ? PlatformChannelsViewStrings.retry
+                                : PlatformChannelsViewStrings.load,
+                          ),
+                        ),
+                        OutlinedButton.icon(
+                          key: const Key('platform_channels_jni_fetch'),
+                          style: OutlinedButton.styleFrom(
+                            minimumSize: _minTarget,
+                          ),
+                          onPressed: cubit.fetchViaDirectJni,
+                          icon: const Icon(Icons.bolt),
+                          label: const Text(
+                            PlatformChannelsViewStrings.loadDirectJni,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
@@ -156,12 +221,12 @@ class PlatformChannelsView extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               DsMissionChecklistCard(
-                title: 'Reto Puente Nativo',
+                title: 'Reto Puente Nativo & Direct JNI',
                 missions: [
                   DsMissionItem(
-                    title: '1. Invocar MethodChannel nativo',
-                    subtitle: 'Consulta el modelo y sistema operativo del móvil.',
-                    done: info != null,
+                    title: '1. Invocar Pigeon / Direct JNI (package:jni)',
+                    subtitle: 'Consulta android.os.Build y compara la latencia en µs.',
+                    done: info != null || jniSample != null,
                   ),
                   DsMissionItem(
                     title: '2. Abrir flujo EventChannel',
@@ -177,6 +242,13 @@ class PlatformChannelsView extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               const FederatedPluginsCard(),
+              if (codeInsightFor(ComponentId.platformChannels) != null) ...[
+                const SizedBox(height: 16),
+                CodeInsightCard(
+                  insight: codeInsightFor(ComponentId.platformChannels)!,
+                  onOpenTheory: onOpenTheory,
+                ),
+              ],
             ],
           ),
         );

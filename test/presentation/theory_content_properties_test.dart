@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hardware/app/features_catalog.dart';
 import 'package:hardware/core/feature/component_id.dart';
@@ -14,6 +16,21 @@ void main() {
           isNotEmpty,
           reason: 'El feature ${manifest.featureId} debe declarar su propia teoría',
         );
+        final primarySetup = manifest.theoryTopics.first.nativeSetup;
+        expect(
+          primarySetup,
+          isNotNull,
+          reason:
+              'El tema principal de ${manifest.featureId} debe declarar NativeSetupSpec',
+        );
+        for (final keyFile in primarySetup!.keyFiles) {
+          expect(
+            File(keyFile).existsSync(),
+            isTrue,
+            reason:
+                'Archivo clave inexistente en ${manifest.featureId}: $keyFile',
+          );
+        }
       }
       final topics = catalogTheoryTopics;
       expect(topics.length, greaterThanOrEqualTo(21));

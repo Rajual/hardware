@@ -30,17 +30,21 @@ android {
         versionName = flutter.versionName
     }
 
-    // Módulo FFI de Fibonacci (native/ffi), cargado como libfibonacci.so.
+    // [FEATURE: ffi] Módulo nativo C de Fibonacci, compilado como libfibonacci.so
     externalNativeBuild {
         cmake {
-            path = file("../../native/ffi/CMakeLists.txt")
+            path = file("../../lib/features/ffi/platform/native/CMakeLists.txt")
         }
     }
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
+            // Signing con debug keys para probar `flutter run --release` localmente.
             signingConfig = signingConfigs.getByName("debug")
+            // [FEATURE: platform_channels] Reglas R8/ProGuard para Direct JNI (package:jni)
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
         }
     }
 }

@@ -1,3 +1,3 @@
-<!-- Periféricos de entrada no requieren permisos adicionales -->
+<!-- [FEATURE: input_peripherals] Teclado, ratón y stylus vía HardwareKeyboard/Listener de Flutter. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 </manifest>

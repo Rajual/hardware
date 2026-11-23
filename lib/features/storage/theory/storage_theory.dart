@@ -15,4 +15,14 @@ const TheoryTopic storageTheoryTopic = TheoryTopic(
       "final file = File('\${dir.path}/datos.txt');\n"
       "await file.writeAsString('contenido', flush: true);",
   relatedDemo: ComponentId.storage,
+  nativeSetup: NativeSetupSpec(
+    flutterDependencies: 'path_provider: ^2.1.5',
+    androidConfig: 'Sandbox interno privado; no requiere permisos externos.',
+    iosConfig: 'Sandbox interno privado; no requiere claves en Info.plist.',
+    desktopOrWebNotes: 'Compatible con macOS, Windows y Linux.',
+    keyFiles: [
+      'lib/features/storage/data/real_storage_service.dart',
+      'lib/features/storage/README.md',
+    ],
+  ),
 );

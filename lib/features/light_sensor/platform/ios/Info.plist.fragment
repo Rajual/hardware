@@ -1,3 +1,3 @@
-<!-- iOS no expone API de sensor de luz ambiental nativo -->
+<!-- [FEATURE: light_sensor] iOS no expone API pública de luxómetro. -->
 <dict>
 </dict>

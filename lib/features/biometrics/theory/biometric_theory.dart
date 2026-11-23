@@ -22,4 +22,15 @@ const TheoryTopic biometricTheoryTopic = TheoryTopic(
       '  );\n'
       '}',
   relatedDemo: ComponentId.biometrics,
+  nativeSetup: NativeSetupSpec(
+    flutterDependencies: 'local_auth: ^3.0.1',
+    androidConfig: 'MainActivity.kt DEBE extender FlutterFragmentActivity(). AndroidManifest.xml: USE_BIOMETRIC y uses-feature fingerprint.',
+    iosConfig: 'Info.plist: NSFaceIDUsageDescription.',
+    desktopOrWebNotes: 'Compatible con Touch ID (macOS) y Windows Hello.',
+    keyFiles: [
+      'lib/features/biometrics/data/real_biometric_service.dart',
+      'android/app/src/main/kotlin/com/example/hardware/MainActivity.kt',
+      'lib/features/biometrics/README.md',
+    ],
+  ),
 );

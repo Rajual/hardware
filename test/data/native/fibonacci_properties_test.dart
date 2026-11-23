@@ -1,9 +1,12 @@
 import 'package:flutter_test/flutter_test.dart' as ft show expect;
 import 'package:flutter_test/flutter_test.dart' hide expect;
+import 'package:fpdart/fpdart.dart';
 import 'package:glados/glados.dart' hide test, group, setUp, tearDown;
 import 'package:hardware/core/sensor_stream/validators.dart';
 import 'package:hardware/features/ffi/data/fibonacci_dart.dart';
 import 'package:hardware/features/ffi/data/fibonacci_native.dart';
+import 'package:hardware/features/ffi/data/real_fibonacci_service.dart';
+import 'package:hardware/features/ffi/domain/fibonacci_result.dart';
 import 'package:hardware/features/ffi/presentation/bloc/ffi_cubit.dart';
 
 final _cfg = ExploreConfig(numRuns: 100);
@@ -91,4 +94,42 @@ void main() {
       await cubit.close();
     },
   );
+
+  test('computeTimedInIsolate ejecuta en Isolate.run sin enviar DynamicLibrary', () async {
+    final service = RealFibonacciService();
+    final res = await service.computeTimedInIsolate(10);
+    ft.expect(res.isRight(), isTrue);
+    ft.expect(res.getOrElse((_) => throw StateError('fail')).value, 55);
+  });
+
+  test('FfiCubit usa computeInIsolate cuando useIsolate es true', () async {
+    var mainCalls = 0;
+    var isolateCalls = 0;
+    final cubit = FfiCubit(
+      compute: (n) async {
+        mainCalls++;
+        return right(
+          FibonacciResult(value: fibDart(n), dartMicros: 5, onlyDart: true),
+        );
+      },
+      computeInIsolate: (n) async {
+        isolateCalls++;
+        return right(
+          FibonacciResult(
+            value: fibDart(n),
+            dartMicros: 5,
+            nativeMicros: 1,
+            onlyDart: false,
+          ),
+        );
+      },
+    );
+
+    cubit.setIsolateMode(useIsolate: true);
+    await cubit.run('10');
+    ft.expect(mainCalls, 0);
+    ft.expect(isolateCalls, 1);
+    ft.expect(cubit.state.result?.value, 55);
+    await cubit.close();
+  });
 }

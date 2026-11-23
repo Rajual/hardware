@@ -1,3 +1,3 @@
-<!-- Magnetómetro no requiere permisos de runtime adicionales en Android -->
+<!-- [FEATURE: magnetometer] No requiere permisos de runtime en Android. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 </manifest>

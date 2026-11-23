@@ -45,20 +45,27 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<!-- [FEATURE: camera] Vista previa, fotografía y video -->
 	<key>NSCameraUsageDescription</key>
 	<string>Se usa la cámara para mostrar la vista previa y capturar fotos o video en la demo de cámara.</string>
+	<!-- [FEATURE: audio] Grabación de micrófono -->
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Se usa el micrófono para grabar y reproducir audio en la demo de audio.</string>
+	<!-- [FEATURE: gps] [FEATURE: connectivity] Posición GNSS y nombre de red Wi-Fi -->
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Se usa la ubicación mientras la app está abierta para mostrar coordenadas y el nombre de la red Wi-Fi.</string>
+	<!-- [FEATURE: biometrics] Autenticación con Face ID -->
 	<key>NSFaceIDUsageDescription</key>
 	<string>Se usa Face ID para demostrar la autenticación biométrica del dispositivo.</string>
+	<!-- [FEATURE: ble] Escaneo y conexión Bluetooth Low Energy (iOS 13+ y heredado) -->
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>Se usa Bluetooth para buscar y conectarse a dispositivos cercanos en la demo BLE.</string>
 	<key>NSBluetoothPeripheralUsageDescription</key>
 	<string>Se usa Bluetooth para buscar y conectarse a dispositivos cercanos en la demo BLE.</string>
+	<!-- [FEATURE: nfc] Lectura de etiquetas NDEF con CoreNFC -->
 	<key>NFCReaderUsageDescription</key>
 	<string>Se usa NFC para leer etiquetas cercanas en la demo de NFC.</string>
+	<!-- [FEATURE: accelerometer] [FEATURE: gyroscope] [FEATURE: magnetometer] [FEATURE: barometer] -->
 	<key>NSMotionUsageDescription</key>
 	<string>Se usan los sensores de movimiento para mostrar acelerómetro y giroscopio en tiempo real.</string>
 </dict>

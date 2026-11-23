@@ -1,0 +1,4 @@
+<!-- [FEATURE: ffi] No requiere permisos en AndroidManifest.xml.
+     Requiere externalNativeBuild.cmake en android/app/build.gradle.kts apuntando a platform/native/CMakeLists.txt. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+</manifest>

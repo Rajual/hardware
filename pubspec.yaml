@@ -1,5 +1,5 @@
 name: hardware
-description: "A new Flutter project."
+description: "Laboratorio y catálogo de referencia de los 21 módulos de hardware nativo en Flutter (Android, iOS, Web y Desktop)."
 publish_to: 'none'
 version: 0.1.0
 
@@ -7,33 +7,62 @@ environment:
   sdk: ^3.9.2
 
 dependencies:
-  audioplayers: ^6.7.1
-  battery_plus: ^7.1.2
-  bloc_concurrency: ^0.3.0
-  camera: ^0.12.0+1
-  connectivity_plus: ^7.3.1
-  equatable: ^3.0.0
-  ffi: ^2.2.0
+  # [CORE] Framework, estado reactivo, navegación, DI y permisos en runtime
   flutter:
     sdk: flutter
   flutter_bloc: ^9.1.1
-  flutter_blue_plus: ^2.3.15
+  bloc_concurrency: ^0.3.0
+  equatable: ^3.0.0
   fpdart: ^1.2.0
-  geolocator: ^14.0.2
   get_it: ^9.3.0
   go_router: ^17.2.3
-  http: ^1.6.0
-  image_picker: ^1.2.2
-  local_auth: ^3.0.1
-  network_info_plus: ^7.0.0
-  nfc_manager: ^4.1.1
-  path_provider: ^2.1.5
   permission_handler: 12.0.1
-  record: ^6.2.1
+
+  # [FEATURE: accelerometer] [FEATURE: gyroscope] [FEATURE: magnetometer] [FEATURE: barometer]
   sensors_plus: ^7.1.1
+
+  # [FEATURE: gps]
+  geolocator: ^14.0.2
+  http: ^1.6.0
+
+  # [FEATURE: connectivity]
+  connectivity_plus: ^7.3.1
+  network_info_plus: ^7.0.0
+
+  # [FEATURE: ble]
+  flutter_blue_plus: ^2.3.15
+
+  # [FEATURE: nfc]
+  nfc_manager: ^4.1.1
+
+  # [FEATURE: battery]
+  battery_plus: ^7.1.2
+
+  # [FEATURE: camera]
+  camera: ^0.12.0+1
+  image_picker: ^1.2.2
+
+  # [FEATURE: audio]
+  record: ^6.2.1
+  audioplayers: ^6.7.1
+
+  # [FEATURE: biometrics]
+  local_auth: ^3.0.1
+
+  # [FEATURE: haptics]
   vibration: ^3.1.8
 
+  # [FEATURE: storage] [FEATURE: audio] [FEATURE: camera]
+  path_provider: ^2.1.5
+
+  # [FEATURE: ffi]
+  ffi: ^2.2.0
+
+  # [FEATURE: platform_channels] Direct JNI (package:jni / jnigen) y esquema Pigeon
+  jni: ^1.2.1
+  jni_flutter: ^1.1.0
   pigeon: any
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -41,9 +70,10 @@ dev_dependencies:
   glados: ^1.1.7
   bloc_test: ^10.0.0
   mocktail: ^1.0.5
+  # [FEATURE: ffi] Generador de bindings C desde fibonacci.h (ffigen.yaml)
   ffigen: ^20.1.1
-
   permission_handler_platform_interface: any
   plugin_platform_interface: any
+
 flutter:
   uses-material-design: true

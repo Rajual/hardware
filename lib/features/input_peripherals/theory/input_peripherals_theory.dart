@@ -17,4 +17,14 @@ const TheoryTopic inputPeripheralsTheory = TheoryTopic(
       'final isControl = kb.isControlPressed;\n'
       'PointerDeviceKind.mouse => PointerKindLabel.mouse,',
   relatedDemo: ComponentId.inputPeripherals,
+  nativeSetup: NativeSetupSpec(
+    flutterDependencies: 'Nativo de Flutter: KeyboardListener + Listener (cero plugins).',
+    androidConfig: 'Sin configuración adicional en AndroidManifest.xml.',
+    iosConfig: 'Info.plist: UIApplicationSupportsIndirectInputEvents=true.',
+    desktopOrWebNotes: 'Compatible con Web, macOS, Windows y Linux.',
+    keyFiles: [
+      'lib/features/input_peripherals/presentation/view/input_peripherals_view.dart',
+      'lib/features/input_peripherals/README.md',
+    ],
+  ),
 );

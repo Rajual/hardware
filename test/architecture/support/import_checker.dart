@@ -67,6 +67,8 @@ class ImportPolicy {
       'flutter_blue_plus',
       'geolocator',
       'image_picker',
+      'jni',
+      'jni_flutter',
       'local_auth',
       'network_info_plus',
       'nfc_manager',

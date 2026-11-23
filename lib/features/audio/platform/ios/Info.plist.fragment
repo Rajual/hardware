@@ -1,4 +1,5 @@
+<!-- [FEATURE: audio] Descripción de uso de micrófono en iOS. -->
 <dict>
-	<key>NSMicrophoneUsageDescription</key>
-	<string>Se usa el micrófono para grabar y reproducir audio en la demo de audio.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Se usa el micrófono para grabar y reproducir audio en la demo de audio.</string>
 </dict>

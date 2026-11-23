@@ -1,0 +1,5 @@
+<!-- [FEATURE: accelerometer] Acceso a sensores de movimiento en iOS. -->
+<dict>
+    <key>NSMotionUsageDescription</key>
+    <string>Se usan los sensores de movimiento para mostrar acelerómetro y giroscopio en tiempo real.</string>
+</dict>

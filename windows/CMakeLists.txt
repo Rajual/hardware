@@ -57,8 +57,8 @@ add_subdirectory("runner")
 # them to the application.
 include(flutter/generated_plugins.cmake)
 
-# Módulo FFI de Fibonacci (fibonacci.dll), empaquetado junto a la app.
-add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../native/ffi" "${CMAKE_BINARY_DIR}/fibonacci_ffi")
+# [FEATURE: ffi] Módulo FFI de Fibonacci (fibonacci.dll), empaquetado junto a la app.
+add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../lib/features/ffi/platform/native" "${CMAKE_BINARY_DIR}/fibonacci_ffi")
 list(APPEND PLUGIN_BUNDLED_LIBRARIES $<TARGET_FILE:fibonacci>)
 
 

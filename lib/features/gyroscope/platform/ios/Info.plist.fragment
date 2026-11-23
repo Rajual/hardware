@@ -1,4 +1,5 @@
+<!-- [FEATURE: gyroscope] Acceso a sensores de movimiento en iOS. -->
 <dict>
-	<key>NSMotionUsageDescription</key>
-	<string>Esta aplicación necesita acceder a los sensores de movimiento para registrar la velocidad angular con el giroscopio.</string>
+    <key>NSMotionUsageDescription</key>
+    <string>Se usan los sensores de movimiento para mostrar acelerómetro y giroscopio en tiempo real.</string>
 </dict>

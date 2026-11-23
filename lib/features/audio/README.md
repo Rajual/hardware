@@ -1,42 +1,81 @@
-# Módulo de Audio (`audio`)
+# Feature: Audio: Micrófono y Reproducción (`audio`)
 
-Módulo autocontenido para grabación y reproducción de audio, medición en tiempo real del nivel de amplitud en decibelios (dB) y gestión rigurosa del ciclo de vida y limpieza de archivos temporales.
+Grabación en sandbox temporal, vúmetro de amplitud en `dB`, cronómetro tabular y reproducción local.
 
-## Capacidades de Hardware
-- Grabación de audio mediante el plugin `record` con frecuencia de muestreo de amplitud >= 5 lecturas/s.
-- Reproducción de audio grabaciones con control de estado (reproducir, pausar, detener) vía `audioplayers`.
-- Límite automático de duración de grabación de 5 minutos para evitar saturación de memoria/disco.
-- Cierre y liberación estricta en menos de 500 ms con borrado inmediato de todos los archivos generados en almacenamiento temporal.
-- Flujo de permisos con `PermissionGateway` (micrófono) y fallback sin cuelgues ante errores de plataforma.
+- **Plataformas soportadas**: Android, iOS, Web, macOS, Windows, Linux
+- **Búsqueda rápida en el repositorio**: `[FEATURE: audio]`
 
-## Estructura del Feature
-```
-lib/features/audio/
-├── domain/
-│   ├── audio_recorder_service.dart
-│   └── audio_player_service.dart
-├── data/
-│   ├── audio_temp_files.dart
-│   ├── real_audio_recorder_service.dart
-│   └── real_audio_player_service.dart
-├── presentation/
-│   ├── bloc/
-│   │   ├── audio_bloc.dart
-│   │   ├── audio_event.dart
-│   │   └── audio_state.dart
-│   └── view/
-│       └── audio_view.dart
-├── theory/
-│   └── audio_theory.dart
-├── platform/
-│   ├── android/AndroidManifest.fragment.xml
-│   └── ios/Info.plist.fragment
-├── audio_feature.dart
-└── README.md
+---
+
+## 1. Configuración en Flutter
+
+**Dependencias (`pubspec.yaml`)**:
+```yaml
+dependencies:
+  record: ^6.2.1
+  audioplayers: ^6.7.1
+  path_provider: ^2.1.5
+  permission_handler: 12.0.1
 ```
 
-## Portabilidad hacia otro proyecto
-1. Copiar la carpeta `lib/features/audio/` a tu proyecto.
-2. Asegurar que las dependencias `record`, `audioplayers`, `path_provider`, `flutter_bloc`, `bloc_concurrency`, `get_it`, `fpdart` y el núcleo compartido (`lib/shared/`, `lib/core/`) estén presentes en `pubspec.yaml`.
-3. Agregar las declaraciones de permisos de `platform/` en `AndroidManifest.xml` e `Info.plist`.
-4. Registrar `audioFeature` en el catálogo de features.
+- **Plugin / API**: `record: ^6.2.1`, `audioplayers: ^6.7.1`, `path_provider: ^2.1.5`, `permission_handler: 12.0.1`
+- **Permisos en runtime**: Solicita `Permission.microphone` vía `PermissionGateway` antes de iniciar la grabación.
+
+---
+
+## 2. Configuración Nativa
+
+### Android (`android/app/src/main/AndroidManifest.xml`)
+```xml
+<!-- [FEATURE: audio] Grabación de micrófono y monitoreo en dB. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-feature android:name="android.hardware.microphone" android:required="false"/>
+</manifest>
+```
+- **Notas Android**: Declarar `android.permission.RECORD_AUDIO` y `<uses-feature android:name="android.hardware.microphone" android:required="false"/>`.
+
+### iOS (`ios/Runner/Info.plist`)
+```xml
+<!-- [FEATURE: audio] Descripción de uso de micrófono en iOS. -->
+<dict>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Se usa el micrófono para grabar y reproducir audio en la demo de audio.</string>
+</dict>
+```
+
+**`ios/Podfile`** (`permission_handler`):
+```ruby
+# [FEATURE: audio] Macro requerida por permission_handler en ios/Podfile
+GCC_PREPROCESSOR_DEFINITIONS += [
+  'PERMISSION_MICROPHONE=1',
+]
+```
+- **Notas iOS**: Declarar `NSMicrophoneUsageDescription` en `Info.plist` y habilitar `PERMISSION_MICROPHONE=1` en `ios/Podfile`.
+
+### Desktop / Web
+- En macOS habilitar `com.apple.security.device.audio-input` en entitlements.
+
+> **Nota clave para producción**: Almacenar las pistas en el directorio temporal (`getTemporaryDirectory()`) y ofrecer borrado inmediato evita acumular archivos de audio sensibles.
+
+---
+
+## 3. Mapa de Archivos Clave (para presentar en vivo)
+
+| Capa / Rol | Archivo |
+| :--- | :--- |
+| Manifiesto y DI | [`audio_feature.dart`](audio_feature.dart) |
+| Dominio (Grabación) | [`domain/audio_recorder_service.dart`](domain/audio_recorder_service.dart) |
+| Servicio Flutter real | [`data/real_audio_recorder_service.dart`](data/real_audio_recorder_service.dart) |
+| Estado (BLoC) | [`presentation/bloc/audio_bloc.dart`](presentation/bloc/audio_bloc.dart) |
+| Vista e interactividad | [`presentation/view/audio_view.dart`](presentation/view/audio_view.dart) |
+| Teoría in-app | [`theory/audio_theory.dart`](theory/audio_theory.dart) |
+
+---
+
+## 4. Cómo reutilizar este módulo en otro proyecto
+
+1. Copia la carpeta `lib/features/audio/` a tu proyecto junto con el núcleo compartido `lib/core/` (o los contratos equivalentes de `FeatureManifest`, `HardwareFailure` y `PermissionGateway`).
+2. Agrega las dependencias de [`platform/pubspec_dependencies.yaml`](platform/pubspec_dependencies.yaml) a tu `pubspec.yaml`.
+3. Integra los fragmentos nativos de [`platform/android/AndroidManifest.fragment.xml`](platform/android/AndroidManifest.fragment.xml) y [`platform/ios/Info.plist.fragment`](platform/ios/Info.plist.fragment) (y los registradores en `platform/native/` si existen).
+4. Registra el manifiesto en tu catálogo de features (`lib/app/features_catalog.dart`).

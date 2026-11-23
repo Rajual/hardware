@@ -1,0 +1,4 @@
+<!-- [FEATURE: platform_channels] No requiere permisos en AndroidManifest.xml.
+     Requiere DeviceInfoRegistrar, TickerRegistrar en MainActivity.kt y reglas R8 en proguard-rules.pro. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+</manifest>

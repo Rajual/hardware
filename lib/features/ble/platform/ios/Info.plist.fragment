@@ -1,4 +1,7 @@
+<!-- [FEATURE: ble] Claves CoreBluetooth para iOS 13+ y versiones heredadas. -->
 <dict>
     <key>NSBluetoothAlwaysUsageDescription</key>
-    <string>La demo BLE necesita buscar dispositivos Bluetooth cercanos.</string>
+    <string>Se usa Bluetooth para buscar y conectarse a dispositivos cercanos en la demo BLE.</string>
+    <key>NSBluetoothPeripheralUsageDescription</key>
+    <string>Se usa Bluetooth para buscar y conectarse a dispositivos cercanos en la demo BLE.</string>
 </dict>

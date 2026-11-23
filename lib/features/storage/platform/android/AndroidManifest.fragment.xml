@@ -1,0 +1,3 @@
+<!-- [FEATURE: storage] Sandbox interno privado (path_provider); no requiere permisos externos. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+</manifest>

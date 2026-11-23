@@ -38,6 +38,16 @@ void main() {
       final ids = kCodeInsights.map((i) => i.id).toList();
       expect(ids.toSet().length, ids.length);
     });
+
+    test('los 21 módulos de hardware tienen al menos un CodeInsight real', () {
+      for (final id in ComponentId.values) {
+        expect(
+          codeInsightFor(id),
+          isNotNull,
+          reason: 'Falta CodeInsight verificado para ${id.name}',
+        );
+      }
+    });
   });
 
   group('Temas teóricos de las demos interactivas (Req. 6.7)', () {

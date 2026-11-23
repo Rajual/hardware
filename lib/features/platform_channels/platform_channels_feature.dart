@@ -11,6 +11,7 @@ import 'package:hardware/core/platform/availability.dart';
 import 'package:hardware/core/platform/platform_selector.dart';
 
 import 'data/device_info_channel.dart';
+import 'data/jni_device_info_reader.dart';
 import 'data/native_ticker_channel.dart';
 import 'domain/device_info_channel.dart';
 import 'domain/native_ticker_channel.dart';
@@ -60,6 +61,7 @@ Widget _buildDemo(BuildContext context, GetIt locator) {
     create: (_) => PlatformChannelsCubit(
       deviceChannel: locator<DeviceInfoChannel>(),
       tickerChannel: locator<NativeTickerChannel>(),
+      jniReader: readDeviceInfoViaDirectJni,
     ),
     child: PlatformChannelsView(
       onOpenTheory: () =>

@@ -74,8 +74,8 @@ set_target_properties(${BINARY_NAME}
 # them to the application.
 include(flutter/generated_plugins.cmake)
 
-# Módulo FFI de Fibonacci (libfibonacci.so), empaquetado junto a la app.
-add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../native/ffi" "${CMAKE_BINARY_DIR}/fibonacci_ffi")
+# [FEATURE: ffi] Módulo FFI de Fibonacci (libfibonacci.so), empaquetado junto a la app.
+add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../lib/features/ffi/platform/native" "${CMAKE_BINARY_DIR}/fibonacci_ffi")
 list(APPEND PLUGIN_BUNDLED_LIBRARIES $<TARGET_FILE:fibonacci>)
 
 

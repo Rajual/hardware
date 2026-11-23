@@ -1,4 +1,5 @@
+<!-- [FEATURE: nfc] CoreNFC (requiere además Near Field Communication Tag Reading en Xcode). -->
 <dict>
     <key>NFCReaderUsageDescription</key>
-    <string>La demo NFC necesita usar el lector NFC para leer y escribir etiquetas.</string>
+    <string>Se usa NFC para leer etiquetas cercanas en la demo de NFC.</string>
 </dict>

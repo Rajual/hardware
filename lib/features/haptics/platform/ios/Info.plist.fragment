@@ -1,0 +1,3 @@
+<!-- [FEATURE: haptics] Taptic Engine en iOS no requiere claves en Info.plist. -->
+<dict>
+</dict>

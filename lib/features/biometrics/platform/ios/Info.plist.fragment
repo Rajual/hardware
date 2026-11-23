@@ -1,4 +1,5 @@
+<!-- [FEATURE: biometrics] Descripción obligatoria para Face ID en iOS. -->
 <dict>
-	<key>NSFaceIDUsageDescription</key>
-	<string>Se usa Face ID para demostrar la autenticación biométrica del dispositivo.</string>
+    <key>NSFaceIDUsageDescription</key>
+    <string>Se usa Face ID para demostrar la autenticación biométrica del dispositivo.</string>
 </dict>

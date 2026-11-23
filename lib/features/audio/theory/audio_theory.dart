@@ -20,4 +20,15 @@ const TheoryTopic audioTheoryTopic = TheoryTopic(
       'await recorder.stop();\n'
       'await recorder.dispose();',
   relatedDemo: ComponentId.audio,
+  nativeSetup: NativeSetupSpec(
+    flutterDependencies: 'record: ^6.2.1, audioplayers: ^6.7.1, path_provider: ^2.1.5, permission_handler: 12.0.1',
+    androidConfig: 'AndroidManifest.xml: RECORD_AUDIO y uses-feature android.hardware.microphone (required=false).',
+    iosConfig: 'Info.plist: NSMicrophoneUsageDescription. Podfile: PERMISSION_MICROPHONE=1.',
+    desktopOrWebNotes: 'macOS: com.apple.security.device.audio-input en entitlements.',
+    keyFiles: [
+      'lib/features/audio/data/real_audio_recorder_service.dart',
+      'lib/features/audio/platform/android/AndroidManifest.fragment.xml',
+      'lib/features/audio/README.md',
+    ],
+  ),
 );

@@ -129,7 +129,7 @@ func deepHashDeviceInfoApi(value: Any?, hasher: inout Hasher) {
     
 
 /// Definición única del canal de información del dispositivo (Req. 11.13).
-/// Regenerar con: dart run pigeon --input pigeons/device_info.dart
+/// Regenerar con: dart run pigeon --input lib/features/platform_channels/platform/native/device_info.dart
 ///
 /// Generated class from Pigeon that represents data sent in messages.
 struct DeviceInfoDto: Hashable {

@@ -19,4 +19,15 @@ const TheoryTopic proximityTheory = TheoryTopic(
       "      sensorName: 'el sensor de proximidad',\n"
       '    );',
   relatedDemo: ComponentId.proximity,
+  nativeSetup: NativeSetupSpec(
+    flutterDependencies: 'Sin plugin externo: EventChannel("hardware/proximity").',
+    androidConfig: 'MainActivity.kt: ProximitySensorRegistrar.register(...) (TYPE_PROXIMITY + fusión óptica TYPE_LIGHT).',
+    iosConfig: 'Demo enfocada en Android nativo.',
+    desktopOrWebNotes: 'Solo disponible en Android.',
+    keyFiles: [
+      'lib/features/proximity/data/real_proximity_service.dart',
+      'android/app/src/main/kotlin/com/example/hardware/ProximitySensorRegistrar.kt',
+      'lib/features/proximity/README.md',
+    ],
+  ),
 );

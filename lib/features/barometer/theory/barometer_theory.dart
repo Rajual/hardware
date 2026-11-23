@@ -19,4 +19,15 @@ const TheoryTopic barometerTheory = TheoryTopic(
       "      sensorName: 'el barómetro',\n"
       '    );',
   relatedDemo: ComponentId.barometer,
+  nativeSetup: NativeSetupSpec(
+    flutterDependencies: 'sensors_plus: ^7.1.1',
+    androidConfig: 'Sin permisos de runtime en AndroidManifest.xml.',
+    iosConfig: 'Info.plist: NSMotionUsageDescription.',
+    desktopOrWebNotes: 'Solo disponible en Android e iOS con sensor de presión.',
+    keyFiles: [
+      'lib/features/barometer/data/real_barometer_service.dart',
+      'lib/features/barometer/platform/ios/Info.plist.fragment',
+      'lib/features/barometer/README.md',
+    ],
+  ),
 );

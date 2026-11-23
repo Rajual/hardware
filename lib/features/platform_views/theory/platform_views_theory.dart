@@ -20,4 +20,16 @@ const TheoryTopic platformViewsTheoryTopic = TheoryTopic(
       '  creationParamsCodec: const StandardMessageCodec(),\n'
       ');',
   relatedDemo: ComponentId.platformViews,
+  nativeSetup: NativeSetupSpec(
+    flutterDependencies: 'Nativo de Flutter: AndroidView / UiKitView + StandardMessageCodec.',
+    androidConfig: 'MainActivity.kt: NativeViewRegistrar.register(flutterEngine) (TextView nativo).',
+    iosConfig: 'AppDelegate.swift: NativeViewRegistrar.register(with: registrar) (UILabel nativo).',
+    desktopOrWebNotes: 'Solo disponible en Android e iOS.',
+    keyFiles: [
+      'lib/features/platform_views/presentation/native_view.dart',
+      'android/app/src/main/kotlin/com/example/hardware/NativeViewRegistrar.kt',
+      'ios/Runner/NativeViewRegistrar.swift',
+      'lib/features/platform_views/README.md',
+    ],
+  ),
 );

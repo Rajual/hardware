@@ -1,72 +1,70 @@
-# Hardware - Explorador y Laboratorio de Hardware Nativo en Flutter
+# Hardware — Laboratorio y Referencia de Hardware Nativo en Flutter
 
-Aplicación multiplataforma (Android, iOS, Web, macOS, Windows, Linux) diseñada como referencia y catálogo de demostración para interactuar con sensores y capacidades de hardware nativo de forma reactiva, accesible y desacoplada.
+Aplicación multiplataforma (**Android, iOS, Web, macOS, Windows, Linux**) diseñada como **catálogo vivo y repositorio de referencia para desarrolladores** sobre cómo configurar, implementar, depurar y presentar los **21 subsistemas de hardware nativo** en Flutter.
 
-El proyecto implementa una **Arquitectura Feature-First**, donde cada una de las 21 capacidades de hardware está encapsulada en un módulo vertical completamente autocontenido (`lib/features/<feature_id>/`).
+Cada hardware vive en un módulo vertical autocontenido (`lib/features/<feature_id>/`) con su código **Flutter**, sus fragmentos **Nativos (Android / iOS / Desktop)**, su documentación técnica y su lección interactiva dentro de la propia app.
 
 ---
 
-## 21 Capacidades y Módulos de Hardware
+## Navegación Rápida para Presentaciones en Vivo
 
-| Feature | Descripción | Plataformas Principales |
-| :--- | :--- | :--- |
-| **`biometrics`** | Huella dactilar, Face ID y enclaves seguros vía `local_auth` | Android, iOS, macOS, Windows |
-| **`accelerometer`** | Fuerza g en ejes X, Y, Z con filtrado y calibración | Android, iOS |
-| **`gps`** | Posicionamiento por satélite y geolocalización IP de respaldo | Android, iOS, Web, macOS, Windows |
-| **`camera`** | Vista previa en vivo, fotos, video, zoom y control de flash | Android, iOS, Web, macOS |
-| **`gyroscope`** | Velocidad de rotación angular en rad/s | Android, iOS |
-| **`magnetometer`** | Campo magnético ambiental y brújula en microteslas (µT) | Android, iOS |
-| **`barometer`** | Presión atmosférica ambiental en hectopascales (hPa) | Android, iOS |
-| **`connectivity`** | Tipo de conectividad (Wi-Fi, Celular, Ethernet) y estado de enlace | Todas |
-| **`ble`** | Escaneo y descubrimiento de periféricos Bluetooth Low Energy | Android, iOS, macOS, Windows, Linux |
-| **`nfc`** | Lectura y emisión de etiquetas NDEF y transceive nativo | Android, iOS |
-| **`audio`** | Grabación y reproducción de audio con monitoreo en dB | Todas |
-| **`haptics`** | Retroalimentación háptica (impactos ligeros, medios y pesados) | Android, iOS |
-| **`light_sensor`** | Nivel de iluminancia ambiental en lux | Android |
-| **`proximity`** | Detección binaria de presencia y proximidad | Android |
-| **`multi_touch`** | Puntos táctiles múltiples, gestos simultáneos y punteros | Todas |
-| **`battery`** | Nivel de carga porcentual y estado de la batería | Android, iOS, macOS, Windows, Linux |
-| **`storage`** | Almacenamiento local, cuotas de espacio y sistema de archivos | Android, iOS, macOS, Windows, Linux |
-| **`input_peripherals`** | Teclado físico, ratón, punteros y atajos de accesibilidad | Todas |
-| **`platform_channels`** | Canales de plataforma estándar (`MethodChannel`, `EventChannel`) | Android, iOS |
-| **`ffi`** | Interoperabilidad con bibliotecas dinámicas nativas C/C++ vía Dart FFI | Android, iOS, macOS, Windows, Linux |
-| **`platform_views`** | Vistas nativas incrustadas en el árbol de Flutter (`AndroidView`, `UiKitView`) | Android, iOS |
+1. **En el IDE (búsqueda global `Ctrl+Shift+F`)**: busca `[FEATURE: <id>]` (por ejemplo `[FEATURE: biometrics]`, `[FEATURE: ble]`, `[FEATURE: ffi]` o `[FEATURE: platform_channels]`) para saltar instantáneamente a cada línea de configuración en `pubspec.yaml`, `AndroidManifest.xml`, `Info.plist`, `ios/Podfile`, `MainActivity.kt`, `AppDelegate.swift`, `build.gradle.kts`, `proguard-rules.pro` y `CMakeLists.txt`.
+2. **En la app en vivo**: abre cualquier demo y pulsa **Teoría** en la barra superior para mostrar en pantalla el fundamento técnico, el código Flutter y la ficha **Configuración Flutter y Nativa (Android / iOS)**.
+3. **Guión completo de presentación**: consulta [docs/presentation-guide.md](docs/presentation-guide.md) y la [Guía de Arquitectura Feature-First](docs/feature-first-guide.md).
+
+---
+
+## Matriz Maestra Flutter + Nativo (21 Módulos de Hardware)
+
+| Feature (Guía) | Plugin / Canal Flutter | Permisos Android (`AndroidManifest.xml`) | Claves iOS (`Info.plist` / `Podfile`) | Código / Config Nativa Extra |
+| :--- | :--- | :--- | :--- | :--- |
+| [**`accelerometer`**](lib/features/accelerometer/README.md) | `sensors_plus` | Ninguno | `NSMotionUsageDescription` | — |
+| [**`gyroscope`**](lib/features/gyroscope/README.md) | `sensors_plus` | Ninguno | `NSMotionUsageDescription` | — |
+| [**`magnetometer`**](lib/features/magnetometer/README.md) | `sensors_plus` | Ninguno | `NSMotionUsageDescription` | — |
+| [**`barometer`**](lib/features/barometer/README.md) | `sensors_plus` | Ninguno | `NSMotionUsageDescription` | — |
+| [**`light_sensor`**](lib/features/light_sensor/README.md) | `EventChannel("hardware/light")` | Ninguno | No soportado en iOS | `LightSensorRegistrar.kt` (`MainActivity.kt`) |
+| [**`proximity`**](lib/features/proximity/README.md) | `EventChannel("hardware/proximity")` | Ninguno | Solo Android | `ProximitySensorRegistrar.kt` (fusión óptica `ProToS`) |
+| [**`gps`**](lib/features/gps/README.md) | `geolocator`, `http`, `permission_handler` | `INTERNET`, `ACCESS_FINE/COARSE_LOCATION`, `location.gps` | `NSLocationWhenInUseUsageDescription` + `PERMISSION_LOCATION_WHENINUSE=1` | macOS `location` + `network.client` entitlements |
+| [**`connectivity`**](lib/features/connectivity/README.md) | `connectivity_plus`, `network_info_plus` | `INTERNET`, `ACCESS_NETWORK/WIFI_STATE`, ubicación (SSID) | `NSLocationWhenInUseUsageDescription` + `PERMISSION_LOCATION_WHENINUSE=1` | macOS `network.client` entitlement |
+| [**`ble`**](lib/features/ble/README.md) | `flutter_blue_plus`, `permission_handler` | `BLUETOOTH_SCAN` (`neverForLocation`), `BLUETOOTH_CONNECT`, legacy `maxSdkVersion="30"`, `bluetooth_le` | `NSBluetoothAlways/PeripheralUsageDescription` + `PERMISSION_BLUETOOTH=1` | macOS `device.bluetooth` entitlement |
+| [**`nfc`**](lib/features/nfc/README.md) | `nfc_manager` | `NFC`, `android.hardware.nfc` | `NFCReaderUsageDescription` + capacidad CoreNFC en Xcode | — |
+| [**`battery`**](lib/features/battery/README.md) | `battery_plus` | Ninguno | Ninguno | — |
+| [**`camera`**](lib/features/camera/README.md) | `camera`, `image_picker`, `path_provider`, `permission_handler` | `CAMERA`, `android.hardware.camera` | `NSCameraUsageDescription` + `PERMISSION_CAMERA=1` | macOS `device.camera` entitlement |
+| [**`audio`**](lib/features/audio/README.md) | `record`, `audioplayers`, `path_provider`, `permission_handler` | `RECORD_AUDIO`, `android.hardware.microphone` | `NSMicrophoneUsageDescription` + `PERMISSION_MICROPHONE=1` | macOS `device.audio-input` entitlement |
+| [**`biometrics`**](lib/features/biometrics/README.md) | `local_auth` | `USE_BIOMETRIC`, `android.hardware.fingerprint` | `NSFaceIDUsageDescription` | **`MainActivity : FlutterFragmentActivity()`** (obligatorio) |
+| [**`haptics`**](lib/features/haptics/README.md) | `vibration`, `HapticFeedback` | `VIBRATE` | Ninguno (Taptic Engine) | — |
+| [**`storage`**](lib/features/storage/README.md) | `path_provider` | Ninguno (sandbox privado) | Ninguno (sandbox privado) | — |
+| [**`multi_touch`**](lib/features/multi_touch/README.md) | Motor Flutter (`Listener`, `SchedulerBinding`) | Ninguno | `CADisableMinimumFrameDurationOnPhone` (120 Hz) | — |
+| [**`input_peripherals`**](lib/features/input_peripherals/README.md) | Motor Flutter (`KeyboardListener`, `Listener`) | Ninguno | `UIApplicationSupportsIndirectInputEvents` | — |
+| [**`platform_channels`**](lib/features/platform_channels/README.md) | Pigeon + `EventChannel` + `jni` / `jni_flutter` | Ninguno | Ninguno | `DeviceInfoRegistrar`, `TickerRegistrar` (Kotlin/Swift), `proguard-rules.pro` (R8), `jnigen.yaml` |
+| [**`platform_views`**](lib/features/platform_views/README.md) | `AndroidView` / `UiKitView` | Ninguno | Ninguno | `NativeViewRegistrar.kt` / `NativeViewRegistrar.swift` |
+| [**`ffi`**](lib/features/ffi/README.md) | `dart:ffi`, `ffi`, `ffigen`, `Isolate.run` | Ninguno | Enlace C en runner | `CMakeLists.txt` (`android`, `linux`, `windows`), `fibonacci.c/.h`, `ffigen.yaml` |
 
 ---
 
 ## Arquitectura del Proyecto (Feature-First)
 
-Cada módulo en `lib/features/<feature>/` incluye:
-- **`domain/`**: Interfaces de servicio y modelos de dominio en Dart puro (cero dependencias de UI).
-- **`data/`**: Implementaciones reales de plugins de hardware y mapeo de excepciones a fallos tipados (`HardwareFailure`).
-- **`presentation/`**: BloCs (`flutter_bloc`), estados inmutables y vistas accesibles adaptadas a WCAG AA.
-- **`theory/`**: Lecciones interactivas y fragmentos de código de referencia.
-- **`platform/`**: Fragmentos de configuración para `AndroidManifest.xml` e `Info.plist`.
-- **`<feature>_feature.dart`**: Manifiesto (`FeatureManifest`) con metadata, matriz de soporte e inyección diferida.
-- **`README.md`**: Guía paso a paso para reutilizar el módulo en proyectos externos.
-
-Para más detalles, consulta la [Guía de Arquitectura Feature-First](docs/feature-first-guide.md).
+- **`lib/core/`** (7 submódulos consolidados): `design_system/`, `feature/`, `infra/`, `learning/`, `permissions/`, `platform/`, `sensor_stream/`.
+- **`lib/app/`**: catálogo único (`features_catalog.dart`), registro DI (`feature_registry.dart`) y enrutador (`go_router`).
+- **`lib/features/<feature_id>/`**: módulos verticales aislados (`domain/`, `data/`, `presentation/`, `theory/`, `platform/`, `<id>_feature.dart`, `README.md`).
 
 ---
 
-## Comandos Útiles
+## Comandos de Verificación y Ejecución
 
-### Ejecución de Pruebas y Análisis
 ```bash
-# Ejecutar análisis estático
+# Análisis estático (0 issues)
 flutter analyze
 
-# Ejecutar suite completa de pruebas
+# Suite completa de pruebas (arquitectura, dominio, datos, accesibilidad y widgets)
 flutter test
 
-# Validar portabilidad e independencia de los 21 features
+# Validar portabilidad e aislamiento vertical de los features
 dart run tool/check_feature_portability.dart
 
-# Verificar sincronización de permisos de plataforma
-dart run tool/sync_platform_declarations.dart
-```
+# Validar sincronización 1:1 de AndroidManifest, Info.plist, pubspec.yaml y código nativo espejo
+dart run tool/sync_platform_declarations.dart --check
 
-### Ejecutar la Aplicación
-```bash
+# Ejecutar la aplicación
 flutter run
 ```

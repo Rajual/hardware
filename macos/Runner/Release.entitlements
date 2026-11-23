@@ -4,14 +4,19 @@
 <dict>
 	<key>com.apple.security.app-sandbox</key>
 	<true/>
+	<!-- [FEATURE: connectivity] [FEATURE: gps] Red saliente -->
 	<key>com.apple.security.network.client</key>
 	<true/>
+	<!-- [FEATURE: camera] Acceso a cámara en macOS -->
 	<key>com.apple.security.device.camera</key>
 	<true/>
+	<!-- [FEATURE: audio] Acceso a micrófono en macOS -->
 	<key>com.apple.security.device.audio-input</key>
 	<true/>
+	<!-- [FEATURE: gps] Acceso a ubicación en macOS -->
 	<key>com.apple.security.personal-information.location</key>
 	<true/>
+	<!-- [FEATURE: ble] Acceso a Bluetooth en macOS -->
 	<key>com.apple.security.device.bluetooth</key>
 	<true/>
 </dict>

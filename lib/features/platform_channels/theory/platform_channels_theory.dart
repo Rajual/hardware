@@ -27,6 +27,18 @@ const TheoryTopic platformChannelsTheoryTopic = TheoryTopic(
       '  }\n'
       '}',
   relatedDemo: ComponentId.platformChannels,
+  nativeSetup: NativeSetupSpec(
+    flutterDependencies: 'jni: ^1.2.1, jni_flutter: ^1.1.0, pigeon: any (codegen)',
+    androidConfig: 'MainActivity.kt: DeviceInfoRegistrar y TickerRegistrar. build.gradle.kts + proguard-rules.pro para Direct JNI (jnigen.yaml).',
+    iosConfig: 'AppDelegate.swift: DeviceInfoRegistrar y TickerRegistrar.',
+    desktopOrWebNotes: 'Canales móviles Android/iOS; Direct JNI requiere runtime ART de Android.',
+    keyFiles: [
+      'lib/features/platform_channels/data/device_info_channel.dart',
+      'lib/features/platform_channels/data/android_build_jni_bindings.g.dart',
+      'android/app/proguard-rules.pro',
+      'lib/features/platform_channels/README.md',
+    ],
+  ),
 );
 
 const TheoryTopic federatedPluginsTheoryTopic = TheoryTopic(

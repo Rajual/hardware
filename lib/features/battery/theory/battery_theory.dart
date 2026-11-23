@@ -18,6 +18,16 @@ const TheoryTopic batteryTheoryTopic = TheoryTopic(
       "  print('Estado: \$state');\n"
       '});',
   relatedDemo: ComponentId.battery,
+  nativeSetup: NativeSetupSpec(
+    flutterDependencies: 'battery_plus: ^7.1.2',
+    androidConfig: 'No requiere permisos en AndroidManifest.xml.',
+    iosConfig: 'No requiere claves en Info.plist.',
+    desktopOrWebNotes: 'Soportado en macOS, Windows y Linux.',
+    keyFiles: [
+      'lib/features/battery/data/real_battery_service.dart',
+      'lib/features/battery/README.md',
+    ],
+  ),
 );
 
 const TheoryTopic crossPlatformTheoryTopic = TheoryTopic(

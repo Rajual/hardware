@@ -22,6 +22,17 @@ const TheoryTopic cameraTheoryTopic = TheoryTopic(
       'await controller.initialize();\n'
       'final photo = await controller.takePicture();',
   relatedDemo: ComponentId.camera,
+  nativeSetup: NativeSetupSpec(
+    flutterDependencies: 'camera: ^0.12.0+1, image_picker: ^1.2.2, path_provider: ^2.1.5, permission_handler: 12.0.1',
+    androidConfig: 'AndroidManifest.xml: CAMERA y uses-feature android.hardware.camera (required=false).',
+    iosConfig: 'Info.plist: NSCameraUsageDescription. Podfile: PERMISSION_CAMERA=1.',
+    desktopOrWebNotes: 'macOS: com.apple.security.device.camera en entitlements.',
+    keyFiles: [
+      'lib/features/camera/data/real_camera_service.dart',
+      'lib/features/camera/platform/android/AndroidManifest.fragment.xml',
+      'lib/features/camera/README.md',
+    ],
+  ),
 );
 
 const TheoryTopic permissionFlowTheoryTopic = TheoryTopic(
