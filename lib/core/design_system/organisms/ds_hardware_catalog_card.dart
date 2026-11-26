@@ -21,6 +21,8 @@ class DsHardwareCatalogCard extends StatelessWidget {
     required this.permissionGranted,
     required this.semanticLabel,
     required this.onTap,
+    this.categoryLabel,
+    this.subtitle,
     this.inkWellKey,
     this.hardwareInfo,
     this.hardwareInfoKey,
@@ -38,6 +40,8 @@ class DsHardwareCatalogCard extends StatelessWidget {
   final bool permissionGranted;
   final String semanticLabel;
   final VoidCallback onTap;
+  final String? categoryLabel;
+  final String? subtitle;
   final Key? inkWellKey;
   final String? hardwareInfo;
   final Key? hardwareInfoKey;
@@ -90,34 +94,79 @@ class DsHardwareCatalogCard extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
+                                if (categoryLabel != null) ...[
+                                  Text(
+                                    categoryLabel!,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w700,
+                                      fontFamily: 'monospace',
+                                      letterSpacing: 0.5,
+                                      color: unsupported
+                                          ? scheme.onSurface.withValues(
+                                              alpha: 0.55,
+                                            )
+                                          : scheme.primary,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 2),
+                                ],
                                 Text(
                                   title,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
                                   style: DsTypography.cardTitle(context),
                                 ),
+                                if (subtitle != null) ...[
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    subtitle!,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: DsTypography.bodyMuted(context),
+                                  ),
+                                ],
                                 if (available && hardwareInfo != null) ...[
-                                  const SizedBox(height: 3),
-                                  Row(
-                                    children: [
-                                      Icon(
-                                        Icons.memory,
-                                        size: 16,
-                                        color: scheme.primary,
+                                  const SizedBox(height: 6),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: DsSpacing.sm,
+                                      vertical: 3,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: ds.highContrast
+                                          ? ds.neutralBg
+                                          : const Color(0xFFF8FAFC),
+                                      borderRadius: DsRadius.smAll,
+                                      border: Border.all(
+                                        color: ds.subtleBorder,
                                       ),
-                                      const SizedBox(width: 5),
-                                      Expanded(
-                                        child: Text(
-                                          hardwareInfo!,
-                                          key: hardwareInfoKey,
-                                          style: TextStyle(
-                                            fontSize: kMinFontSize,
-                                            fontFamily: 'monospace',
-                                            color: scheme.onSurface.withValues(
-                                              alpha: 0.72,
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Icon(
+                                          Icons.memory,
+                                          size: 15,
+                                          color: scheme.primary,
+                                        ),
+                                        const SizedBox(width: 5),
+                                        Flexible(
+                                          child: Text(
+                                            hardwareInfo!,
+                                            key: hardwareInfoKey,
+                                            style: TextStyle(
+                                              fontSize: kMinFontSize - 2,
+                                              fontFamily: 'monospace',
+                                              color: scheme.onSurface
+                                                  .withValues(alpha: 0.78),
                                             ),
                                           ),
                                         ),
-                                      ),
-                                    ],
+                                      ],
+                                    ),
                                   ),
                                 ],
                               ],

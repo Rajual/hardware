@@ -19,6 +19,8 @@ class HardwareCard extends StatelessWidget {
     final available = model.availability == Availability.available;
     return DsHardwareCatalogCard(
       title: model.name,
+      categoryLabel: componentCategoryEyebrow(model.id),
+      subtitle: componentSubtitle(model.id),
       icon: componentIcon(model.id),
       availabilityLabel: availabilityText(model.availability),
       available: available,

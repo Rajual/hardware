@@ -195,6 +195,44 @@ void main() {
       );
     },
   );
+
+  testWidgets(
+    'filtra tarjetas por categoría, búsqueda de texto y permite limpiar filtros',
+    (tester) async {
+      await pumpHome(tester, const Size(1200, 900));
+      expect(find.byType(HardwareCard), findsNWidgets(21));
+
+      // Filtrar por categoría "Nativo (3)"
+      await tester.tap(find.byKey(const ValueKey('home_category_native')));
+      await tester.pumpAndSettle();
+      expect(find.byType(HardwareCard), findsNWidgets(3));
+      expect(find.text('Platform Channels'), findsOneWidget);
+      expect(find.text('FFI'), findsOneWidget);
+      expect(find.text('Platform Views'), findsOneWidget);
+
+      // Buscar dentro de la categoría por "ffigen"
+      await tester.enterText(
+        find.byKey(const Key('home_search_field')),
+        'ffigen',
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(HardwareCard), findsNWidgets(1));
+      expect(find.text('FFI'), findsOneWidget);
+
+      // Búsqueda sin coincidencias muestra estado vacío y botón para limpiar
+      await tester.enterText(
+        find.byKey(const Key('home_search_field')),
+        'inexistente_xyz',
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(HardwareCard), findsNothing);
+      expect(find.text(HomeStrings.emptySearchTitle), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('home_clear_filters_button')));
+      await tester.pumpAndSettle();
+      expect(find.byType(HardwareCard), findsNWidgets(21));
+    },
+  );
 }
 
 class _FakeDeviceHardwareProbe implements DeviceHardwareProbe {
