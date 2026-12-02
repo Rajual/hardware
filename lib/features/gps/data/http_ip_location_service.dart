@@ -2,11 +2,11 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/core/feature/hardware_failure.dart';
-import 'package:hardware/core/sensor_stream/validators.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
 import 'package:http/http.dart' as http;
 
 import '../domain/geo_position.dart';
+import '../domain/gps_rules.dart';
 import '../domain/ip_location_service.dart';
 
 /// Tiempo máximo de la petición por IP (Req. 5.10).

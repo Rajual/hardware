@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart' as ft show expect;
 import 'package:glados/glados.dart';
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/deletion_report.dart';
-import 'package:hardware/core/permissions/permission_flow.dart';
-import 'package:hardware/core/permissions/permission_state.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/foundation/feature_manifest.dart';
 import 'package:hardware/core/platform/availability.dart';
+import 'package:hardware/core/platform/bloc/permission_flow_bloc.dart';
+import 'package:hardware/core/platform/permission_gateway.dart';
 import 'package:hardware/features/home/domain/card_rules.dart';
 import 'package:hardware/features/home/domain/hardware_card_model.dart';
 

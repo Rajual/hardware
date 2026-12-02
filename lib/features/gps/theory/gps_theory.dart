@@ -1,5 +1,5 @@
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/theory_topic.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/foundation/theory_topic.dart';
 
 /// Normativas de privacidad asociadas al manejo de ubicación y sensores (Req. 14.11).
 const List<PrivacyItem> privacySummaries = [
@@ -104,4 +104,18 @@ const TheoryTopic privacyTheoryTopic = TheoryTopic(
       "log(mask('Posición: \$lat,\$lon', [lat, lon]));",
   relatedDemo: ComponentId.gps,
   privacyItems: privacySummaries,
+);
+
+const CodeInsight gpsCodeInsight = CodeInsight(
+  id: 'gps',
+  sourcePath: 'lib/features/gps/data/real_gps_service.dart',
+  snippet: r'''
+    final stream = Geolocator.getPositionStream(
+      locationSettings: LocationSettings(
+        accuracy: _toAccuracy(accuracy),
+        distanceFilter: clampDistanceFilter(distanceFilterMeters),
+      ),
+    );''',
+  summaryLabel: 'Código que abre el flujo de posiciones del GPS con una precisión y un filtro de distancia',
+  relatedDemo: ComponentId.gps,
 );

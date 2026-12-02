@@ -2,12 +2,12 @@ import 'dart:async';
 
 import 'package:fpdart/fpdart.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:hardware/core/feature/hardware_failure.dart';
-import 'package:hardware/core/platform/guard.dart';
-import 'package:hardware/core/sensor_stream/validators.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
+import 'package:hardware/core/foundation/result_guard.dart';
 import 'package:hardware/features/gps/domain/accuracy_level.dart';
 
 import '../domain/geo_position.dart';
+import '../domain/gps_rules.dart';
 import '../domain/gps_service.dart';
 
 /// Tiempo máximo para obtener una posición (Req. 5.3).

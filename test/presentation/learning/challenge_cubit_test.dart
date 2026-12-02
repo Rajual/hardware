@@ -1,8 +1,7 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hardware/core/learning/challenge.dart';
-import 'package:hardware/core/learning/challenge_cubit.dart';
-import 'package:hardware/core/learning/challenge_engine.dart';
+import 'package:hardware/core/design_system/components/challenge_card.dart';
+import 'package:hardware/core/sensor/challenge_engine.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../support/generators/learning_generators.dart';
@@ -14,12 +13,12 @@ class _MockEngine extends Mock implements ChallengeEngine<double> {}
 ChallengeEngine<double> _engine({int first = 5, int second = 5}) =>
     ChallengeEngine<double>([
       StepSpec<double>(
-        id: StepKey.accelFlat,
+        id: 'accel_flat', instruction: 'accel_flat',
         timeoutSeconds: first,
         detector: const SyntheticDetector(threshold: 10),
       ),
       StepSpec<double>(
-        id: StepKey.accelTilt,
+        id: 'accel_tilt', instruction: 'accel_tilt',
         timeoutSeconds: second,
         detector: const SyntheticDetector(threshold: 1),
       ),

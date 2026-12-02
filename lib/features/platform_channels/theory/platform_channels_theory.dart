@@ -1,5 +1,5 @@
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/theory_topic.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/foundation/theory_topic.dart';
 
 const TheoryTopic platformChannelsTheoryTopic = TheoryTopic(
   id: 'platform_channels',
@@ -66,5 +66,19 @@ const TheoryTopic federatedPluginsTheoryTopic = TheoryTopic(
       '\n'
       '  Future<Position> getCurrentPosition();\n'
       '}',
+  relatedDemo: ComponentId.platformChannels,
+);
+
+const CodeInsight platformChannelsCodeInsight = CodeInsight(
+  id: 'platform_channels',
+  sourcePath: 'lib/features/platform_channels/data/device_info_channel.dart',
+  snippet: r'''
+      final dto = await _fetch().timeout(timeout);
+      return DeviceInfo.fromMap({
+        'model': dto.model,
+        'osVersion': dto.osVersion,
+        'manufacturer': dto.manufacturer,
+      });''',
+  summaryLabel: 'Código que consulta la API nativa tipada con Pigeon y transforma el DTO en DeviceInfo',
   relatedDemo: ComponentId.platformChannels,
 );

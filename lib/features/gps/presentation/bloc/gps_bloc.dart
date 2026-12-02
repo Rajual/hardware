@@ -3,10 +3,10 @@ import 'dart:async';
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart' show Either;
+import 'package:hardware/core/foundation/hardware_failure.dart';
 
-import 'package:hardware/core/feature/hardware_failure.dart';
-import 'package:hardware/core/sensor_stream/validators.dart';
 import '../../domain/geo_position.dart';
+import '../../domain/gps_rules.dart';
 import '../../domain/gps_service.dart';
 import '../../domain/ip_location_service.dart';
 import 'gps_event.dart';

@@ -2,18 +2,17 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hardware/app/features_catalog.dart';
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/learning/code_insights.dart';
+import 'package:hardware/core/foundation/component_id.dart';
 
 String _normalize(String text) => text.replaceAll(RegExp(r'\s+'), ' ').trim();
 
 void main() {
   group('Fragmentos de código reales (Req. 6.5, 6.6)', () {
     test('hay al menos un fragmento', () {
-      expect(kCodeInsights, isNotEmpty);
+      expect(catalogCodeInsights, isNotEmpty);
     });
 
-    for (final insight in kCodeInsights) {
+    for (final insight in catalogCodeInsights) {
       test('fragmento "${insight.id}" aparece en ${insight.sourcePath}', () {
         final file = File(insight.sourcePath);
         expect(
@@ -35,7 +34,7 @@ void main() {
     }
 
     test('los identificadores de fragmentos son únicos', () {
-      final ids = kCodeInsights.map((i) => i.id).toList();
+      final ids = catalogCodeInsights.map((i) => i.id).toList();
       expect(ids.toSet().length, ids.length);
     });
 
@@ -71,7 +70,7 @@ void main() {
     }
 
     test('cada fragmento tiene un tema teórico propio', () {
-      for (final insight in kCodeInsights) {
+      for (final insight in catalogCodeInsights) {
         expect(
           topicForDemo(insight.relatedDemo).id,
           isNot('best_practices'),

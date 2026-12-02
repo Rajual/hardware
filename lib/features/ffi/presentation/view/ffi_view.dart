@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hardware/core/design_system/design_system.dart';
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/learning/code_insights.dart';
+import '../../theory/ffi_theory.dart';
 
 import '../bloc/ffi_cubit.dart';
 
@@ -49,7 +48,7 @@ class _FfiViewState extends State<FfiView> {
         final r = state.result;
         final onlyDart = !cubit.nativeAvailable || state.onlyDart;
         const body = TextStyle(fontSize: kMinFontSize);
-        final insight = codeInsightFor(ComponentId.ffi);
+        const insight = ffiCodeInsight;
 
         return DemoScaffold(
           title: FfiViewStrings.title,
@@ -187,13 +186,11 @@ class _FfiViewState extends State<FfiView> {
                   ),
                 ],
               ),
-              if (insight != null) ...[
-                const SizedBox(height: 16),
-                CodeInsightCard(
-                  insight: insight,
-                  onOpenTheory: widget.onOpenTheory,
-                ),
-              ],
+              const SizedBox(height: 16),
+              CodeInsightCard(
+                insight: insight,
+                onOpenTheory: widget.onOpenTheory,
+              ),
             ],
           ),
         );

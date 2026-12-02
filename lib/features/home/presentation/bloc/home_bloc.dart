@@ -1,63 +1,22 @@
 import 'dart:async';
 
 import 'package:bloc_concurrency/bloc_concurrency.dart';
-import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/permissions/permission_gateway.dart';
-import 'package:hardware/core/permissions/permission_state.dart';
+import 'package:hardware/core/foundation/component_id.dart';
 import 'package:hardware/core/platform/availability.dart';
-import 'package:hardware/core/platform/availability_resolver.dart';
 import 'package:hardware/core/platform/device_hardware_probe.dart';
-import 'package:hardware/core/platform/platform_selector.dart';
-import 'package:hardware/core/platform/support_matrix.dart';
+import 'package:hardware/core/platform/permission_gateway.dart';
 import 'package:hardware/features/home/domain/hardware_card_model.dart';
 
 import '../home_strings.dart';
+import 'home_event.dart';
+import 'home_state.dart';
+
+export 'home_event.dart';
+export 'home_state.dart';
 
 /// Plazo para consultar el permiso de una tarjeta (Req. 1.5).
 const Duration kPermissionQueryTimeout = Duration(seconds: 1);
-
-/// Permiso asociado a cada componente; `null` si no requiere ninguno.
-AppPermission? permissionFor(ComponentId id) => switch (id) {
-  ComponentId.camera => AppPermission.camera,
-  ComponentId.biometrics => AppPermission.biometrics,
-  ComponentId.gps => AppPermission.locationWhenInUse,
-  ComponentId.audio => AppPermission.microphone,
-  ComponentId.ble => AppPermission.bluetoothScan,
-  ComponentId.nfc => AppPermission.nfc,
-  _ => null,
-};
-
-sealed class HomeEvent extends Equatable {
-  const HomeEvent();
-
-  @override
-  List<Object?> get props => [];
-}
-
-/// Calcula disponibilidad y permiso de las 21 tarjetas.
-final class HomeStarted extends HomeEvent {
-  const HomeStarted();
-}
-
-/// Vuelve a consultar (al regresar de una demo o de los ajustes).
-final class HomeRefreshRequested extends HomeEvent {
-  const HomeRefreshRequested();
-}
-
-class HomeState extends Equatable {
-  const HomeState({required this.cards, this.loading = false});
-
-  final List<HardwareCardModel> cards;
-  final bool loading;
-
-  HomeState copyWith({List<HardwareCardModel>? cards, bool? loading}) =>
-      HomeState(cards: cards ?? this.cards, loading: loading ?? this.loading);
-
-  @override
-  List<Object?> get props => [cards, loading];
-}
 
 /// Calcula la disponibilidad real en el dispositivo (con `resolveAll`, sondas
 /// nativas y sondas de feature, 3 s por componente) y el permiso de cada
@@ -76,6 +35,9 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     DeviceHardwareProbe? deviceProbe,
     Map<ComponentId, Future<HardwareProbeDetail> Function()> detailProbes =
         const {},
+    Map<ComponentId, Map<AppPlatform, Availability>> availabilityMatrix =
+        const {},
+    Map<ComponentId, AppPermission> featurePermissions = const {},
     Duration resolveTimeout = availabilityTimeout,
     Duration permissionTimeout = kPermissionQueryTimeout,
   }) : _platform = platform,
@@ -84,13 +46,16 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
        _probes = probes,
        _deviceProbe = deviceProbe,
        _detailProbes = detailProbes,
+       _availabilityMatrix = availabilityMatrix,
+       _featurePermissions = featurePermissions,
        _availabilityTimeout = resolveTimeout,
        _permissionTimeout = permissionTimeout,
-       _availability = _matrixAvailability(platform),
+       _availability = _matrixAvailability(platform, availabilityMatrix),
        super(
          HomeState(
            cards: _cards(
-             availability: _matrixAvailability(platform),
+             availability: _matrixAvailability(platform, availabilityMatrix),
+             featurePermissions: featurePermissions,
              permissions: const {},
              errors: const {},
              hardwareInfo: const {},
@@ -108,6 +73,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   final Map<ComponentId, HardwareProbe> _probes;
   final DeviceHardwareProbe? _deviceProbe;
   final Map<ComponentId, Future<HardwareProbeDetail> Function()> _detailProbes;
+  final Map<ComponentId, Map<AppPlatform, Availability>> _availabilityMatrix;
+  final Map<ComponentId, AppPermission> _featurePermissions;
   final Duration _availabilityTimeout;
   final Duration _permissionTimeout;
 
@@ -119,13 +86,15 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
   static Map<ComponentId, Availability> _matrixAvailability(
     AppPlatform platform,
+    Map<ComponentId, Map<AppPlatform, Availability>> matrix,
   ) => {
     for (final id in ComponentId.values)
-      id: supportMatrix[id]?[platform] ?? Availability.unsupported,
+      id: matrix[id]?[platform] ?? Availability.unsupported,
   };
 
   static List<HardwareCardModel> _cards({
     required Map<ComponentId, Availability> availability,
+    required Map<ComponentId, AppPermission> featurePermissions,
     required Map<ComponentId, PermissionState> permissions,
     required Map<ComponentId, String> errors,
     required Map<ComponentId, String> hardwareInfo,
@@ -138,7 +107,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         availability: availability[id] ?? Availability.unsupported,
         permission:
             permissions[id] ??
-            (permissionFor(id) == null
+            (featurePermissions[id] == null
                 ? PermissionState.notRequired
                 : PermissionState.denied),
         error: errors[id],
@@ -149,6 +118,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
   List<HardwareCardModel> _build() => _cards(
     availability: _availability,
+    featurePermissions: _featurePermissions,
     permissions: _permissionStates,
     errors: _errors,
     hardwareInfo: _hardwareInfo,
@@ -244,6 +214,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         platform: _platform,
         probes: effectiveProbes,
         timeout: _availabilityTimeout,
+        matrix: _availabilityMatrix,
       );
       if (emit.isDone) return;
       _availability = map;
@@ -270,7 +241,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     await Future.wait([
       resolveAvailability(),
       for (final id in ComponentId.values)
-        if (permissionFor(id) case final p?) queryPermission(id, p),
+        if (_featurePermissions[id] case final p?) queryPermission(id, p),
     ]);
     _publish(emit, loading: false);
   }

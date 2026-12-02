@@ -1,11 +1,11 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/core/feature/hardware_failure.dart';
-import 'package:hardware/core/sensor_stream/environment_display.dart';
-import 'package:hardware/core/sensor_stream/sampling_rate.dart';
-import 'package:hardware/core/sensor_stream/ui_rate_limiter.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
+import 'package:hardware/core/sensor/sensor_display.dart';
+import 'package:hardware/core/sensor/ui_rate_limiter.dart';
 import 'package:hardware/features/barometer/data/real_barometer_service.dart';
+import 'package:hardware/features/barometer/domain/barometer_service.dart';
 import 'package:hardware/features/gyroscope/presentation/bloc/gyroscope_bloc.dart';
 import 'package:hardware/features/light_sensor/presentation/bloc/light_bloc.dart';
 

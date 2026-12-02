@@ -1,5 +1,5 @@
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/theory_topic.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/foundation/theory_topic.dart';
 
 const TheoryTopic connectivityTheoryTopic = TheoryTopic(
   id: 'connectivity',
@@ -28,4 +28,17 @@ const TheoryTopic connectivityTheoryTopic = TheoryTopic(
       'lib/features/connectivity/README.md',
     ],
   ),
+);
+
+const CodeInsight connectivityCodeInsight = CodeInsight(
+  id: 'connectivity',
+  sourcePath: 'lib/features/connectivity/data/real_network_service.dart',
+  snippet: r'''
+  @override
+  Future<Result<NetworkInfo>> current() => guard(() async {
+    final results = await _check();
+    return _build(results);
+  });''',
+  summaryLabel: 'Código que consulta el estado actual de conectividad y construye NetworkInfo',
+  relatedDemo: ComponentId.connectivity,
 );

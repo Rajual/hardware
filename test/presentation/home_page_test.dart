@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hardware/app/features_catalog.dart';
 import 'package:hardware/core/design_system/theme/app_theme.dart';
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/permissions/permission_gateway.dart';
-import 'package:hardware/core/permissions/permission_state.dart';
+import 'package:hardware/core/foundation/component_id.dart';
 import 'package:hardware/core/platform/availability.dart';
-import 'package:hardware/core/platform/availability_resolver.dart';
 import 'package:hardware/core/platform/device_hardware_probe.dart';
-import 'package:hardware/core/platform/platform_selector.dart';
+import 'package:hardware/core/platform/permission_gateway.dart';
 import 'package:hardware/features/home/domain/card_rules.dart';
 import 'package:hardware/features/home/presentation/bloc/home_bloc.dart';
 import 'package:hardware/features/home/presentation/home_page.dart';
@@ -33,7 +31,12 @@ void main() {
 
   Future<void> pumpHome(WidgetTester tester, Size size) async {
     // El bloc se crea dentro de la zona de la prueba para usar el reloj falso.
-    bloc = HomeBloc(platform: AppPlatform.android, permissions: gateway);
+    bloc = HomeBloc(
+      platform: AppPlatform.android,
+      permissions: gateway,
+      availabilityMatrix: catalogAvailabilityMatrix,
+      featurePermissions: catalogHomePermissions,
+    );
     addTearDown(bloc.close);
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -59,7 +62,7 @@ void main() {
   }
 
   PermissionState expectedPermission(ComponentId id) {
-    final p = permissionFor(id);
+    final p = catalogHomePermissions[id];
     if (p == null) return PermissionState.notRequired;
     return switch (p) {
       AppPermission.camera => PermissionState.denied,
@@ -148,6 +151,8 @@ void main() {
         platform: AppPlatform.android,
         permissions: gateway,
         deviceProbe: fakeProbe,
+        availabilityMatrix: catalogAvailabilityMatrix,
+        featurePermissions: catalogHomePermissions,
       );
       addTearDown(probedBloc.close);
 

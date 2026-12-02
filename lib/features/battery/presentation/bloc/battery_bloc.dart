@@ -1,73 +1,13 @@
 import 'dart:async';
 
-import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:hardware/core/feature/hardware_failure.dart';
 import '../../domain/battery_service.dart';
+import 'battery_event.dart';
+import 'battery_state.dart';
 
-sealed class BatteryEvent extends Equatable {
-  const BatteryEvent();
-
-  @override
-  List<Object?> get props => [];
-}
-
-final class BatteryStarted extends BatteryEvent {
-  const BatteryStarted();
-}
-
-final class BatteryStatusReceived extends BatteryEvent {
-  const BatteryStatusReceived(this.status);
-
-  final BatteryStatus status;
-
-  @override
-  List<Object?> get props => [status.level, status.state];
-}
-
-final class BatteryErrorReceived extends BatteryEvent {
-  const BatteryErrorReceived(this.failure);
-
-  final HardwareFailure failure;
-
-  @override
-  List<Object?> get props => [failure];
-}
-
-class BatteryState extends Equatable {
-  const BatteryState({
-    this.level,
-    this.charge = BatteryChargeState.unknown,
-    this.errorMessage,
-    this.subscribed = false,
-  });
-
-  /// Nivel en [0, 100]; `null` mientras no hay lectura.
-  final int? level;
-  final BatteryChargeState charge;
-
-  /// Motivo del último fallo (Req. 10.3); se borra en cuanto llega una
-  /// lectura válida.
-  final String? errorMessage;
-  final bool subscribed;
-
-  BatteryState copyWith({
-    int? level,
-    BatteryChargeState? charge,
-    String? errorMessage,
-    bool clearError = false,
-    bool? subscribed,
-  }) => BatteryState(
-    level: level ?? this.level,
-    charge: charge ?? this.charge,
-    errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
-    subscribed: subscribed ?? this.subscribed,
-  );
-
-  @override
-  List<Object?> get props => [level, charge, errorMessage, subscribed];
-}
+export 'battery_event.dart';
+export 'battery_state.dart';
 
 /// BLoC de la demo de batería (Req. 10.1, 10.2, 10.3, 10.14).
 ///

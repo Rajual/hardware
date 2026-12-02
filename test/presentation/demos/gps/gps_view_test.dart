@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hardware/core/design_system/templates/demo_scaffold.dart';
+import 'package:hardware/core/design_system/components/demo_scaffold.dart';
 import 'package:hardware/core/design_system/theme/app_theme.dart';
-import 'package:hardware/core/feature/hardware_failure.dart';
-import 'package:hardware/core/learning/challenge.dart';
-import 'package:hardware/core/learning/learning_texts.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
 import 'package:hardware/core/platform/demo_lifecycle.dart';
 import 'package:hardware/features/gps/domain/geo_position.dart';
 import 'package:hardware/features/gps/presentation/bloc/gps_bloc.dart';
@@ -137,7 +135,7 @@ void main() {
     gps.emit(_fix(0.0002));
     await _settle(tester);
     expect(
-      find.textContaining(LearningTexts.stepStatus(StepStatus.completed)),
+      find.textContaining('Completado'),
       findsWidgets,
     );
     await _teardown(tester);
@@ -150,7 +148,7 @@ void main() {
     await tester.pumpWidget(_host(gps));
     await _settle(tester);
 
-    expect(find.text(LearningTexts.gpsTrailPrivacyNotice), findsOneWidget);
+    expect(find.text('El rastro se dibuja solo en la memoria de la aplicación, en metros desde tu primer punto. No se guarda ni se envía.'), findsOneWidget);
     expect(find.byKey(const Key('trail_disabled_info')), findsOneWidget);
     expect(find.byKey(const Key('trail_canvas')), findsNothing);
 
@@ -158,7 +156,7 @@ void main() {
     await _tapVisible(tester, find.byKey(const Key('trail_enable')));
     expect(find.byKey(const Key('trail_canvas')), findsOneWidget);
     // El aviso sigue visible con el rastro activo.
-    expect(find.text(LearningTexts.gpsTrailPrivacyNotice), findsOneWidget);
+    expect(find.text('El rastro se dibuja solo en la memoria de la aplicación, en metros desde tu primer punto. No se guarda ni se envía.'), findsOneWidget);
 
     gps.emit(_fix(0));
     await _settle(tester);

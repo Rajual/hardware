@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/core/feature/hardware_failure.dart';
-import 'package:hardware/core/sensor_stream/sampling_rate.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
+import 'package:hardware/core/sensor/sensor_display.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 
 import '../domain/accel_sample.dart';

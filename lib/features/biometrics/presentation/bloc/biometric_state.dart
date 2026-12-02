@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
 import '../../domain/biometric_capability.dart';
 
 /// Estados inmutables de la demo de biometría.

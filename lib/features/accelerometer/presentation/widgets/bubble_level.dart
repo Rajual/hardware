@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:hardware/core/design_system/theme/app_theme.dart';
-import 'package:hardware/core/learning/chart_mapping.dart';
-import 'package:hardware/core/sensor_stream/sensor_display.dart';
-import 'package:hardware/core/sensor_stream/ui_rate_limiter.dart';
+import 'package:hardware/core/sensor/ui_rate_limiter.dart';
 import 'package:hardware/features/accelerometer/presentation/widgets/bubble_level_painter.dart';
 
+import '../../domain/chart_mapping.dart';
 import '../../domain/tilt_rules.dart';
 
 /// Nivel de burbuja con el ángulo de inclinación en grados.

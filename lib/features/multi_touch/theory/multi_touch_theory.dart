@@ -1,5 +1,5 @@
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/theory_topic.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/foundation/theory_topic.dart';
 
 const TheoryTopic multiTouchTheory = TheoryTopic(
   id: 'multi_touch',
@@ -29,4 +29,17 @@ const TheoryTopic multiTouchTheory = TheoryTopic(
       'lib/features/multi_touch/README.md',
     ],
   ),
+);
+
+const CodeInsight multiTouchCodeInsight = CodeInsight(
+  id: 'multi_touch',
+  sourcePath: 'lib/features/multi_touch/presentation/view/multitouch_view.dart',
+  snippet: r'''
+              child: Listener(
+                onPointerDown: (_) => cubit.pointerDown(),
+                onPointerMove: (_) => cubit.pointerMove(),
+                onPointerUp: (_) => cubit.pointerUp(),
+                onPointerCancel: (_) => cubit.pointerCancel(),''',
+  summaryLabel: 'Código que captura eventos crudos multi-touch mediante Listener sin arena de gestos',
+  relatedDemo: ComponentId.multiTouch,
 );

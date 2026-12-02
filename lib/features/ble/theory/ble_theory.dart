@@ -1,5 +1,5 @@
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/theory_topic.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/foundation/theory_topic.dart';
 
 const TheoryTopic bleTheoryTopic = TheoryTopic(
   id: 'ble',
@@ -29,4 +29,18 @@ const TheoryTopic bleTheoryTopic = TheoryTopic(
       'lib/features/ble/README.md',
     ],
   ),
+);
+
+const CodeInsight bleCodeInsight = CodeInsight(
+  id: 'ble',
+  sourcePath: 'lib/features/ble/data/real_ble_service.dart',
+  snippet: r'''
+          results = FlutterBluePlus.onScanResults.listen(
+            (list) {
+              if (!controller.isClosed) {
+                controller.add(right(list.map(_toDevice).toList()));
+              }
+            },''',
+  summaryLabel: 'Código que escucha los resultados de escaneo BLE y los transforma a entidades BleDevice',
+  relatedDemo: ComponentId.ble,
 );

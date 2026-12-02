@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
 import 'package:hardware/features/connectivity/domain/network_service.dart';
 
 /// Doble de prueba para la demo de red (no se usa en producción): alterna

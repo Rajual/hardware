@@ -1,5 +1,5 @@
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/theory_topic.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/foundation/theory_topic.dart';
 
 const TheoryTopic proximityTheory = TheoryTopic(
   id: 'proximity',
@@ -30,4 +30,19 @@ const TheoryTopic proximityTheory = TheoryTopic(
       'lib/features/proximity/README.md',
     ],
   ),
+);
+
+const CodeInsight proximityCodeInsight = CodeInsight(
+  id: 'proximity',
+  sourcePath: 'lib/features/proximity/data/real_proximity_service.dart',
+  snippet: r'''
+  @override
+  Stream<Result<ProximitySample>> watchDetailed() =>
+      adaptSensorStream<dynamic, ProximitySample>(
+        source: _factory,
+        map: ProximitySample.fromDynamic,
+        sensorName: 'el sensor de proximidad',
+      );''',
+  summaryLabel: 'Código que escucha el EventChannel nativo hardware/proximity con fusión óptica',
+  relatedDemo: ComponentId.proximity,
 );

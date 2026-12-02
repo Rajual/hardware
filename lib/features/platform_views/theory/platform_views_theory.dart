@@ -1,5 +1,5 @@
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/theory_topic.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/foundation/theory_topic.dart';
 
 const TheoryTopic platformViewsTheoryTopic = TheoryTopic(
   id: 'platform_views',
@@ -32,4 +32,18 @@ const TheoryTopic platformViewsTheoryTopic = TheoryTopic(
       'lib/features/platform_views/README.md',
     ],
   ),
+);
+
+const CodeInsight platformViewsCodeInsight = CodeInsight(
+  id: 'platform_views',
+  sourcePath: 'lib/features/platform_views/presentation/native_view.dart',
+  snippet: r'''
+    } else if (defaultTargetPlatform == TargetPlatform.iOS) {
+      child = UiKitView(
+        viewType: kNativeViewType,
+        creationParams: _params,
+        creationParamsCodec: const StandardMessageCodec(),
+        onPlatformViewCreated: _onCreated,''',
+  summaryLabel: 'Código que incrusta una vista nativa UiKitView/AndroidView en el árbol de Flutter',
+  relatedDemo: ComponentId.platformViews,
 );

@@ -1,4 +1,4 @@
-import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
 
 class BleDevice {
   const BleDevice({required this.id, required this.name, required this.rssi});

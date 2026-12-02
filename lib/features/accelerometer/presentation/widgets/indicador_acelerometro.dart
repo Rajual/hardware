@@ -1,9 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:hardware/core/sensor/sensor_display.dart';
 
-import 'package:hardware/core/sensor_stream/sensor_display.dart';
 import '../../domain/accel_sample.dart';
+import '../../domain/chart_mapping.dart';
 
 /// Textos en español del indicador.
 abstract final class IndicadorAcelerometroStrings {

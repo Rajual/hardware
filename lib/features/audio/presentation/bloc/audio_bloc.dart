@@ -2,12 +2,13 @@ import 'dart:async';
 
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hardware/core/feature/deletion_report.dart';
-import 'package:hardware/core/feature/hardware_failure.dart';
-import 'package:hardware/core/sensor_stream/validators.dart';
+import 'package:hardware/core/foundation/feature_manifest.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
+import 'package:hardware/core/sensor/sensor_display.dart';
 
 import '../../domain/audio_player_service.dart';
 import '../../domain/audio_recorder_service.dart';
+import '../../domain/audio_rules.dart';
 import 'audio_event.dart';
 import 'audio_state.dart';
 

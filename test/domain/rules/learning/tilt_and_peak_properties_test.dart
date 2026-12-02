@@ -2,8 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart' as ft show expect;
 import 'package:glados/glados.dart';
-import 'package:hardware/core/learning/challenge.dart';
-import 'package:hardware/core/learning/learning_constants.dart';
+import 'package:hardware/core/sensor/challenge_engine.dart';
 import 'package:hardware/features/accelerometer/domain/peak_rules.dart';
 import 'package:hardware/features/accelerometer/domain/tilt_rules.dart';
 

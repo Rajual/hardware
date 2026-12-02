@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hardware/core/design_system/templates/demo_scaffold.dart';
+import 'package:hardware/core/design_system/components/demo_scaffold.dart';
 import 'package:hardware/core/platform/demo_lifecycle.dart';
 
 void main() {

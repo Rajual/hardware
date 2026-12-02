@@ -1,5 +1,5 @@
-import 'package:hardware/core/feature/deletion_report.dart';
-import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/core/foundation/feature_manifest.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
 
 abstract interface class StorageService {
   Future<Result<void>> write(String name, String content);

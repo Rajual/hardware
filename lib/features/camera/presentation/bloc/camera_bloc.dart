@@ -2,8 +2,9 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:hardware/core/feature/hardware_failure.dart';
-import 'package:hardware/core/sensor_stream/validators.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
+import 'package:hardware/core/sensor/sensor_display.dart';
+import '../../domain/camera_rules.dart';
 import '../../domain/camera_service.dart';
 import 'camera_event.dart';
 import 'camera_state.dart';

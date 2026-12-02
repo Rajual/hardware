@@ -1,7 +1,6 @@
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/core/feature/hardware_failure.dart';
-import 'package:hardware/core/permissions/permission_gateway.dart';
-import 'package:hardware/core/permissions/permission_state.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
+import 'package:hardware/core/platform/permission_gateway.dart';
 
 /// Doble de prueba configurable para `PermissionGateway` (no se usa en
 /// producción).

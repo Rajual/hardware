@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hardware/app/features_catalog.dart';
-import 'package:hardware/core/feature/component_id.dart';
+import 'package:hardware/core/foundation/component_id.dart';
 
 void main() {
   // Feature: native-hardware-showcase-app, Property 28: Contenido de los temas teóricos

@@ -1,7 +1,13 @@
 import 'dart:math' as math;
 
-import 'package:hardware/core/learning/challenge.dart';
-import 'package:hardware/core/learning/learning_constants.dart';
+import 'package:hardware/core/sensor/challenge_engine.dart';
+// Umbrales propios del acelerómetro (m/s², grados y tiempos de retención).
+const double kFlatMinZ = 9.3;
+const double kFlatMaxXY = 0.8;
+const double kFlatHoldSeconds = 1;
+const double kTiltMinDegrees = 30;
+const double kTiltHoldSeconds = 0.5;
+const double kMinReliableMagnitude = 0.5;
 
 /// Observación del acelerómetro (m/s²) consumida por los detectores.
 class AccelObservation {

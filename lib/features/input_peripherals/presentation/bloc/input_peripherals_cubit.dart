@@ -1,82 +1,14 @@
 import 'dart:async';
 
-import 'package:equatable/equatable.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'input_peripherals_state.dart';
+
+export 'input_peripherals_state.dart';
+
 /// Plazo sin eventos tras el cual se avisa en móvil (Req. 10.13).
 const Duration kNoPeripheralsNoticeDelay = Duration(seconds: 10);
-
-enum KeyModifier { shift, control, alt, meta }
-
-enum PointerKindLabel { mouse, trackpad, touch, stylus, unknown }
-
-PointerKindLabel pointerKindLabel(PointerDeviceKind kind) => switch (kind) {
-  PointerDeviceKind.mouse => PointerKindLabel.mouse,
-  PointerDeviceKind.trackpad => PointerKindLabel.trackpad,
-  PointerDeviceKind.touch => PointerKindLabel.touch,
-  PointerDeviceKind.stylus ||
-  PointerDeviceKind.invertedStylus => PointerKindLabel.stylus,
-  _ => PointerKindLabel.unknown,
-};
-
-class InputPeripheralsState extends Equatable {
-  const InputPeripheralsState({
-    this.lastKey,
-    this.modifiers = const {},
-    this.pointerPosition,
-    this.pointerKind,
-    this.wheelDelta = Offset.zero,
-    this.secondaryClicks = 0,
-    this.noPeripheralsNotice = false,
-    this.subscribed = true,
-  });
-
-  final String? lastKey;
-  final Set<KeyModifier> modifiers;
-  final Offset? pointerPosition;
-  final PointerKindLabel? pointerKind;
-
-  /// Desplazamiento acumulado de la rueda del ratón.
-  final Offset wheelDelta;
-  final int secondaryClicks;
-
-  /// Aviso de que no hay periféricos detectados (Req. 10.13).
-  final bool noPeripheralsNotice;
-  final bool subscribed;
-
-  InputPeripheralsState copyWith({
-    String? lastKey,
-    Set<KeyModifier>? modifiers,
-    Offset? pointerPosition,
-    PointerKindLabel? pointerKind,
-    Offset? wheelDelta,
-    int? secondaryClicks,
-    bool? noPeripheralsNotice,
-    bool? subscribed,
-  }) => InputPeripheralsState(
-    lastKey: lastKey ?? this.lastKey,
-    modifiers: modifiers ?? this.modifiers,
-    pointerPosition: pointerPosition ?? this.pointerPosition,
-    pointerKind: pointerKind ?? this.pointerKind,
-    wheelDelta: wheelDelta ?? this.wheelDelta,
-    secondaryClicks: secondaryClicks ?? this.secondaryClicks,
-    noPeripheralsNotice: noPeripheralsNotice ?? this.noPeripheralsNotice,
-    subscribed: subscribed ?? this.subscribed,
-  );
-
-  @override
-  List<Object?> get props => [
-    lastKey,
-    modifiers,
-    pointerPosition,
-    pointerKind,
-    wheelDelta,
-    secondaryClicks,
-    noPeripheralsNotice,
-    subscribed,
-  ];
-}
 
 /// Cubit de la demo de periféricos de entrada (Req. 10.10-10.14).
 ///

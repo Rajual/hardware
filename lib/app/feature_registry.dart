@@ -1,16 +1,13 @@
 import 'dart:async';
 
 import 'package:get_it/get_it.dart';
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/feature_manifest.dart';
-import 'package:hardware/core/feature/theory_topic.dart';
-import 'package:hardware/core/learning/code_insights.dart';
-import 'package:hardware/core/permissions/permission_gateway.dart';
-import 'package:hardware/core/permissions/real_permission_gateway.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/foundation/feature_manifest.dart';
+import 'package:hardware/core/foundation/theory_topic.dart';
 import 'package:hardware/core/platform/availability.dart';
 import 'package:hardware/core/platform/device_hardware_probe.dart';
-import 'package:hardware/core/platform/platform_selector.dart';
-import 'package:hardware/core/platform/support_matrix.dart';
+import 'package:hardware/core/platform/permission_gateway.dart';
+import 'package:hardware/core/platform/real_permission_gateway.dart';
 
 /// Plazo máximo para cancelar una suscripción al reiniciar (500 ms).
 const Duration kFeatureSubscriptionCancelTimeout = Duration(milliseconds: 500);
@@ -71,8 +68,7 @@ class FeatureRegistry implements FeatureRegistrationContext {
     if (manifest != null) {
       return manifest.availability[platform] ?? Availability.unsupported;
     }
-    // Fallback legado mientras conviven componentes no migrados
-    return supportMatrix[id]?[platform] ?? Availability.unsupported;
+    return Availability.unsupported;
   }
 
   /// Todos los temas teóricos provistos por los features registrados.

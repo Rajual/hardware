@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
 import '../../domain/biometric_capability.dart';
 import '../../domain/biometric_service.dart';
 import 'biometric_event.dart';

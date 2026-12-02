@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
 import 'package:hardware/features/gps/domain/accuracy_level.dart';
 
 import '../../domain/geo_position.dart';

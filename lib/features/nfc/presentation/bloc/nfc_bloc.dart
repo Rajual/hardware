@@ -1,108 +1,23 @@
 import 'dart:async';
 
 import 'package:bloc_concurrency/bloc_concurrency.dart';
-import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hardware/core/feature/hardware_failure.dart';
-import 'package:hardware/core/infra/secure_logger.dart';
-import 'package:hardware/core/infra/sensitive_value.dart';
-import 'package:hardware/core/sensor_stream/validators.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
+import 'package:hardware/core/foundation/secure_logger.dart';
+import 'package:hardware/core/sensor/sensor_display.dart';
 
 import '../../domain/nfc_service.dart';
+import 'nfc_event.dart';
+import 'nfc_state.dart';
+
+export 'nfc_event.dart';
+export 'nfc_state.dart';
 
 /// Espera máxima de etiqueta (Req. 8.13).
 const Duration kNfcSessionTimeout = Duration(seconds: 30);
 
 /// Tiempo máximo para cerrar la sesión al salir (Req. 8.16).
 const Duration kNfcCloseBudget = Duration(milliseconds: 450);
-
-sealed class NfcEvent extends Equatable {
-  const NfcEvent();
-  @override
-  List<Object?> get props => const [];
-}
-
-final class NfcStarted extends NfcEvent {
-  const NfcStarted();
-}
-
-final class NfcTextChanged extends NfcEvent {
-  const NfcTextChanged(this.text);
-  final String text;
-  @override
-  List<Object?> get props => [text];
-}
-
-final class NfcReadRequested extends NfcEvent {
-  const NfcReadRequested();
-}
-
-final class NfcWriteRequested extends NfcEvent {
-  const NfcWriteRequested();
-}
-
-final class NfcCancelRequested extends NfcEvent {
-  const NfcCancelRequested();
-}
-
-enum NfcActivity { idle, reading, writing }
-
-class NfcState extends Equatable {
-  const NfcState({
-    this.available,
-    this.disabled = false,
-    this.activity = NfcActivity.idle,
-    this.tag,
-    this.text = '',
-    this.writeSucceeded = false,
-    this.failure,
-  });
-
-  /// `null` mientras se consulta.
-  final bool? available;
-  final bool disabled;
-  final NfcActivity activity;
-  final NfcTagData? tag;
-
-  /// Texto introducido por el usuario; se conserva ante cualquier fallo.
-  final String text;
-  final bool writeSucceeded;
-  final HardwareFailure? failure;
-
-  bool get busy => activity != NfcActivity.idle;
-
-  NfcState copyWith({
-    bool? available,
-    bool? disabled,
-    NfcActivity? activity,
-    NfcTagData? tag,
-    bool clearTag = false,
-    String? text,
-    bool? writeSucceeded,
-    HardwareFailure? failure,
-    bool clearFailure = false,
-  }) => NfcState(
-    available: available ?? this.available,
-    disabled: disabled ?? this.disabled,
-    activity: activity ?? this.activity,
-    tag: clearTag ? null : (tag ?? this.tag),
-    text: text ?? this.text,
-    writeSucceeded: writeSucceeded ?? this.writeSucceeded,
-    failure: clearFailure ? null : (failure ?? this.failure),
-  );
-
-  @override
-  List<Object?> get props => [
-    available,
-    disabled,
-    activity,
-    tag?.technology,
-    tag?.records,
-    text,
-    writeSucceeded,
-    failure,
-  ];
-}
 
 /// Demo NFC (Req. 8.11–8.14, 8.16, 8.17).
 class NfcBloc extends Bloc<NfcEvent, NfcState> {

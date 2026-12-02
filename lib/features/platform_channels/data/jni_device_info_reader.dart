@@ -1,7 +1,7 @@
 import 'dart:io' show Platform;
 
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
 
 import '../domain/device_info.dart';
 import '../domain/jni_device_info_sample.dart';

@@ -1,5 +1,5 @@
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
 import 'package:hardware/features/biometrics/domain/biometric_capability.dart';
 import 'package:hardware/features/biometrics/domain/biometric_service.dart';
 

@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
 import 'package:hardware/features/audio/domain/audio_player_service.dart';
 import 'package:hardware/features/audio/domain/audio_recorder_service.dart';
 

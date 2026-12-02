@@ -1,5 +1,6 @@
-import 'package:hardware/core/permissions/permission_state.dart';
 import 'package:hardware/core/platform/availability.dart';
+import 'package:hardware/core/platform/permission_gateway.dart';
+
 import 'hardware_card_model.dart';
 
 export 'package:hardware/core/platform/availability.dart'

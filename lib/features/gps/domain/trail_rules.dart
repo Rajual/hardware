@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:hardware/core/learning/distance_rules.dart';
-import 'package:hardware/core/learning/learning_constants.dart';
+import 'distance_rules.dart';
 
 /// Punto del rastro en metros relativos al origen: [x] al este, [y] al norte.
 class TrailPoint {

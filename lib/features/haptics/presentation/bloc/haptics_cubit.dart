@@ -1,7 +1,9 @@
-import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../domain/haptics_service.dart';
+import 'haptics_state.dart';
+
+export 'haptics_state.dart';
 
 abstract final class HapticsStrings {
   static const String unavailable = 'Háptica no disponible';
@@ -20,40 +22,6 @@ abstract final class HapticsStrings {
 
 /// Máximo de entradas conservadas en el registro visual.
 const int kHapticLogLimit = 50;
-
-class HapticsState extends Equatable {
-  const HapticsState({
-    this.log = const [],
-    this.vibrationSupported,
-    this.durationMs = 200,
-    this.pattern = const [200, 100, 200],
-  });
-
-  /// Registro visual, el más reciente primero (Req. 9.8, 9.10, 9.11).
-  final List<String> log;
-
-  /// `null` mientras no se ha comprobado el motor de vibración.
-  final bool? vibrationSupported;
-  final int durationMs;
-  final List<int> pattern;
-
-  bool get unavailable => vibrationSupported == false;
-
-  HapticsState copyWith({
-    List<String>? log,
-    bool? vibrationSupported,
-    int? durationMs,
-    List<int>? pattern,
-  }) => HapticsState(
-    log: log ?? this.log,
-    vibrationSupported: vibrationSupported ?? this.vibrationSupported,
-    durationMs: durationMs ?? this.durationMs,
-    pattern: pattern ?? this.pattern,
-  );
-
-  @override
-  List<Object?> get props => [log, vibrationSupported, durationMs, pattern];
-}
 
 /// Cubit de la demo de háptica (Req. 9.7-9.11).
 class HapticsCubit extends Cubit<HapticsState> {

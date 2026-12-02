@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
-import 'package:hardware/core/feature/hardware_failure.dart';
-import 'package:hardware/core/platform/guard.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
+import 'package:hardware/core/foundation/result_guard.dart';
 
 import '../domain/audio_player_service.dart';
 

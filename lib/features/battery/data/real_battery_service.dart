@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:battery_plus/battery_plus.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/core/feature/hardware_failure.dart';
-import 'package:hardware/core/platform/guard.dart';
-import 'package:hardware/core/sensor_stream/validators.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
+import 'package:hardware/core/foundation/result_guard.dart';
+import '../domain/battery_rules.dart';
 
 import '../domain/battery_service.dart';
 

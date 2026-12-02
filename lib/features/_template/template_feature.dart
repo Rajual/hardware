@@ -1,9 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:get_it/get_it.dart';
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/feature_manifest.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/foundation/feature_manifest.dart';
 import 'package:hardware/core/platform/availability.dart';
-import 'package:hardware/core/platform/platform_selector.dart';
 
 /// Manifiesto plantilla de ejemplo.
 const templateFeature = FeatureManifest(

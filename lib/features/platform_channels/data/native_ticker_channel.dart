@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/core/feature/hardware_failure.dart';
-import 'package:hardware/core/platform/guard.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
+import 'package:hardware/core/foundation/result_guard.dart';
 
 import '../domain/native_ticker_channel.dart';
 

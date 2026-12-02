@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hardware/core/design_system/design_system.dart';
-import 'package:hardware/core/permissions/permission_gateway.dart';
-import 'package:hardware/core/permissions/permission_state.dart';
+import 'package:hardware/core/platform/permission_gateway.dart';
 
 import 'bloc/permissions_debug_cubit.dart';
+import 'widgets/permission_status_list.dart';
 
 /// Textos en español de la pantalla de depuración.
 abstract final class PermissionsDebugStrings {

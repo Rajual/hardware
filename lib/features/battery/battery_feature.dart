@@ -3,11 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/feature_manifest.dart';
-import 'package:hardware/core/feature/routes.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/foundation/feature_manifest.dart';
 import 'package:hardware/core/platform/availability.dart';
-import 'package:hardware/core/platform/platform_selector.dart';
 
 import 'data/real_battery_service.dart';
 import 'domain/battery_service.dart';
@@ -40,6 +38,7 @@ const batteryFeature = FeatureManifest(
   registerDependencies: _register,
   buildDemo: _buildDemo,
   theoryTopics: [batteryTheoryTopic, crossPlatformTheoryTopic],
+  codeInsights: [batteryCodeInsight],
   permissions: [],
 );
 

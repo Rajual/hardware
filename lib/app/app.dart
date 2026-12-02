@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hardware/core/design_system/theme/app_theme.dart';
-import 'package:hardware/core/infra/service_locator.dart';
+import 'package:hardware/core/foundation/service_locator.dart';
 
 import 'app_router.dart';
 

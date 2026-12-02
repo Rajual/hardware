@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hardware/core/feature/hardware_failure.dart';
-import 'package:hardware/core/sensor_stream/sampling_rate.dart';
-import 'package:hardware/core/sensor_stream/ui_rate_limiter.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
+import 'package:hardware/core/sensor/sensor_display.dart';
+import 'package:hardware/core/sensor/ui_rate_limiter.dart';
 
 import '../../domain/accel_sample.dart';
 import '../../domain/accelerometer_service.dart';

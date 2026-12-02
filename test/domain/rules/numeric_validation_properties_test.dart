@@ -1,8 +1,13 @@
 import 'package:flutter_test/flutter_test.dart' as ft show expect;
 import 'package:glados/glados.dart';
-import 'package:hardware/core/sensor_stream/sensor_display.dart';
-import 'package:hardware/core/sensor_stream/validators.dart';
+import 'package:hardware/core/sensor/sensor_display.dart';
+import 'package:hardware/features/accelerometer/domain/chart_mapping.dart';
+import 'package:hardware/features/audio/domain/audio_rules.dart';
+import 'package:hardware/features/battery/domain/battery_rules.dart';
+import 'package:hardware/features/camera/domain/camera_rules.dart';
+import 'package:hardware/features/gps/domain/gps_rules.dart';
 import 'package:hardware/features/home/domain/layout.dart';
+import 'package:hardware/features/magnetometer/domain/magnetometer_service.dart';
 
 final _cfg = ExploreConfig(numRuns: 100);
 

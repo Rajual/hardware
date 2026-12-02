@@ -1,8 +1,8 @@
 import 'package:camera/camera.dart';
 import 'package:flutter/widgets.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/core/feature/hardware_failure.dart';
-import 'package:hardware/core/platform/guard.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
+import 'package:hardware/core/foundation/result_guard.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../domain/camera_service.dart';

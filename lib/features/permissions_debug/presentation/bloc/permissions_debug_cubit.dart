@@ -1,8 +1,10 @@
-import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hardware/core/feature/deletion_report.dart';
-import 'package:hardware/core/permissions/permission_gateway.dart';
-import 'package:hardware/core/permissions/permission_state.dart';
+import 'package:hardware/core/foundation/feature_manifest.dart';
+import 'package:hardware/core/platform/permission_gateway.dart';
+
+import 'permissions_debug_state.dart';
+
+export 'permissions_debug_state.dart';
 
 /// Borra un grupo de datos de la demo (archivos temporales, caché, etc.).
 /// Debe devolver un informe y no lanzar (Req. 14.8, 14.9).
@@ -14,41 +16,6 @@ class DemoDataDeleter {
 
   final String name;
   final DemoDataDeleterCallback delete;
-}
-
-enum DeletionPhase { idle, running, complete, incomplete }
-
-class PermissionsDebugState extends Equatable {
-  const PermissionsDebugState({
-    this.loading = true,
-    this.permissions = const {},
-    this.phase = DeletionPhase.idle,
-    this.attempted = 0,
-    this.failed = const [],
-  });
-
-  final bool loading;
-  final Map<AppPermission, PermissionState> permissions;
-  final DeletionPhase phase;
-  final int attempted;
-  final List<String> failed;
-
-  PermissionsDebugState copyWith({
-    bool? loading,
-    Map<AppPermission, PermissionState>? permissions,
-    DeletionPhase? phase,
-    int? attempted,
-    List<String>? failed,
-  }) => PermissionsDebugState(
-    loading: loading ?? this.loading,
-    permissions: permissions ?? this.permissions,
-    phase: phase ?? this.phase,
-    attempted: attempted ?? this.attempted,
-    failed: failed ?? this.failed,
-  );
-
-  @override
-  List<Object?> get props => [loading, permissions, phase, attempted, failed];
 }
 
 /// Cubit de la pantalla de depuración de permisos y borrado de datos

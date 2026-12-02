@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
 import 'package:hardware/features/gps/domain/accuracy_level.dart';
 import 'package:hardware/features/gps/domain/geo_position.dart';
 import 'package:hardware/features/gps/domain/gps_service.dart';

@@ -4,10 +4,8 @@ import 'package:flutter_test/flutter_test.dart' hide expect;
 import 'package:glados/glados.dart'
     hide any, group, test, setUp, setUpAll, tearDown, tearDownAll, expect;
 import 'package:glados/glados.dart' as g show any;
-import 'package:hardware/core/permissions/permission_gateway.dart';
-import 'package:hardware/core/permissions/permission_mapping.dart';
-import 'package:hardware/core/permissions/permission_state.dart';
-import 'package:hardware/core/permissions/real_permission_gateway.dart';
+import 'package:hardware/core/platform/permission_gateway.dart';
+import 'package:hardware/core/platform/real_permission_gateway.dart';
 import 'package:hardware/features/home/domain/card_rules.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:permission_handler_platform_interface/permission_handler_platform_interface.dart';

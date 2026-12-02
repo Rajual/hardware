@@ -3,13 +3,11 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/feature_manifest.dart';
-import 'package:hardware/core/feature/routes.dart';
-import 'package:hardware/core/permissions/permission_gateway.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/foundation/feature_manifest.dart';
 import 'package:hardware/core/platform/availability.dart';
-import 'package:hardware/core/platform/lifecycle_coordinator.dart';
-import 'package:hardware/core/platform/platform_selector.dart';
+import 'package:hardware/core/platform/demo_lifecycle.dart';
+import 'package:hardware/core/platform/permission_gateway.dart';
 
 import 'data/http_ip_location_service.dart';
 import 'data/real_gps_service.dart';
@@ -51,7 +49,13 @@ const gpsFeature = FeatureManifest(
   registerDependencies: _register,
   buildDemo: _buildDemo,
   theoryTopics: [gpsTheoryTopic, privacyTheoryTopic],
-  permissions: [],
+  codeInsights: [gpsCodeInsight],
+  permissions: [
+    PermissionRequirement(
+      label: 'Ubicación (en uso)',
+      permission: AppPermission.locationWhenInUse,
+    ),
+  ],
 );
 
 void _register(GetIt locator, FeatureRegistrationContext context) {

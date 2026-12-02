@@ -3,14 +3,13 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hardware/core/design_system/templates/theory_page.dart';
+import 'package:hardware/app/theory_page.dart';
 import 'package:hardware/core/design_system/theme/app_theme.dart';
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/routes.dart';
-import 'package:hardware/core/infra/hardware_registry.dart';
-import 'package:hardware/core/permissions/permission_gateway.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/foundation/hardware_registry.dart';
 import 'package:hardware/core/platform/availability.dart';
 import 'package:hardware/core/platform/device_hardware_probe.dart';
+import 'package:hardware/core/platform/permission_gateway.dart';
 import 'package:hardware/features/home/presentation/bloc/home_bloc.dart';
 import 'package:hardware/features/home/presentation/home_page.dart';
 import 'package:hardware/features/permissions_debug/presentation/bloc/permissions_debug_cubit.dart';
@@ -38,6 +37,8 @@ GoRouter buildRouter(GetIt locator) {
                   ? locator<DeviceHardwareProbe>()
                   : const NativeDeviceHardwareProbe(),
               detailProbes: buildCatalogDetailProbes(locator),
+              availabilityMatrix: catalogAvailabilityMatrix,
+              featurePermissions: catalogHomePermissions,
               onAvailabilityResolved: (map) =>
                   locator<HardwareRegistry>().updateAvailability(map),
             )..add(const HomeStarted());

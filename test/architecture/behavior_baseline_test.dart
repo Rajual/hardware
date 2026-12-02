@@ -2,10 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/routes.dart';
-import 'package:hardware/core/platform/platform_selector.dart';
-import 'package:hardware/core/platform/support_matrix.dart';
+import 'package:hardware/app/features_catalog.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/platform/availability.dart';
 import 'package:hardware/features/home/presentation/home_strings.dart';
 
 void main() {
@@ -33,7 +32,7 @@ void main() {
         final platformMap = matrix[id.name] as Map<String, dynamic>;
         for (final platform in AppPlatform.values) {
           final expectedAvail = platformMap[platform.name];
-          final actualAvail = supportMatrix[id]?[platform]?.name;
+          final actualAvail = catalogAvailabilityMatrix[id]?[platform]?.name;
           expect(actualAvail, expectedAvail, reason: '${id.name} en ${platform.name}');
         }
       }

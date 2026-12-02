@@ -4,13 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/feature_manifest.dart';
-import 'package:hardware/core/feature/routes.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/foundation/feature_manifest.dart';
 import 'package:hardware/core/platform/availability.dart';
-import 'package:hardware/core/platform/availability_resolver.dart';
 import 'package:hardware/core/platform/device_hardware_probe.dart';
-import 'package:hardware/core/platform/platform_selector.dart';
 
 import 'data/real_fibonacci_service.dart';
 import 'domain/fibonacci_service.dart';
@@ -45,6 +42,7 @@ const ffiFeature = FeatureManifest(
   registerDependencies: _register,
   buildDemo: _buildDemo,
   theoryTopics: [ffiTheoryTopic, directNativeInteropTheoryTopic],
+  codeInsights: [ffiCodeInsight],
   permissions: [],
   probe: _probeFfi,
 );

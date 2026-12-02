@@ -44,7 +44,7 @@ Cada hardware vive en un módulo vertical autocontenido (`lib/features/<feature_
 
 ## Arquitectura del Proyecto (Feature-First)
 
-- **`lib/core/`** (7 submódulos consolidados): `design_system/`, `feature/`, `infra/`, `learning/`, `permissions/`, `platform/`, `sensor_stream/`.
+- **`lib/core/`** (4 módulos en 6 subcarpetas, 53 archivos): `design_system/{theme,components}`, `foundation/`, `platform/`, `sensor/`.
 - **`lib/app/`**: catálogo único (`features_catalog.dart`), registro DI (`feature_registry.dart`) y enrutador (`go_router`).
 - **`lib/features/<feature_id>/`**: módulos verticales aislados (`domain/`, `data/`, `presentation/`, `theory/`, `platform/`, `<id>_feature.dart`, `README.md`).
 

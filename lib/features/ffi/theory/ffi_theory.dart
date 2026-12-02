@@ -1,5 +1,5 @@
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/theory_topic.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/foundation/theory_topic.dart';
 
 const TheoryTopic ffiTheoryTopic = TheoryTopic(
   id: 'ffi',
@@ -65,5 +65,17 @@ const TheoryTopic directNativeInteropTheoryTopic = TheoryTopic(
       '// 3. En jnigen (Android JNI), liberar referencias globales:\n'
       '// final build = JObject.fromRef(ref);\n'
       '// try { ... } finally { build.release(); }',
+  relatedDemo: ComponentId.ffi,
+);
+
+const CodeInsight ffiCodeInsight = CodeInsight(
+  id: 'ffi',
+  sourcePath: 'lib/features/ffi/data/fibonacci_native_io.dart',
+  snippet: r'''
+    final bindings = FibonacciBindings(lib);
+    // Verifica que el símbolo exista al inicializar los bindings.
+    bindings.fib(0);
+    return bindings.fib;''',
+  summaryLabel: 'Código que inicializa los bindings tipados de ffigen sobre la biblioteca C nativa libfibonacci',
   relatedDemo: ComponentId.ffi,
 );

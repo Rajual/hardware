@@ -1,5 +1,5 @@
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/theory_topic.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/foundation/theory_topic.dart';
 
 const TheoryTopic magnetometerTheory = TheoryTopic(
   id: 'magnetometer',
@@ -30,4 +30,18 @@ const TheoryTopic magnetometerTheory = TheoryTopic(
       'lib/features/magnetometer/README.md',
     ],
   ),
+);
+
+const CodeInsight magnetometerCodeInsight = CodeInsight(
+  id: 'magnetometer',
+  sourcePath: 'lib/features/magnetometer/data/real_magnetometer_service.dart',
+  snippet: r'''
+  Stream<Result<MagnetometerSample>> watch(SamplingRate rate) =>
+      adaptSensorStream<MagnetometerEvent, MagnetometerSample>(
+        source: () => _factory(Duration(milliseconds: rate.milliseconds)),
+        map: (e) => MagnetometerSample(x: e.x, y: e.y, z: e.z, at: _clock()),
+        sensorName: 'el magnetómetro',
+      );''',
+  summaryLabel: 'Código que lee el campo magnético ambiental en microteslas (µT)',
+  relatedDemo: ComponentId.magnetometer,
 );

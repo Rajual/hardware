@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hardware/core/design_system/design_system.dart';
-import 'package:hardware/core/learning/failure_rules.dart';
-import 'package:hardware/core/learning/interpretation.dart';
-import 'package:hardware/core/learning/light_rules.dart';
 import 'package:hardware/core/platform/demo_lifecycle.dart';
-import 'package:hardware/core/sensor_stream/environment_display.dart';
+import 'package:hardware/core/sensor/failure_rules.dart';
 import 'package:hardware/features/light_sensor/presentation/widgets/level_meter.dart';
 
+import '../../domain/light_rules.dart';
 import '../bloc/light_bloc.dart';
 
 abstract final class LightStrings {

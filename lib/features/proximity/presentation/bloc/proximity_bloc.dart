@@ -1,8 +1,8 @@
-import 'package:hardware/core/sensor_stream/sensor_stream_bloc.dart';
+import 'package:hardware/core/sensor/bloc/sensor_stream_bloc.dart';
 import '../../domain/proximity_sample.dart';
 import '../../domain/proximity_service.dart';
 
-export 'package:hardware/core/sensor_stream/sensor_stream_bloc.dart';
+export 'package:hardware/core/sensor/bloc/sensor_stream_bloc.dart';
 export '../../domain/proximity_sample.dart';
 
 /// BLoC de la demo del sensor de proximidad con telemetría enriquecida

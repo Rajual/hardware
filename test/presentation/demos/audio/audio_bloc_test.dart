@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hardware/core/feature/deletion_report.dart';
+import 'package:hardware/core/foundation/feature_manifest.dart';
 import 'package:hardware/features/audio/presentation/bloc/audio_bloc.dart';
 
 import '../../../support/mocks/mock_audio_services.dart';

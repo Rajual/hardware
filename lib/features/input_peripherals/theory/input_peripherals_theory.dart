@@ -1,5 +1,5 @@
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/theory_topic.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/foundation/theory_topic.dart';
 
 const TheoryTopic inputPeripheralsTheory = TheoryTopic(
   id: 'input_peripherals',
@@ -27,4 +27,17 @@ const TheoryTopic inputPeripheralsTheory = TheoryTopic(
       'lib/features/input_peripherals/README.md',
     ],
   ),
+);
+
+const CodeInsight inputPeripheralsCodeInsight = CodeInsight(
+  id: 'input_peripherals',
+  sourcePath: 'lib/features/input_peripherals/presentation/view/input_peripherals_view.dart',
+  snippet: r'''
+                  child: Listener(
+                    behavior: HitTestBehavior.opaque,
+                    onPointerHover: (e) => cubit.pointerEvent(
+                      position: e.localPosition,
+                      kind: e.kind,''',
+  summaryLabel: 'Código que inspecciona punteros HID (ratón, trackpad y stylus) mediante Listener',
+  relatedDemo: ComponentId.inputPeripherals,
 );

@@ -1,8 +1,10 @@
 import 'package:get_it/get_it.dart';
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/feature_manifest.dart';
-import 'package:hardware/core/feature/theory_topic.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/foundation/feature_manifest.dart';
+import 'package:hardware/core/foundation/theory_topic.dart';
+import 'package:hardware/core/platform/availability.dart';
 import 'package:hardware/core/platform/device_hardware_probe.dart';
+import 'package:hardware/core/platform/permission_gateway.dart';
 
 import '../features/accelerometer/accelerometer_feature.dart';
 import '../features/audio/audio_feature.dart';
@@ -86,3 +88,31 @@ TheoryTopic topicForDemo(ComponentId id) {
   }
   return catalogTheoryTopics.first;
 }
+
+/// Todos los fragmentos de código auditados declarados por los 21 features.
+List<CodeInsight> get catalogCodeInsights => [
+  for (final manifest in featuresCatalog) ...manifest.codeInsights,
+];
+
+/// Fragmento de código principal asociado a la demo [id].
+CodeInsight? codeInsightFor(ComponentId id) {
+  for (final manifest in featuresCatalog) {
+    if (manifest.id == id && manifest.codeInsights.isNotEmpty) {
+      return manifest.codeInsights.first;
+    }
+  }
+  return null;
+}
+
+/// Matriz de disponibilidad construida desde los manifiestos de cada feature.
+Map<ComponentId, Map<AppPlatform, Availability>>
+get catalogAvailabilityMatrix => {
+  for (final manifest in featuresCatalog) manifest.id: manifest.availability,
+};
+
+/// Permiso principal requerido por cada feature para mostrarse en el menú.
+Map<ComponentId, AppPermission> get catalogHomePermissions => {
+  for (final manifest in featuresCatalog)
+    if (manifest.permissions.isNotEmpty)
+      manifest.id: manifest.permissions.first.permission,
+};

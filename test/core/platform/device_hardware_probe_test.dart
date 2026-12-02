@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/platform/availability_resolver.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/platform/availability.dart';
 import 'package:hardware/core/platform/device_hardware_probe.dart';
 
 void main() {

@@ -1,5 +1,5 @@
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/theory_topic.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/foundation/theory_topic.dart';
 
 const TheoryTopic storageTheoryTopic = TheoryTopic(
   id: 'storage',
@@ -25,4 +25,16 @@ const TheoryTopic storageTheoryTopic = TheoryTopic(
       'lib/features/storage/README.md',
     ],
   ),
+);
+
+const CodeInsight storageCodeInsight = CodeInsight(
+  id: 'storage',
+  sourcePath: 'lib/features/storage/data/real_storage_service.dart',
+  snippet: r'''
+  Future<File> _file(String name) async {
+    final dir = await _directoryProvider();
+    return File('${dir.path}${Platform.pathSeparator}$name');
+  }''',
+  summaryLabel: 'Código que resuelve rutas dentro del sandbox privado provisto por path_provider',
+  relatedDemo: ComponentId.storage,
 );

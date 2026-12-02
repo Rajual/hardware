@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hardware/core/design_system/design_system.dart';
 import 'package:hardware/core/platform/demo_lifecycle.dart';
-import 'package:hardware/core/sensor_stream/sensor_display.dart';
+import 'package:hardware/core/sensor/sensor_display.dart';
 
 import '../bloc/gyroscope_bloc.dart';
 

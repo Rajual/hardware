@@ -1,20 +1,11 @@
 import 'dart:async';
 
-import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../domain/pointer_rules.dart';
+import 'refresh_rate_state.dart';
 
-/// Estado de la demo de refresco de pantalla (Req. 7.11).
-class RefreshRateState extends Equatable {
-  const RefreshRateState({this.hz = 0});
-
-  /// Tasa de refresco en Hz; 0 mientras no hay datos.
-  final double hz;
-
-  @override
-  List<Object?> get props => [hz];
-}
+export 'refresh_rate_state.dart';
 
 /// Calcula la tasa de refresco a partir de los intervalos entre fotogramas.
 ///

@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
+import 'package:hardware/core/foundation/service_locator.dart';
 
 import 'app/app.dart';
 import 'app/features_catalog.dart';
-import 'core/infra/service_locator.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();

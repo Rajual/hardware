@@ -1,7 +1,7 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
 import 'package:hardware/features/biometrics/domain/biometric_capability.dart';
 import 'package:hardware/features/biometrics/domain/biometric_service.dart';
 import 'package:hardware/features/biometrics/presentation/bloc/biometric_bloc.dart';

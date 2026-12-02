@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:equatable/equatable.dart';
 import 'package:flutter/services.dart';
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/platform/availability_resolver.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/platform/availability.dart';
 
 /// Detalle diagnóstico devuelto por una sonda de hardware para un componente.
 class HardwareProbeDetail extends Equatable {

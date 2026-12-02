@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hardware/core/design_system/design_system.dart';
-import 'package:hardware/core/permissions/permission_gateway.dart';
+import 'package:hardware/core/platform/permission_gateway.dart';
 
 import '../../domain/ble_service.dart';
 import '../bloc/ble_bloc.dart';

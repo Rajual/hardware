@@ -1,5 +1,5 @@
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/theory_topic.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/foundation/theory_topic.dart';
 
 const TheoryTopic barometerTheory = TheoryTopic(
   id: 'barometer',
@@ -30,4 +30,18 @@ const TheoryTopic barometerTheory = TheoryTopic(
       'lib/features/barometer/README.md',
     ],
   ),
+);
+
+const CodeInsight barometerCodeInsight = CodeInsight(
+  id: 'barometer',
+  sourcePath: 'lib/features/barometer/data/real_barometer_service.dart',
+  snippet: r'''
+  Stream<Result<BarometerSample>> watch(SamplingRate rate) =>
+      adaptSensorStream<BarometerEvent, BarometerSample>(
+        source: () => _factory(Duration(milliseconds: rate.milliseconds)),
+        map: (e) => BarometerSample(hectopascals: e.pressure, at: _clock()),
+        sensorName: 'el barómetro',
+      );''',
+  summaryLabel: 'Código que adapta el flujo del barómetro a lecturas en hectopascales (hPa)',
+  relatedDemo: ComponentId.barometer,
 );

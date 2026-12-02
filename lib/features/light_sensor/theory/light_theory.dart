@@ -1,5 +1,5 @@
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/theory_topic.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/foundation/theory_topic.dart';
 
 const TheoryTopic lightSensorTheoryTopic = TheoryTopic(
   id: 'light_sensor',
@@ -29,4 +29,18 @@ const TheoryTopic lightSensorTheoryTopic = TheoryTopic(
       'lib/features/light_sensor/README.md',
     ],
   ),
+);
+
+const CodeInsight lightSensorCodeInsight = CodeInsight(
+  id: 'light',
+  sourcePath: 'lib/features/light_sensor/data/real_light_sensor_service.dart',
+  snippet: r'''
+  Stream<Result<double>> watch() => adaptSensorStream<dynamic, double>(
+    source: _factory,
+    map: (e) => e is num && e.isFinite ? e.toDouble() : 0,
+    sensorName: 'el sensor de luz',
+  );
+}''',
+  summaryLabel: 'Código que convierte los eventos del sensor de luz en valores de lux',
+  relatedDemo: ComponentId.lightSensor,
 );

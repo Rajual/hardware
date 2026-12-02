@@ -3,7 +3,6 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:hardware/core/design_system/theme/app_theme.dart';
 import 'package:hardware/core/design_system/theme/viz_palette.dart';
-import 'package:hardware/core/learning/learning_texts.dart';
 import 'package:hardware/features/gps/presentation/bloc/trail_cubit.dart';
 import 'package:hardware/features/gps/presentation/widgets/trail_painter.dart';
 
@@ -44,7 +43,7 @@ class TrailView extends StatelessWidget {
 
   String get _semanticLabel {
     if (!state.enabled || state.points.isEmpty) {
-      return '${TrailTexts.title}: ${LearningTexts.noData}';
+      return '${TrailTexts.title}: ${'Sin datos'}';
     }
     var extent = 0.0;
     for (final p in state.points) {
@@ -75,7 +74,8 @@ class TrailView extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             const Text(
-              LearningTexts.gpsTrailPrivacyNotice,
+              'El rastro se dibuja solo en la memoria de la aplicación, en metros '
+              'desde tu primer punto. No se guarda ni se envía.',
               key: Key('trail_privacy_notice'),
               style: body,
             ),
@@ -99,7 +99,7 @@ class TrailView extends StatelessWidget {
                       points: state.points,
                       version: state.version,
                       palette: palette,
-                      emptyText: LearningTexts.noData,
+                      emptyText: 'Sin datos',
                       textScaler: MediaQuery.textScalerOf(context),
                       textDirection: Directionality.of(context),
                     ),

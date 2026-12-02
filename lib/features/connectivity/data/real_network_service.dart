@@ -2,10 +2,9 @@ import 'dart:async';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/core/feature/hardware_failure.dart';
-import 'package:hardware/core/permissions/permission_gateway.dart';
-import 'package:hardware/core/permissions/permission_state.dart';
-import 'package:hardware/core/platform/guard.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
+import 'package:hardware/core/foundation/result_guard.dart';
+import 'package:hardware/core/platform/permission_gateway.dart';
 // `NetworkInfo` también existe en el dominio: se importa con prefijo.
 import 'package:network_info_plus/network_info_plus.dart' as nip;
 

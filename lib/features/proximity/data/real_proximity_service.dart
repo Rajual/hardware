@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 
-import 'package:hardware/core/feature/hardware_failure.dart';
-import 'package:hardware/core/sensor_stream/sensor_stream_adapter.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
+import 'package:hardware/core/foundation/result_guard.dart';
 import '../domain/proximity_sample.dart';
 import '../domain/proximity_service.dart';
 

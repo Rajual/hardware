@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:hardware/core/feature/component_id.dart';
+import 'package:hardware/core/foundation/component_id.dart';
 
 /// Categorías de filtrado de la pantalla principal.
 enum HomeCategory {

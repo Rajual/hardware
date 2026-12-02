@@ -1,5 +1,5 @@
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
 import 'package:hardware/features/haptics/domain/haptics_service.dart';
 
 /// Doble de prueba para la demo de háptica (no se usa en producción):

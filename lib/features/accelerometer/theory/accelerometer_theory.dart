@@ -1,6 +1,5 @@
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/theory_topic.dart';
-import 'package:hardware/core/learning/code_insights.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/foundation/theory_topic.dart';
 
 /// Seis buenas prácticas con sensores; cada descripción tiene de 1 a 3 frases (Req. 17.7).
 const List<BestPractice> bestPractices = [

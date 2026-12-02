@@ -1,4 +1,4 @@
-import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
 
 /// EventChannel `hardware/ticker`: emite un contador cada 1 s.
 abstract interface class NativeTickerChannel {

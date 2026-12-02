@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/core/feature/deletion_report.dart';
-import 'package:hardware/core/feature/hardware_failure.dart';
-import 'package:hardware/core/sensor_stream/validators.dart';
+import 'package:hardware/core/foundation/feature_manifest.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
+import 'package:hardware/core/sensor/sensor_display.dart';
 import 'package:hardware/features/audio/domain/audio_player_service.dart';
 import 'package:hardware/features/audio/domain/audio_recorder_service.dart';
 import 'package:hardware/features/audio/presentation/bloc/audio_bloc.dart';

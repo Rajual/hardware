@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hardware/core/design_system/templates/demo_scaffold.dart';
+import 'package:hardware/core/design_system/components/demo_scaffold.dart';
 import 'package:hardware/core/design_system/theme/app_theme.dart';
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/permissions/permission_state.dart';
+import 'package:hardware/core/foundation/component_id.dart';
 import 'package:hardware/core/platform/availability.dart';
+import 'package:hardware/core/platform/permission_gateway.dart';
 import 'package:hardware/features/home/domain/card_rules.dart';
 import 'package:hardware/features/home/domain/hardware_card_model.dart';
 import 'package:hardware/features/home/presentation/home_strings.dart';

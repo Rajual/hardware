@@ -1,8 +1,6 @@
 import 'package:flutter_test/flutter_test.dart' as ft show expect;
 import 'package:glados/glados.dart';
-import 'package:hardware/core/learning/challenge_engine.dart';
-import 'package:hardware/core/learning/interpretation.dart';
-import 'package:hardware/core/learning/learning_constants.dart';
+import 'package:hardware/core/sensor/challenge_engine.dart';
 import 'package:hardware/features/light_sensor/domain/light_rules.dart';
 
 final _cfg = ExploreConfig(numRuns: 100);

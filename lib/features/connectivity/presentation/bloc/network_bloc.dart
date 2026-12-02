@@ -1,75 +1,17 @@
 import 'dart:async';
 
 import 'package:bloc_concurrency/bloc_concurrency.dart';
-import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart' show left;
-import 'package:hardware/core/feature/hardware_failure.dart';
-import 'package:hardware/core/infra/secure_logger.dart';
-import 'package:hardware/core/infra/sensitive_value.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
+import 'package:hardware/core/foundation/secure_logger.dart';
 
 import '../../domain/network_service.dart';
+import 'network_event.dart';
+import 'network_state.dart';
 
-sealed class NetworkEvent extends Equatable {
-  const NetworkEvent();
-  @override
-  List<Object?> get props => const [];
-}
-
-final class NetworkStarted extends NetworkEvent {
-  const NetworkStarted();
-}
-
-final class NetworkRetryRequested extends NetworkEvent {
-  const NetworkRetryRequested();
-}
-
-final class NetworkUpdated extends NetworkEvent {
-  const NetworkUpdated(this.result);
-  final Result<NetworkInfo> result;
-  @override
-  List<Object?> get props => [result.isRight()];
-}
-
-class NetworkState extends Equatable {
-  const NetworkState({
-    this.info,
-    this.failure,
-    this.loading = true,
-    this.subscriptionActive = false,
-  });
-
-  /// Última información conocida; se conserva ante fallos.
-  final NetworkInfo? info;
-  final HardwareFailure? failure;
-  final bool loading;
-  final bool subscriptionActive;
-
-  NetworkState copyWith({
-    NetworkInfo? info,
-    HardwareFailure? failure,
-    bool clearFailure = false,
-    bool? loading,
-    bool? subscriptionActive,
-  }) => NetworkState(
-    info: info ?? this.info,
-    failure: clearFailure ? null : (failure ?? this.failure),
-    loading: loading ?? this.loading,
-    subscriptionActive: subscriptionActive ?? this.subscriptionActive,
-  );
-
-  // Los tipos de conexión, SSID e IP forman parte de la igualdad.
-  @override
-  List<Object?> get props => [
-    (info?.kinds.map((k) => k.index).toList() ?? <int>[])..sort(),
-    info?.ssid,
-    info?.ipAddress,
-    info?.ssidCause,
-    failure,
-    loading,
-    subscriptionActive,
-  ];
-}
+export 'network_event.dart';
+export 'network_state.dart';
 
 /// Demo de red (Req. 8.1–8.4, 8.17).
 class NetworkBloc extends Bloc<NetworkEvent, NetworkState> {

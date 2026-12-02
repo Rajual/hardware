@@ -1,6 +1,5 @@
 import 'package:glados/glados.dart';
-import 'package:hardware/core/learning/challenge.dart';
-import 'package:hardware/core/learning/challenge_engine.dart';
+import 'package:hardware/core/sensor/challenge_engine.dart';
 
 /// Instante base de los escenarios generados (UTC, sin reloj real).
 final DateTime kGeneratedEpoch = DateTime.utc(2025, 1, 1);
@@ -64,7 +63,8 @@ SyntheticChallenge decodeChallenge(List<int> raw) {
   final specs = <StepSpec<double>>[
     for (final n in raw)
       StepSpec<double>(
-        id: StepKey.values[n % StepKey.values.length],
+        id: const ['accel_flat', 'accel_tilt', 'walk_20m', 'light_cover', 'light_uncover'][n % 5],
+        instruction: 'Paso ${n + 1}',
         timeoutSeconds: 1 + (n ~/ 10) % 5,
         detector: SyntheticDetector(
           threshold: 1.0 + n % 10,

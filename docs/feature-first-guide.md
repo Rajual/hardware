@@ -11,14 +11,11 @@ Esta guía describe los principios de diseño, la estructura modular y el protoc
    **Regla de oro**: un feature jamás importa directa ni indirectamente código de otro feature.
 
 2. **Núcleo Compartido Consolidado (`lib/core/`)**:
-   El núcleo compartido está organizado en **7 submódulos** con fronteras estrictas verificadas por test (`test/architecture/import_rules_test.dart`):
-   - `lib/core/design_system/` — único lugar dentro de `lib/core/` autorizado a importar `package:flutter/material.dart` (Regla `R3.4`).
-   - `lib/core/feature/` — contratos `FeatureManifest`, `ComponentId`, `HardwareFailure`, `TheoryTopic` y `NativeSetupSpec`.
-   - `lib/core/infra/` — contenedor DI (`GetIt`) y logger seguro con enmascaramiento de PII.
-   - `lib/core/learning/` — `CodeInsight`, retos interactivos y reglas pedagógicas.
-   - `lib/core/permissions/` — `PermissionGateway` unificado y flujo de permisos en runtime.
-   - `lib/core/platform/` — `Availability`, `SupportMatrix`, `LifecycleCoordinator` y sondas nativas.
-   - `lib/core/sensor_stream/` — adaptadores de streams, `UiRateLimiter` y validadores.
+   El núcleo compartido está organizado en **4 módulos** (6 subcarpetas, 53 archivos) con fronteras estrictas verificadas por test (`test/architecture/import_rules_test.dart`):
+   - `lib/core/design_system/` (`theme/`, `components/`) — único lugar dentro de `lib/core/` autorizado a importar `package:flutter/material.dart` (Regla `R3.4`).
+   - `lib/core/foundation/` — contratos (`FeatureManifest`, `ComponentId`, `HardwareFailure`, `TheoryTopic`, `NativeSetupSpec`, `CodeInsight`), DI (`GetIt`), logger seguro y `result_guard.dart` (`guard`, `adaptSensorStream`).
+   - `lib/core/platform/` — `Availability`, `SupportMatrix`, `LifecycleCoordinator`, sondas nativas y `PermissionGateway` / flujo de permisos en runtime.
+   - `lib/core/sensor/` — `SensorStreamBloc`, `UiRateLimiter`, `SamplingRate`, `ChallengeEngine` y reglas pedagógicas.
    **Regla de oro**: ningún archivo dentro de `lib/core/` puede importar `lib/features/`.
 
 3. **Catálogo Único (`lib/app/features_catalog.dart`)**:

@@ -1,6 +1,22 @@
-import 'package:hardware/core/learning/challenge_engine.dart';
-import 'package:hardware/core/learning/interpretation.dart';
-import 'package:hardware/core/learning/learning_constants.dart';
+import 'package:hardware/core/sensor/challenge_engine.dart';
+
+/// Categorías de iluminancia ambiental.
+enum LightCategory { dark, indoor, bright }
+
+/// Iluminancia en lux, redondeada a entero (Req. 7.6).
+String formatLux(double value) {
+  if (!value.isFinite || value < 0) return '0';
+  return value.round().toString();
+}
+
+/// Umbrales fotométricos del sensor de luz ambiental (lux).
+const double kDarkLuxThreshold = 10;
+const double kBrightLuxThreshold = 1000;
+const double kCoverDropRatio = 0.8;
+const double kUnusualLux = 100000;
+const int kDarkSuggestHoldSeconds = 3;
+const int kSuggestCooldownSeconds = 60;
+const int kLightStepTimeoutSeconds = 30;
 
 /// Clasifica una iluminancia en lux.
 ///
@@ -104,3 +120,25 @@ class UncoverDetector implements StepDetector<double> {
   @override
   StepDetector<double> reset() => const UncoverDetector();
 }
+
+/// Pasos del reto de luz: tapar -> destapar (Req. 4.4, 4.5).
+const List<StepSpec<double>> kLightChallengeSteps = [
+  StepSpec<double>(
+    id: 'light_cover',
+    instruction: 'Tapa el sensor de luz con la mano.',
+    timeoutSeconds: kLightStepTimeoutSeconds,
+    detector: CoverDetector(),
+  ),
+  StepSpec<double>(
+    id: 'light_uncover',
+    instruction: 'Quita la mano del sensor de luz.',
+    timeoutSeconds: kLightStepTimeoutSeconds,
+    detector: UncoverDetector(),
+  ),
+];
+
+/// Crea un motor para el reto de luz (tapar, destapar).
+ChallengeEngine<double> buildLightChallenge() => ChallengeEngine<double>(
+  kLightChallengeSteps,
+  isValid: (lux) => lux.isFinite,
+);

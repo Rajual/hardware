@@ -2,11 +2,11 @@ import 'package:flutter_test/flutter_test.dart' as ft show expect;
 import 'package:flutter_test/flutter_test.dart' hide expect;
 import 'package:fpdart/fpdart.dart';
 import 'package:glados/glados.dart' hide test, group, setUp, tearDown;
-import 'package:hardware/core/sensor_stream/validators.dart';
 import 'package:hardware/features/ffi/data/fibonacci_dart.dart';
 import 'package:hardware/features/ffi/data/fibonacci_native.dart';
 import 'package:hardware/features/ffi/data/real_fibonacci_service.dart';
 import 'package:hardware/features/ffi/domain/fibonacci_result.dart';
+import 'package:hardware/features/ffi/domain/fibonacci_validator.dart';
 import 'package:hardware/features/ffi/presentation/bloc/ffi_cubit.dart';
 
 final _cfg = ExploreConfig(numRuns: 100);

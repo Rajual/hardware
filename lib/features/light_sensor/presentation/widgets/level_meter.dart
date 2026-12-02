@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hardware/core/design_system/theme/app_theme.dart';
 import 'package:hardware/core/design_system/theme/viz_palette.dart';
-import 'package:hardware/core/learning/learning_texts.dart';
 import 'package:hardware/features/light_sensor/presentation/widgets/level_meter_painter.dart';
 
 /// Medidor de nivel: barra con la categoría y el valor en texto (Req. 9.4,
@@ -42,7 +41,7 @@ class LevelMeter extends StatelessWidget {
     final hasData = fraction != null;
     final summary = hasData
         ? '$title: $valueText, $categoryText'
-        : '$title: ${LearningTexts.noData}';
+        : '$title: ${'Sin datos'}';
     final palette = VizPalette.fromContext(context);
     return Semantics(
       container: true,
@@ -65,7 +64,7 @@ class LevelMeter extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            hasData ? '$valueText · $categoryText' : LearningTexts.noData,
+            hasData ? '$valueText · $categoryText' : 'Sin datos',
             key: const Key('level_meter_text'),
             textAlign: TextAlign.center,
             style: const TextStyle(

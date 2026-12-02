@@ -1,21 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hardware/core/design_system/molecules/series_legend.dart';
-import 'package:hardware/core/design_system/organisms/challenge_card.dart';
-import 'package:hardware/core/design_system/organisms/code_insight_card.dart';
-import 'package:hardware/core/design_system/organisms/explanation_panel.dart';
-import 'package:hardware/core/design_system/organisms/failure_explainer.dart';
-import 'package:hardware/core/design_system/organisms/live_chart.dart';
+import 'package:hardware/app/features_catalog.dart';
+import 'package:hardware/core/design_system/components/challenge_card.dart';
+import 'package:hardware/core/design_system/components/code_insight_card.dart';
+import 'package:hardware/core/design_system/components/failure_explainer.dart';
 import 'package:hardware/core/design_system/theme/app_theme.dart';
-import 'package:hardware/core/design_system/theme/viz_palette.dart';
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/learning/challenge.dart';
-import 'package:hardware/core/learning/code_insights.dart';
-import 'package:hardware/core/learning/failure_explanation.dart';
-import 'package:hardware/core/learning/interpretation.dart';
-import 'package:hardware/core/learning/learning_texts.dart';
-import 'package:hardware/core/learning/sample_window.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/sensor/challenge_engine.dart';
+import 'package:hardware/core/sensor/failure_rules.dart';
+import 'package:hardware/core/sensor/learning_texts.dart';
+import 'package:hardware/features/accelerometer/domain/accelerometer_interpretation.dart';
+import 'package:hardware/features/accelerometer/presentation/widgets/explanation_panel.dart';
 
 Widget _host(Widget child, {double width = 400, double scale = 1}) {
   return MaterialApp(
@@ -54,111 +50,7 @@ void _expectTouchTargets(WidgetTester tester, Finder buttons) {
   }
 }
 
-SampleWindow<List<double>> _window(int n) {
-  var w = const SampleWindow<List<double>>.empty();
-  final t0 = DateTime(2024);
-  for (var i = 0; i < n; i++) {
-    w = w.append([
-      i.toDouble(),
-      -i.toDouble(),
-      9.8,
-    ], t0.add(Duration(milliseconds: i * 100)));
-  }
-  return w;
-}
-
 void main() {
-  group('LiveChart y Legend', () {
-    testWidgets('usa RepaintBoundary, leyenda y semántica con resumen', (
-      tester,
-    ) async {
-      final handle = tester.ensureSemantics();
-      await tester.pumpWidget(
-        _host(
-          LiveChart(
-            window: _window(5),
-            seriesLabels: const ['X', 'Y', 'Z'],
-            minY: -20,
-            maxY: 20,
-            title: 'Aceleración',
-            unit: 'm/s²',
-          ),
-        ),
-      );
-      expect(
-        find.descendant(
-          of: find.byType(LiveChart),
-          matching: find.byType(RepaintBoundary),
-        ),
-        findsWidgets,
-      );
-      expect(find.byType(CustomPaint), findsWidgets);
-      for (final l in ['X', 'Y', 'Z']) {
-        expect(find.text(l), findsOneWidget);
-      }
-      expect(
-        find.bySemanticsLabel(RegExp(r'^Aceleración: X .*Y .*Z .*')),
-        findsOneWidget,
-      );
-      expect(find.bySemanticsLabel('X, línea continua'), findsOneWidget);
-      expect(find.bySemanticsLabel('Y, línea discontinua'), findsOneWidget);
-      expect(find.bySemanticsLabel('Z, línea punteada'), findsOneWidget);
-      _expectMinFont(tester);
-      handle.dispose();
-    });
-
-    testWidgets('estado vacío anuncia "Sin datos"', (tester) async {
-      final handle = tester.ensureSemantics();
-      await tester.pumpWidget(
-        _host(
-          const LiveChart(
-            window: SampleWindow<List<double>>.empty(),
-            seriesLabels: ['X'],
-            minY: 0,
-            maxY: 1,
-            title: 'Luz',
-          ),
-        ),
-      );
-      expect(
-        find.bySemanticsLabel('Luz: ${LearningTexts.noData}'),
-        findsOneWidget,
-      );
-      handle.dispose();
-    });
-
-    testWidgets('Legend distingue series por patrón además del color', (
-      tester,
-    ) async {
-      final palette = VizPalette.of(Brightness.light);
-      await tester.pumpWidget(
-        _host(Legend(labels: const ['A', 'B', 'C'], palette: palette)),
-      );
-      final patterns = {
-        for (var i = 0; i < 3; i++) palette.styleFor(i).pattern,
-      };
-      expect(patterns.length, 3);
-      _expectMinFont(tester);
-    });
-
-    testWidgets('sin desbordamiento a 320 dp y escala 2.0', (tester) async {
-      await tester.pumpWidget(
-        _host(
-          LiveChart(
-            window: _window(30),
-            seriesLabels: const ['Eje X', 'Eje Y', 'Eje Z'],
-            minY: -20,
-            maxY: 20,
-            title: 'Aceleración',
-          ),
-          width: 320,
-          scale: 2,
-        ),
-      );
-      expect(tester.takeException(), isNull);
-    });
-  });
-
   group('ExplanationPanel', () {
     testWidgets('sin datos muestra el texto de espera, unidad y rango', (
       tester,
@@ -166,8 +58,8 @@ void main() {
       await tester.pumpWidget(
         _host(const ExplanationPanel(component: ComponentId.accelerometer)),
       );
-      expect(find.text(LearningTexts.whatAmISeeingTitle), findsOneWidget);
-      expect(find.text(LearningTexts.waitingForData), findsOneWidget);
+      expect(find.text('¿Qué estoy viendo?'), findsOneWidget);
+      expect(find.text('Esperando datos del sensor'), findsOneWidget);
       expect(find.byKey(const Key('explanation_unit')), findsOneWidget);
       expect(find.byKey(const Key('explanation_range')), findsOneWidget);
       expect(find.byKey(const Key('explanation_unusual')), findsNothing);
@@ -199,21 +91,18 @@ void main() {
       var now = DateTime(2024);
       Widget panel(Interpretation i) => _host(
         ExplanationPanel(
-          component: ComponentId.lightSensor,
+          component: ComponentId.accelerometer,
           interpretation: i,
           clock: () => now,
         ),
       );
-      const dark = Interpretation(key: InterpretationKey.luxDark, values: [3]);
+      const dark = Interpretation(key: InterpretationKey.accelFlat, values: [9.8]);
       const bright = Interpretation(
-        key: InterpretationKey.luxBright,
-        values: [20000],
+        key: InterpretationKey.accelTilted,
+        values: [45],
       );
       await tester.pumpWidget(panel(dark));
-      final darkText = LearningTexts.interpretation(
-        dark.key,
-        values: dark.values,
-      );
+      const darkText = '9.8 m/s² en Z: el teléfono está plano.';
       expect(find.bySemanticsLabel(darkText), findsOneWidget);
 
       // Dentro del mismo segundo el anuncio no cambia.
@@ -226,14 +115,14 @@ void main() {
       await tester.pumpWidget(
         panel(
           const Interpretation(
-            key: InterpretationKey.luxBright,
+            key: InterpretationKey.accelTilted,
             values: [30000],
           ),
         ),
       );
       expect(
         find.bySemanticsLabel(
-          LearningTexts.interpretation(bright.key, values: const [30000]),
+          'El teléfono está inclinado 60° respecto de la posición plana.',
         ),
         findsOneWidget,
       );
@@ -260,7 +149,7 @@ void main() {
   });
 
   group('ChallengeCard', () {
-    const steps = [StepKey.accelFlat, StepKey.accelTilt];
+    const steps = ['Paso 1', 'Paso 2'];
 
     Widget card(
       ChallengeProgress p, {
@@ -286,7 +175,7 @@ void main() {
       await tester.pumpWidget(_host(card(initial, log: log)));
       expect(find.text(LearningTexts.challengeTitle), findsOneWidget);
       expect(
-        find.textContaining(LearningTexts.stepInstruction(StepKey.accelFlat)),
+        find.textContaining(steps.first),
         findsOneWidget,
       );
       expect(find.byKey(const Key('challenge_start')), findsOneWidget);
@@ -420,7 +309,7 @@ void main() {
   });
 
   group('CodeInsightCard', () {
-    final insight = kCodeInsights.first;
+    final insight = catalogCodeInsights.first;
 
     testWidgets('muestra origen, fragmento seleccionable y etiqueta', (
       tester,

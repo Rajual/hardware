@@ -1,5 +1,5 @@
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/theory_topic.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/foundation/theory_topic.dart';
 
 const TheoryTopic hapticsTheoryTopic = TheoryTopic(
   id: 'haptics',
@@ -28,4 +28,22 @@ const TheoryTopic hapticsTheoryTopic = TheoryTopic(
       'lib/features/haptics/README.md',
     ],
   ),
+);
+
+const CodeInsight hapticsCodeInsight = CodeInsight(
+  id: 'haptics',
+  sourcePath: 'lib/features/haptics/data/real_haptics_service.dart',
+  snippet: r'''
+  @override
+  Future<Result<void>> feedback(HapticFeedbackKind kind) => guard(() async {
+    switch (kind) {
+      case HapticFeedbackKind.vibrate:
+        await HapticFeedback.vibrate();
+      case HapticFeedbackKind.mediumImpact:
+        await HapticFeedback.mediumImpact();
+      case HapticFeedbackKind.selectionClick:
+        await HapticFeedback.selectionClick();
+    }''',
+  summaryLabel: 'Código que dispara retroalimentación háptica nativa con HapticFeedback',
+  relatedDemo: ComponentId.haptics,
 );

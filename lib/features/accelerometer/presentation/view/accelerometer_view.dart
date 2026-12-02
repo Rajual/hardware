@@ -3,20 +3,20 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hardware/core/design_system/design_system.dart';
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/learning/challenge.dart';
-import 'package:hardware/core/learning/challenge_cubit.dart';
-import 'package:hardware/core/learning/code_insights.dart';
-import 'package:hardware/core/learning/failure_rules.dart';
-import 'package:hardware/core/learning/interpretation_rules.dart';
+import 'package:hardware/core/foundation/component_id.dart';
 import 'package:hardware/core/platform/demo_lifecycle.dart';
-import 'package:hardware/core/sensor_stream/sampling_rate.dart';
-import 'package:hardware/core/sensor_stream/sensor_display.dart';
+import 'package:hardware/core/sensor/challenge_engine.dart';
+import 'package:hardware/core/sensor/failure_rules.dart';
+import 'package:hardware/core/sensor/sensor_display.dart';
 import 'package:hardware/features/accelerometer/presentation/widgets/bubble_level.dart';
+import 'package:hardware/features/accelerometer/presentation/widgets/explanation_panel.dart';
+import 'package:hardware/features/accelerometer/presentation/widgets/interactive_demo_template.dart';
 
 import '../../domain/accel_sample.dart';
 import '../../domain/accelerometer_challenge.dart';
+import '../../domain/accelerometer_interpretation.dart';
 import '../../domain/tilt_rules.dart';
+import '../../theory/accelerometer_theory.dart';
 import '../bloc/accelerometer_bloc.dart';
 
 /// Textos en español de la demo de acelerómetro.
@@ -188,7 +188,7 @@ class _AccelerometerViewState extends State<AccelerometerView> {
               >(
                 bloc: _challengeCubit,
                 builder: (context, progress) => ChallengeCard(
-                  steps: const [StepKey.accelFlat, StepKey.accelTilt],
+                  steps: [for (final s in kAccelChallengeSteps) s.instruction],
                   progress: progress,
                   started: _challengeStarted,
                   onStart: () {
@@ -212,10 +212,8 @@ class _AccelerometerViewState extends State<AccelerometerView> {
             selected: state.rate,
             onSelected: (r) => bloc.add(AccelRateChanged(r)),
           ),
-          codeInsight: codeInsightFor(ComponentId.accelerometer) == null
-              ? null
-              : CodeInsightCard(
-                  insight: codeInsightFor(ComponentId.accelerometer)!,
+          codeInsight: CodeInsightCard(
+            insight: accelerometerCodeInsight,
                   onOpenTheory: widget.onOpenTheory,
                 ),
         );

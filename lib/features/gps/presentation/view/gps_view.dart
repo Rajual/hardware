@@ -1,19 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hardware/core/design_system/design_system.dart';
-import 'package:hardware/core/learning/challenge.dart';
-import 'package:hardware/core/learning/challenge_catalog.dart';
-import 'package:hardware/core/learning/challenge_cubit.dart';
-import 'package:hardware/core/learning/distance_rules.dart';
-import 'package:hardware/core/learning/failure_rules.dart';
-import 'package:hardware/core/permissions/permission_gateway.dart';
-import 'package:hardware/core/permissions/permission_state.dart';
 import 'package:hardware/core/platform/demo_lifecycle.dart';
+import 'package:hardware/core/platform/permission_gateway.dart';
+import 'package:hardware/core/sensor/challenge_engine.dart';
+import 'package:hardware/core/sensor/failure_rules.dart';
 import 'package:hardware/features/gps/domain/accuracy_level.dart';
 import 'package:hardware/features/gps/presentation/bloc/trail_cubit.dart';
 import 'package:hardware/features/gps/presentation/widgets/trail_view.dart';
 
+import '../../domain/distance_rules.dart';
 import '../../domain/geo_position.dart';
+import '../../domain/gps_challenge.dart';
 import '../../domain/gps_service.dart';
 import '../bloc/gps_bloc.dart';
 
@@ -389,7 +387,7 @@ class _GpsContentState extends State<_GpsContent> {
               BlocBuilder<ChallengeCubit<FixObservation>, ChallengeProgress>(
                 bloc: _challengeCubit,
                 builder: (context, progress) => ChallengeCard(
-                  steps: const [StepKey.walk20m],
+                  steps: [for (final s in kGpsChallengeSteps) s.instruction],
                   progress: progress,
                   started: _challengeStarted,
                   onStart: () {

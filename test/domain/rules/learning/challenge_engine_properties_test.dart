@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart' as ft show expect;
 import 'package:glados/glados.dart';
-import 'package:hardware/core/learning/challenge.dart';
-import 'package:hardware/core/learning/challenge_engine.dart';
+import 'package:hardware/core/sensor/challenge_engine.dart';
 
 import '../../../support/generators/learning_generators.dart';
 
@@ -112,7 +111,7 @@ void main() {
       // Detector que nunca se cumple (umbral inalcanzable).
       final engine = ChallengeEngine<double>([
         StepSpec<double>(
-          id: StepKey.accelFlat,
+          id: 'accel_flat', instruction: 'accel_flat',
           timeoutSeconds: timeoutSeconds,
           detector: const SyntheticDetector(threshold: 1e9),
         ),

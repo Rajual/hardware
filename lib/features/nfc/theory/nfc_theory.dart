@@ -1,5 +1,5 @@
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/theory_topic.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/foundation/theory_topic.dart';
 
 const TheoryTopic nfcTheoryTopic = TheoryTopic(
   id: 'nfc',
@@ -30,4 +30,23 @@ const TheoryTopic nfcTheoryTopic = TheoryTopic(
       'lib/features/nfc/README.md',
     ],
   ),
+);
+
+const CodeInsight nfcCodeInsight = CodeInsight(
+  id: 'nfc',
+  sourcePath: 'lib/features/nfc/data/real_nfc_service.dart',
+  snippet: r'''
+  Future<Result<NfcTagData>> readTag({
+    Duration timeout = const Duration(seconds: 30),
+  }) async {
+    final r = await _runSession<NfcTagData>(timeout, (tag) async {
+      final message = await _readMessage(tag);
+      return NfcTagData(
+        technology: _technology(tag),
+        records: message?.records.map(_describeRecord).toList() ?? const [],
+      );
+    });
+    return r;''',
+  summaryLabel: 'Código que abre una sesión NFC con tiempo límite y decodifica los registros NDEF',
+  relatedDemo: ComponentId.nfc,
 );

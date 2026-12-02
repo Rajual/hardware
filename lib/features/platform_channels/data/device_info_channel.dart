@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/services.dart' show MissingPluginException;
-import 'package:hardware/core/feature/hardware_failure.dart';
-import 'package:hardware/core/platform/guard.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
+import 'package:hardware/core/foundation/result_guard.dart';
 
 import '../domain/device_info.dart';
 import '../domain/device_info_channel.dart';

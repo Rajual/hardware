@@ -1,7 +1,7 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
 import 'package:hardware/features/camera/domain/camera_service.dart';
 import 'package:hardware/features/camera/presentation/bloc/camera_bloc.dart';
 import 'package:mocktail/mocktail.dart';

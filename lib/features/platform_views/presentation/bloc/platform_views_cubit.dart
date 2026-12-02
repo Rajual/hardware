@@ -1,7 +1,10 @@
 import 'dart:ui' show Color;
 
-import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import 'platform_views_state.dart';
+
+export 'platform_views_state.dart';
 
 /// Colores seleccionables para la Vista_Nativa.
 const List<Color> kNativeViewColors = [
@@ -12,19 +15,6 @@ const List<Color> kNativeViewColors = [
 ];
 
 const int kNativeViewTextMax = 100;
-
-class PlatformViewsState extends Equatable {
-  const PlatformViewsState({required this.color, required this.text});
-
-  final Color color;
-  final String text;
-
-  PlatformViewsState copyWith({Color? color, String? text}) =>
-      PlatformViewsState(color: color ?? this.color, text: text ?? this.text);
-
-  @override
-  List<Object?> get props => [color.toARGB32(), text];
-}
 
 /// Cubit de la demo de Platform Views (Req. 11.9-11.11).
 class PlatformViewsCubit extends Cubit<PlatformViewsState> {

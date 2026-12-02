@@ -1,5 +1,5 @@
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/theory_topic.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/foundation/theory_topic.dart';
 
 const TheoryTopic cameraTheoryTopic = TheoryTopic(
   id: 'camera',
@@ -60,5 +60,18 @@ const TheoryTopic permissionFlowTheoryTopic = TheoryTopic(
       '  }\n'
       '  return mapStatus(status);\n'
       '}',
+  relatedDemo: ComponentId.camera,
+);
+
+const CodeInsight cameraCodeInsight = CodeInsight(
+  id: 'camera',
+  sourcePath: 'lib/features/camera/data/real_camera_service.dart',
+  snippet: r'''
+  @override
+  Future<Result<List<CameraLens>>> availableLenses() => _run(() async {
+    final cams = await _loadCameras();
+    return cams.map((c) => _toLens(c.lensDirection)).toSet().toList();
+  });''',
+  summaryLabel: 'Código que descubre las lentes de cámara disponibles y las mapea al dominio',
   relatedDemo: ComponentId.camera,
 );

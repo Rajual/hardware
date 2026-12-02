@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:hardware/core/design_system/theme/contrast.dart';
+import 'package:hardware/core/design_system/theme/app_theme.dart';
 
 /// Patrón de trazo de una serie. Se usa además del color para que las series
 /// se distingan sin depender solo del color (Req. 9.11, 15.5).

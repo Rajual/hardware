@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hardware/core/design_system/templates/interactive_demo_template.dart';
 import 'package:hardware/core/design_system/theme/app_theme.dart';
+import 'package:hardware/features/accelerometer/presentation/widgets/interactive_demo_template.dart';
 
 Widget _section(String key, {double height = 40}) => SizedBox(
   key: Key(key),

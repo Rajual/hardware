@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hardware/core/design_system/molecules/sensor_demo_widgets.dart';
-import 'package:hardware/core/design_system/templates/demo_scaffold.dart';
+import 'package:hardware/core/design_system/components/demo_scaffold.dart';
+import 'package:hardware/core/design_system/components/sensor_demo_widgets.dart';
 import 'package:hardware/core/design_system/theme/app_theme.dart';
 import 'package:hardware/core/platform/demo_lifecycle.dart';
-import 'package:hardware/core/sensor_stream/sampling_rate.dart';
+import 'package:hardware/core/sensor/sensor_display.dart';
 import 'package:hardware/features/light_sensor/domain/light_sensor_service.dart';
 import 'package:hardware/features/light_sensor/presentation/bloc/light_bloc.dart';
 import 'package:hardware/features/light_sensor/presentation/view/light_view.dart';

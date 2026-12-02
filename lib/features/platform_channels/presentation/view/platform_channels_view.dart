@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hardware/core/design_system/design_system.dart';
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/learning/code_insights.dart';
+import '../../theory/platform_channels_theory.dart';
 
 import '../bloc/platform_channels_cubit.dart';
 import '../widgets/federated_plugins_card.dart';
@@ -242,13 +241,11 @@ class PlatformChannelsView extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               const FederatedPluginsCard(),
-              if (codeInsightFor(ComponentId.platformChannels) != null) ...[
-                const SizedBox(height: 16),
-                CodeInsightCard(
-                  insight: codeInsightFor(ComponentId.platformChannels)!,
-                  onOpenTheory: onOpenTheory,
-                ),
-              ],
+              const SizedBox(height: 16),
+              CodeInsightCard(
+                insight: platformChannelsCodeInsight,
+                onOpenTheory: onOpenTheory,
+              ),
             ],
           ),
         );

@@ -1,5 +1,5 @@
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/theory_topic.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/foundation/theory_topic.dart';
 
 const TheoryTopic batteryTheoryTopic = TheoryTopic(
   id: 'battery',
@@ -55,5 +55,21 @@ const TheoryTopic crossPlatformTheoryTopic = TheoryTopic(
       '  }\n'
       '  return matrixValue;\n'
       '}',
+  relatedDemo: ComponentId.battery,
+);
+
+const CodeInsight batteryCodeInsight = CodeInsight(
+  id: 'battery',
+  sourcePath: 'lib/features/battery/data/real_battery_service.dart',
+  snippet: r'''
+  Future<BatteryStatus> _read() async {
+    final level = await _battery.batteryLevel;
+    final state = await _battery.batteryState;
+    return BatteryStatus(
+      level: normalizeBattery(level),
+      state: mapBatteryState(state),
+    );
+  }''',
+  summaryLabel: 'Código que lee el nivel porcentual y el estado de carga de la batería',
   relatedDemo: ComponentId.battery,
 );

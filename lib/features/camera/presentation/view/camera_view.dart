@@ -4,9 +4,9 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hardware/core/design_system/design_system.dart';
-import 'package:hardware/core/feature/hardware_failure.dart';
-import 'package:hardware/core/permissions/permission_gateway.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
 import 'package:hardware/core/platform/demo_lifecycle.dart';
+import 'package:hardware/core/platform/permission_gateway.dart';
 
 import '../../domain/camera_service.dart';
 import '../bloc/camera_bloc.dart';

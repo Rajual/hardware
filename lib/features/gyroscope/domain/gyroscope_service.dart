@@ -1,5 +1,5 @@
-import 'package:hardware/core/feature/hardware_failure.dart';
-import 'package:hardware/core/sensor_stream/sampling_rate.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
+import 'package:hardware/core/sensor/sensor_display.dart';
 
 /// Muestra de 3 ejes del giroscopio en rad/s.
 class GyroscopeSample {
@@ -18,3 +18,8 @@ class GyroscopeSample {
 abstract interface class GyroscopeService {
   Stream<Result<GyroscopeSample>> watch(SamplingRate rate);
 }
+
+// Umbrales angulares propios del giroscopio.
+const double kTurnTargetDegrees = 90;
+const double kTurnToleranceDegrees = 10;
+const double kMaxIntegrationDtSeconds = 1;

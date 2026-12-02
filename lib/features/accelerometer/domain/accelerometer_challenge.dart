@@ -1,17 +1,18 @@
-import 'package:hardware/core/learning/challenge.dart';
-import 'package:hardware/core/learning/challenge_engine.dart';
+import 'package:hardware/core/sensor/challenge_engine.dart';
 import 'tilt_rules.dart';
 
 const int kAccelStepTimeoutSeconds = 30;
 
 const List<StepSpec<AccelObservation>> kAccelChallengeSteps = [
   StepSpec<AccelObservation>(
-    id: StepKey.accelFlat,
+    id: 'accel_flat',
+    instruction: 'Coloca el teléfono plano sobre una mesa.',
     timeoutSeconds: kAccelStepTimeoutSeconds,
     detector: FlatDetector(),
   ),
   StepSpec<AccelObservation>(
-    id: StepKey.accelTilt,
+    id: 'accel_tilt',
+    instruction: 'Inclina el teléfono hacia un lado.',
     timeoutSeconds: kAccelStepTimeoutSeconds,
     detector: TiltDetector(),
   ),

@@ -1,13 +1,16 @@
 import 'dart:async';
 
 import 'package:bloc_concurrency/bloc_concurrency.dart';
-import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hardware/core/feature/hardware_failure.dart';
-import 'package:hardware/core/infra/secure_logger.dart';
-import 'package:hardware/core/infra/sensitive_value.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
+import 'package:hardware/core/foundation/secure_logger.dart';
 
 import '../../domain/ble_service.dart';
+import 'ble_event.dart';
+import 'ble_state.dart';
+
+export 'ble_event.dart';
+export 'ble_state.dart';
 
 /// Duración máxima del escaneo (Req. 8.5).
 const Duration kBleScanTimeout = Duration(seconds: 10);
@@ -17,101 +20,6 @@ const Duration kBleConnectTimeout = Duration(seconds: 15);
 
 /// Tiempo máximo para liberar recursos al cerrar (Req. 8.16).
 const Duration kBleCloseBudget = Duration(milliseconds: 450);
-
-sealed class BleEvent extends Equatable {
-  const BleEvent();
-  @override
-  List<Object?> get props => const [];
-}
-
-final class BleStarted extends BleEvent {
-  const BleStarted();
-}
-
-final class BleScanStarted extends BleEvent {
-  const BleScanStarted();
-}
-
-final class BleScanStopped extends BleEvent {
-  const BleScanStopped();
-}
-
-final class BleScanUpdated extends BleEvent {
-  const BleScanUpdated(this.result);
-  final Result<List<BleDevice>> result;
-  @override
-  List<Object?> get props => [result.isRight()];
-}
-
-final class BleScanEnded extends BleEvent {
-  const BleScanEnded();
-}
-
-final class BleDeviceSelected extends BleEvent {
-  const BleDeviceSelected(this.deviceId);
-  final String deviceId;
-  @override
-  List<Object?> get props => [deviceId];
-}
-
-final class BleEnableRequested extends BleEvent {
-  const BleEnableRequested();
-}
-
-class BleState extends Equatable {
-  const BleState({
-    this.adapter,
-    this.devices = const [],
-    this.scanning = false,
-    this.selectedId,
-    this.connection,
-    this.failure,
-    this.enableUnsupported = false,
-  });
-
-  final BleAdapterState? adapter;
-
-  /// Se conserva al detener el escaneo (Req. 8.6).
-  final List<BleDevice> devices;
-  final bool scanning;
-  final String? selectedId;
-  final BleConnectionStatus? connection;
-  final HardwareFailure? failure;
-
-  /// `true` si la plataforma no permite activar el Bluetooth desde la app y
-  /// debe ofrecerse abrir los ajustes (Req. 8.9).
-  final bool enableUnsupported;
-
-  BleState copyWith({
-    BleAdapterState? adapter,
-    List<BleDevice>? devices,
-    bool? scanning,
-    String? selectedId,
-    BleConnectionStatus? connection,
-    HardwareFailure? failure,
-    bool clearFailure = false,
-    bool? enableUnsupported,
-  }) => BleState(
-    adapter: adapter ?? this.adapter,
-    devices: devices ?? this.devices,
-    scanning: scanning ?? this.scanning,
-    selectedId: selectedId ?? this.selectedId,
-    connection: connection ?? this.connection,
-    failure: clearFailure ? null : (failure ?? this.failure),
-    enableUnsupported: enableUnsupported ?? this.enableUnsupported,
-  );
-
-  @override
-  List<Object?> get props => [
-    adapter,
-    devices.map((d) => [d.id, d.name, d.rssi]).toList(),
-    scanning,
-    selectedId,
-    connection,
-    failure,
-    enableUnsupported,
-  ];
-}
 
 /// Demo BLE (Req. 8.5–8.9, 8.16, 8.17).
 class BleBloc extends Bloc<BleEvent, BleState> {

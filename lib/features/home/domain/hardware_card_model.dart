@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/permissions/permission_state.dart';
+import 'package:hardware/core/foundation/component_id.dart';
 import 'package:hardware/core/platform/availability.dart';
+import 'package:hardware/core/platform/permission_gateway.dart';
 
 class HardwareCardModel extends Equatable {
   const HardwareCardModel({

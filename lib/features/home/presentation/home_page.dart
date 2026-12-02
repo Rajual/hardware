@@ -4,13 +4,15 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hardware/core/design_system/design_system.dart';
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/features/home/domain/card_rules.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/platform/availability.dart';
 import 'package:hardware/features/home/domain/hardware_card_model.dart';
 import 'package:hardware/features/home/domain/layout.dart';
 
 import 'bloc/home_bloc.dart';
 import 'home_strings.dart';
+import 'widgets/catalog_layout.dart';
+import 'widgets/device_summary_header.dart';
 import 'widgets/hardware_card.dart';
 
 /// Menú principal con las 21 tarjetas, Hero Panel diagnóstico, búsqueda

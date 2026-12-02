@@ -1,4 +1,4 @@
-import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
 import 'device_info.dart';
 
 /// MethodChannel propio (Pigeon). Tiempo máximo de 2 s.

@@ -4,11 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/feature_manifest.dart';
-import 'package:hardware/core/feature/routes.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/foundation/feature_manifest.dart';
 import 'package:hardware/core/platform/availability.dart';
-import 'package:hardware/core/platform/platform_selector.dart';
 
 import 'data/real_haptics_service.dart';
 import 'domain/haptics_service.dart';
@@ -42,6 +40,7 @@ const hapticsFeature = FeatureManifest(
   registerDependencies: _register,
   buildDemo: _buildDemo,
   theoryTopics: [hapticsTheoryTopic],
+  codeInsights: [hapticsCodeInsight],
   permissions: [],
 );
 

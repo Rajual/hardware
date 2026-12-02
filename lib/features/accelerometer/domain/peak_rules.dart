@@ -1,6 +1,12 @@
-import 'package:hardware/core/learning/challenge.dart';
-import 'package:hardware/core/learning/learning_constants.dart';
+import 'package:hardware/core/sensor/challenge_engine.dart';
+
 import 'tilt_rules.dart';
+
+// Umbrales de sacudida y conteo de pasos del acelerómetro.
+const double kShakeThreshold = 12;
+const int kShakeCount = 3;
+const double kShakeWindowSeconds = 1.5;
+const int kStepMinIntervalMs = 250;
 
 /// Gravedad estándar (m/s²).
 const double kStandardGravity = 9.80665;

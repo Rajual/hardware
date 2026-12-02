@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 
-import 'package:hardware/core/feature/deletion_report.dart';
+import 'package:hardware/core/foundation/feature_manifest.dart';
 
 /// Borra los archivos de audio generados por la demo (Req. 14.7, 14.8).
 ///

@@ -1,5 +1,5 @@
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/theory_topic.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/foundation/theory_topic.dart';
 
 const TheoryTopic gyroscopeTheory = TheoryTopic(
   id: 'gyroscope',
@@ -30,4 +30,18 @@ const TheoryTopic gyroscopeTheory = TheoryTopic(
       'lib/features/gyroscope/README.md',
     ],
   ),
+);
+
+const CodeInsight gyroscopeCodeInsight = CodeInsight(
+  id: 'gyroscope',
+  sourcePath: 'lib/features/gyroscope/data/real_gyroscope_service.dart',
+  snippet: r'''
+  Stream<Result<GyroscopeSample>> watch(SamplingRate rate) =>
+      adaptSensorStream<GyroscopeEvent, GyroscopeSample>(
+        source: () => _factory(Duration(milliseconds: rate.milliseconds)),
+        map: (e) => GyroscopeSample(x: e.x, y: e.y, z: e.z, at: _clock()),
+        sensorName: 'el giroscopio',
+      );''',
+  summaryLabel: 'Código que adapta el stream del giroscopio a muestras angulares en rad/s',
+  relatedDemo: ComponentId.gyroscope,
 );

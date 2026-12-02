@@ -1,5 +1,5 @@
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/theory_topic.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/foundation/theory_topic.dart';
 
 const TheoryTopic audioTheoryTopic = TheoryTopic(
   id: 'audio',
@@ -31,4 +31,20 @@ const TheoryTopic audioTheoryTopic = TheoryTopic(
       'lib/features/audio/README.md',
     ],
   ),
+);
+
+const CodeInsight audioCodeInsight = CodeInsight(
+  id: 'audio',
+  sourcePath: 'lib/features/audio/data/real_audio_recorder_service.dart',
+  snippet: r'''
+  @override
+  Future<Result<void>> start() => guard(() async {
+    if (await _recorder.isRecording()) {
+      throw const DeviceBusyFailure('El micrófono ya está en uso');
+    }
+    final path = await _tempPath();
+    await _recorder.start(const RecordConfig(), path: path);
+  });''',
+  summaryLabel: 'Código que inicia la grabación de micrófono en un archivo del directorio temporal',
+  relatedDemo: ComponentId.audio,
 );

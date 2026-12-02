@@ -2,7 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hardware/app/app.dart';
 import 'package:hardware/app/features_catalog.dart';
-import 'package:hardware/core/infra/service_locator.dart';
+import 'package:hardware/core/foundation/service_locator.dart';
 
 const _permissionChannel = MethodChannel(
   'flutter.baseflow.com/permissions/methods',

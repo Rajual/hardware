@@ -1,5 +1,5 @@
-import 'package:hardware/core/feature/component_id.dart';
-import 'package:hardware/core/feature/theory_topic.dart';
+import 'package:hardware/core/foundation/component_id.dart';
+import 'package:hardware/core/foundation/theory_topic.dart';
 
 const TheoryTopic biometricTheoryTopic = TheoryTopic(
   id: 'biometrics',
@@ -33,4 +33,18 @@ const TheoryTopic biometricTheoryTopic = TheoryTopic(
       'lib/features/biometrics/README.md',
     ],
   ),
+);
+
+const CodeInsight biometricsCodeInsight = CodeInsight(
+  id: 'biometrics',
+  sourcePath: 'lib/features/biometrics/data/real_biometric_service.dart',
+  snippet: r'''
+    try {
+      final ok = await _auth.authenticate(
+        localizedReason: reason,
+        biometricOnly: biometricOnly,
+      );
+      return right(ok);''',
+  summaryLabel: 'Código que solicita autenticación biométrica en el enclave seguro del dispositivo',
+  relatedDemo: ComponentId.biometrics,
 );

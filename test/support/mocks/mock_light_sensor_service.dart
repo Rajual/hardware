@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:fpdart/fpdart.dart';
-import 'package:hardware/core/feature/hardware_failure.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
 import 'package:hardware/features/light_sensor/domain/light_sensor_service.dart';
 
 /// Doble de prueba para la demo del sensor de luz (no se usa en producción):

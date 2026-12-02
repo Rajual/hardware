@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hardware/app/features_catalog.dart';
-import 'package:hardware/core/feature/component_id.dart';
+import 'package:hardware/core/foundation/component_id.dart';
 
 import 'support/import_checker.dart';
 

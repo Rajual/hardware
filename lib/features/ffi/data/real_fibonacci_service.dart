@@ -1,11 +1,11 @@
 import 'dart:isolate';
 
 import 'package:fpdart/fpdart.dart';
+import 'package:hardware/core/foundation/hardware_failure.dart';
 
-import 'package:hardware/core/feature/hardware_failure.dart';
-import 'package:hardware/core/sensor_stream/validators.dart' show kFibMaxInput;
 import '../domain/fibonacci_result.dart';
 import '../domain/fibonacci_service.dart';
+import '../domain/fibonacci_validator.dart' show kFibMaxInput;
 import 'fibonacci_dart.dart';
 import 'fibonacci_native.dart';
 

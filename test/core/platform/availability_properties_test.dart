@@ -3,11 +3,9 @@ import 'dart:async';
 import 'package:flutter/foundation.dart' show TargetPlatform;
 import 'package:flutter_test/flutter_test.dart' as ft show expect;
 import 'package:glados/glados.dart';
-import 'package:hardware/core/feature/component_id.dart';
+import 'package:hardware/app/features_catalog.dart';
+import 'package:hardware/core/foundation/component_id.dart';
 import 'package:hardware/core/platform/availability.dart';
-import 'package:hardware/core/platform/availability_resolver.dart';
-import 'package:hardware/core/platform/platform_selector.dart';
-import 'package:hardware/core/platform/support_matrix.dart';
 
 final _cfg = ExploreConfig(numRuns: 100);
 
@@ -69,10 +67,11 @@ void main() {
         platform: AppPlatform.android,
         probes: probes,
         timeout: const Duration(milliseconds: 5),
+        matrix: catalogAvailabilityMatrix,
       ).then((result) {
         ft.expect(result.keys.toSet(), ids.toSet());
         for (var i = 0; i < ids.length; i++) {
-          final matrixValue = supportMatrix[ids[i]]![AppPlatform.android]!;
+          final matrixValue = catalogAvailabilityMatrix[ids[i]]![AppPlatform.android]!;
           ft.expect(
             result[ids[i]],
             _expected(matrixValue, outcomeAt(i)),
@@ -89,22 +88,22 @@ void main() {
       () {
         ft.expect(ComponentId.values.length, 21);
         ft.expect(AppPlatform.values.length, 6);
-        ft.expect(supportMatrix.length, 21);
+        ft.expect(catalogAvailabilityMatrix.length, 21);
         for (final id in ComponentId.values) {
-          ft.expect(supportMatrix.containsKey(id), isTrue, reason: '$id');
+          ft.expect(catalogAvailabilityMatrix.containsKey(id), isTrue, reason: '$id');
           for (final platform in AppPlatform.values) {
             ft.expect(
-              supportMatrix[id]!.containsKey(platform),
+              catalogAvailabilityMatrix[id]!.containsKey(platform),
               isTrue,
               reason: '$id x $platform',
             );
             ft.expect(
-              supportMatrix[id]![platform],
+              catalogAvailabilityMatrix[id]![platform],
               anyOf(Availability.available, Availability.unsupported),
               reason: '$id x $platform',
             );
           }
-          ft.expect(supportMatrix[id]!.length, 6, reason: '$id');
+          ft.expect(catalogAvailabilityMatrix[id]!.length, 6, reason: '$id');
         }
       },
     );
@@ -112,7 +111,7 @@ void main() {
     test('en Android los 21 componentes están disponibles', () {
       for (final id in ComponentId.values) {
         ft.expect(
-          supportMatrix[id]![AppPlatform.android],
+          catalogAvailabilityMatrix[id]![AppPlatform.android],
           Availability.available,
           reason: '$id en Android',
         );
@@ -159,11 +158,12 @@ void main() {
       final result = await resolveAll(
         platform: AppPlatform.android,
         probes: {ComponentId.camera: _probeFor(ProbeOutcome.threw)},
+        matrix: catalogAvailabilityMatrix,
       );
       ft.expect(result[ComponentId.camera], Availability.unsupported);
       ft.expect(
         result[ComponentId.gps],
-        supportMatrix[ComponentId.gps]![AppPlatform.android],
+        catalogAvailabilityMatrix[ComponentId.gps]![AppPlatform.android],
       );
     });
   });
