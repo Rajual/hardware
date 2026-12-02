@@ -115,12 +115,8 @@ class _LightViewState extends State<LightView> {
                 const SizedBox(height: 12),
                 LevelMeter(
                   title: 'Iluminancia',
-                  fraction: lux == null
-                      ? null
-                      : (lux / 2000).clamp(0.0, 1.0),
-                  valueText: value == null
-                      ? ''
-                      : '$value ${LightStrings.unit}',
+                  fraction: lux == null ? null : (lux / 2000).clamp(0.0, 1.0),
+                  valueText: value == null ? '' : '$value ${LightStrings.unit}',
                   categoryText: lux == null ? '' : catName,
                 ),
                 const SizedBox(height: 12),
@@ -133,8 +129,7 @@ class _LightViewState extends State<LightView> {
                   Center(
                     child: OutlinedButton(
                       key: const Key('challenge_start'),
-                      onPressed: () =>
-                          setState(() => _challengeStarted = true),
+                      onPressed: () => setState(() => _challengeStarted = true),
                       child: const Text(
                         'Iniciar reto',
                         style: TextStyle(fontSize: kMinFontSize),

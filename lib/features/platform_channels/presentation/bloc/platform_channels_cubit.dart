@@ -128,9 +128,7 @@ class PlatformChannelsCubit extends Cubit<PlatformChannelsState> {
     final result = _jniReader();
     if (isClosed) return;
     result.match(
-      (failure) => emit(
-        state.copyWith(jniError: failure.message),
-      ),
+      (failure) => emit(state.copyWith(jniError: failure.message)),
       (sample) => emit(
         state.copyWith(
           jniSample: sample,
