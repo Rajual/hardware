@@ -1,0 +1,23 @@
+# Inventario completo de archivos para platform_views en web
+feature: platform_views
+platform: web
+platform_files:
+  - lib/features/platform_views/platform/web/index.html.fragment
+  - lib/features/platform_views/platform/web/native_view_platform_web.dart
+  - lib/features/platform_views/platform/web/permissions.fragment.json
+  - lib/features/platform_views/platform/web/platform_views_probe_web.dart
+shared_native_files:
+  - lib/features/platform_views/platform/native/native_view_platform_io.dart
+dart_files:
+  - lib/features/platform_views/platform_views_feature.dart
+  - lib/features/platform_views/presentation/bloc/platform_views_cubit.dart
+  - lib/features/platform_views/presentation/bloc/platform_views_state.dart
+  - lib/features/platform_views/presentation/native_view.dart
+  - lib/features/platform_views/presentation/native_view_platform.dart
+  - lib/features/platform_views/presentation/native_view_platform_stub.dart
+  - lib/features/platform_views/presentation/view/platform_views_view.dart
+  - lib/features/platform_views/theory/platform_views_theory.dart
+runner_targets:
+  - lib/app/web_probes_registry_web.dart
+  - web/index.html
+  - web/manifest.json

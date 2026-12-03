@@ -1,0 +1,7 @@
+{
+  "feature": "input_peripherals",
+  "webApis": [
+    "keyboard",
+    "pointer"
+  ]
+}

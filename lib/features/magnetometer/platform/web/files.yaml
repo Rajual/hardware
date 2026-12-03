@@ -1,0 +1,17 @@
+# Inventario completo de archivos para magnetometer en web
+feature: magnetometer
+platform: web
+platform_files:
+  - lib/features/magnetometer/platform/web/permissions.fragment.json
+shared_native_files:
+  []
+dart_files:
+  - lib/features/magnetometer/data/real_magnetometer_service.dart
+  - lib/features/magnetometer/domain/magnetometer_service.dart
+  - lib/features/magnetometer/magnetometer_feature.dart
+  - lib/features/magnetometer/presentation/bloc/magnetometer_bloc.dart
+  - lib/features/magnetometer/presentation/view/magnetometer_view.dart
+  - lib/features/magnetometer/theory/magnetometer_theory.dart
+runner_targets:
+  - web/index.html
+  - web/manifest.json

@@ -124,7 +124,10 @@ ZoneKind zoneOf(String path, ImportPolicy policy) {
   if (path.startsWith('lib/core/') || path.startsWith('lib/shared/')) {
     return ZoneKind.kernel;
   }
-  if (path == 'lib/app/features_catalog.dart') return ZoneKind.catalog;
+  if (path == 'lib/app/features_catalog.dart' ||
+      path == 'lib/app/web_probes_registry_web.dart') {
+    return ZoneKind.catalog;
+  }
   if (path.startsWith('lib/app/')) return ZoneKind.app;
 
   if (path.startsWith('lib/features/')) {
@@ -332,9 +335,11 @@ List<Violation> checkImports(List<SourceFile> files, ImportPolicy policy) {
         }
       }
 
-      // R2.7: Plugins de hardware solo permitidos en features/*/data/ o en kernelPluginAllowlist
+      // R2.7: Plugins de hardware solo permitidos en features/*/data/, features/*/platform/ o kernelPluginAllowlist
       if (_isPlugin(uri, policy.pluginPackages)) {
-        final isData = zone == ZoneKind.featureData || zone == ZoneKind.legacyData;
+        final isData = zone == ZoneKind.featureData ||
+            zone == ZoneKind.featurePlatform ||
+            zone == ZoneKind.legacyData;
         final isKernelAllowed = policy.kernelPluginAllowlist.contains(file.path);
         final isTest = zone == ZoneKind.featureTest ||
             zone == ZoneKind.testArchitecture ||

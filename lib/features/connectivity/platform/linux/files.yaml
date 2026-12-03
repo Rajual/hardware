@@ -1,0 +1,22 @@
+# Inventario completo de archivos para connectivity en linux
+feature: connectivity
+platform: linux
+platform_files:
+  - lib/features/connectivity/platform/linux/CMakeLists.fragment.cmake
+  - lib/features/connectivity/platform/linux/connectivity_probe_linux.cc
+  - lib/features/connectivity/platform/linux/connectivity_probe_linux.h
+  - lib/features/connectivity/platform/linux/system_dependencies.yaml
+shared_native_files:
+  []
+dart_files:
+  - lib/features/connectivity/connectivity_feature.dart
+  - lib/features/connectivity/data/real_network_service.dart
+  - lib/features/connectivity/domain/network_service.dart
+  - lib/features/connectivity/presentation/bloc/network_bloc.dart
+  - lib/features/connectivity/presentation/bloc/network_event.dart
+  - lib/features/connectivity/presentation/bloc/network_state.dart
+  - lib/features/connectivity/presentation/view/network_view.dart
+  - lib/features/connectivity/theory/connectivity_theory.dart
+runner_targets:
+  - linux/runner/CMakeLists.txt
+  - linux/runner/hardware_probes.cc

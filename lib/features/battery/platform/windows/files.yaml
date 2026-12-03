@@ -1,0 +1,23 @@
+# Inventario completo de archivos para battery en windows
+feature: battery
+platform: windows
+platform_files:
+  - lib/features/battery/platform/windows/CMakeLists.fragment.cmake
+  - lib/features/battery/platform/windows/battery_probe_windows.cpp
+  - lib/features/battery/platform/windows/battery_probe_windows.h
+  - lib/features/battery/platform/windows/capabilities.fragment.xml
+shared_native_files:
+  []
+dart_files:
+  - lib/features/battery/battery_feature.dart
+  - lib/features/battery/data/real_battery_service.dart
+  - lib/features/battery/domain/battery_rules.dart
+  - lib/features/battery/domain/battery_service.dart
+  - lib/features/battery/presentation/bloc/battery_bloc.dart
+  - lib/features/battery/presentation/bloc/battery_event.dart
+  - lib/features/battery/presentation/bloc/battery_state.dart
+  - lib/features/battery/presentation/view/battery_view.dart
+  - lib/features/battery/theory/battery_theory.dart
+runner_targets:
+  - windows/runner/CMakeLists.txt
+  - windows/runner/hardware_probes.cpp

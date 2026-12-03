@@ -8,6 +8,7 @@ import 'package:hardware/core/design_system/theme/app_theme.dart';
 import 'package:hardware/core/foundation/component_id.dart';
 import 'package:hardware/core/foundation/hardware_registry.dart';
 import 'package:hardware/core/platform/availability.dart';
+import 'package:hardware/core/platform/default_hardware_probe.dart';
 import 'package:hardware/core/platform/device_hardware_probe.dart';
 import 'package:hardware/core/platform/permission_gateway.dart';
 import 'package:hardware/features/home/presentation/bloc/home_bloc.dart';
@@ -35,7 +36,7 @@ GoRouter buildRouter(GetIt locator) {
               permissions: locator<PermissionGateway>(),
               deviceProbe: locator.isRegistered<DeviceHardwareProbe>()
                   ? locator<DeviceHardwareProbe>()
-                  : const NativeDeviceHardwareProbe(),
+                  : createDefaultDeviceProbe(),
               detailProbes: buildCatalogDetailProbes(locator),
               availabilityMatrix: catalogAvailabilityMatrix,
               featurePermissions: catalogHomePermissions,

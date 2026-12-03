@@ -29,7 +29,7 @@ dependencies:
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 </manifest>
 ```
-- **Notas Android**: Copiar `platform/native/android/NativeViewRegistrar.kt` y registrar `NativeViewRegistrar.register(flutterEngine)` en `MainActivity.kt`.
+- **Notas Android**: Copiar `platform/android/NativeViewRegistrar.kt` y registrar `NativeViewRegistrar.register(flutterEngine)` en `MainActivity.kt`.
 
 ### iOS (`ios/Runner/Info.plist`)
 ```xml
@@ -37,7 +37,7 @@ dependencies:
 <dict>
 </dict>
 ```
-- **Notas iOS**: Copiar `platform/native/ios/NativeViewRegistrar.swift` y registrar `NativeViewRegistrar.register(with: registrar)` en `AppDelegate.swift`.
+- **Notas iOS**: Copiar `platform/ios/NativeViewRegistrar.swift` y registrar `NativeViewRegistrar.register(with: registrar)` en `AppDelegate.swift`.
 
 ### Desktop / Web
 - Solo disponible en Android e iOS.
@@ -54,8 +54,8 @@ dependencies:
 | Widget PlatformView | [`presentation/native_view.dart`](presentation/native_view.dart) |
 | Estado (Cubit) | [`presentation/bloc/platform_views_cubit.dart`](presentation/bloc/platform_views_cubit.dart) |
 | Vista e interactividad | [`presentation/view/platform_views_view.dart`](presentation/view/platform_views_view.dart) |
-| Nativo Android (Kotlin) | [`platform/native/android/NativeViewRegistrar.kt`](platform/native/android/NativeViewRegistrar.kt) |
-| Nativo iOS (Swift) | [`platform/native/ios/NativeViewRegistrar.swift`](platform/native/ios/NativeViewRegistrar.swift) |
+| Nativo Android (Kotlin) | [`platform/android/NativeViewRegistrar.kt`](platform/android/NativeViewRegistrar.kt) |
+| Nativo iOS (Swift) | [`platform/ios/NativeViewRegistrar.swift`](platform/ios/NativeViewRegistrar.swift) |
 | Teoría in-app | [`theory/platform_views_theory.dart`](theory/platform_views_theory.dart) |
 
 ---
@@ -64,5 +64,5 @@ dependencies:
 
 1. Copia la carpeta `lib/features/platform_views/` a tu proyecto junto con el núcleo compartido `lib/core/` (o los contratos equivalentes de `FeatureManifest`, `HardwareFailure` y `PermissionGateway`).
 2. Agrega las dependencias de [`platform/pubspec_dependencies.yaml`](platform/pubspec_dependencies.yaml) a tu `pubspec.yaml`.
-3. Integra los fragmentos nativos de [`platform/android/AndroidManifest.fragment.xml`](platform/android/AndroidManifest.fragment.xml) y [`platform/ios/Info.plist.fragment`](platform/ios/Info.plist.fragment) (y los registradores en `platform/native/` si existen).
+3. Integra los fragmentos nativos de [`platform/android/AndroidManifest.fragment.xml`](platform/android/AndroidManifest.fragment.xml) y [`platform/ios/Info.plist.fragment`](platform/ios/Info.plist.fragment) (y los registradores en `platform/<plataforma>/` si existen).
 4. Registra el manifiesto en tu catálogo de features (`lib/app/features_catalog.dart`).

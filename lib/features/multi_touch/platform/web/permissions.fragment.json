@@ -1,0 +1,6 @@
+{
+  "feature": "multi_touch",
+  "webApis": [
+    "pointer"
+  ]
+}

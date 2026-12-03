@@ -1,0 +1,11 @@
+# Inventario completo de archivos para _template en android
+feature: _template
+platform: android
+platform_files:
+  - lib/features/_template/platform/android/AndroidManifest.fragment.xml
+shared_native_files:
+  []
+dart_files:
+  - lib/features/_template/template_feature.dart
+runner_targets:
+  []

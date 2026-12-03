@@ -1,0 +1,17 @@
+# Inventario completo de archivos para input_peripherals en ios
+feature: input_peripherals
+platform: ios
+platform_files:
+  - lib/features/input_peripherals/platform/ios/Info.plist.fragment
+  - lib/features/input_peripherals/platform/ios/InputPeripheralsProbe.swift
+shared_native_files:
+  []
+dart_files:
+  - lib/features/input_peripherals/input_peripherals_feature.dart
+  - lib/features/input_peripherals/presentation/bloc/input_peripherals_cubit.dart
+  - lib/features/input_peripherals/presentation/bloc/input_peripherals_state.dart
+  - lib/features/input_peripherals/presentation/view/input_peripherals_view.dart
+  - lib/features/input_peripherals/theory/input_peripherals_theory.dart
+runner_targets:
+  - ios/Runner/Info.plist
+  - ios/Runner/InputPeripheralsProbe.swift

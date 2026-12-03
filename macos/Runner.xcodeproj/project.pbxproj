@@ -27,6 +27,15 @@
 		33CC10F32044A3C60003C045 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 33CC10F22044A3C60003C045 /* Assets.xcassets */; };
 		33CC10F62044A3C60003C045 /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = 33CC10F42044A3C60003C045 /* MainMenu.xib */; };
 		33CC11132044BFA00003C045 /* MainFlutterWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33CC11122044BFA00003C045 /* MainFlutterWindow.swift */; };
+		CC16000000000000000001B0 /* DeviceInfoRegistrar.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC16000000000000000001A0 /* DeviceInfoRegistrar.swift */; };
+		CC16000000000000000002B0 /* TickerRegistrar.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC16000000000000000002A0 /* TickerRegistrar.swift */; };
+		CC16000000000000000003B0 /* NativeViewRegistrar.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC16000000000000000003A0 /* NativeViewRegistrar.swift */; };
+		CC16000000000000000004B0 /* HardwareProbeRegistrar.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC16000000000000000004A0 /* HardwareProbeRegistrar.swift */; };
+		CC16000000000000000005B0 /* BiometricsProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC16000000000000000005A0 /* BiometricsProbe.swift */; };
+		CC16000000000000000006B0 /* StorageProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC16000000000000000006A0 /* StorageProbe.swift */; };
+		CC16000000000000000007B0 /* ConnectivityProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC16000000000000000007A0 /* ConnectivityProbe.swift */; };
+		CC16000000000000000008B0 /* PlatformChannelsProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC16000000000000000008A0 /* PlatformChannelsProbe.swift */; };
+		CC16000000000000000009B0 /* PlatformViewsProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC16000000000000000009A0 /* PlatformViewsProbe.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -78,6 +87,15 @@
 		33E5194F232828860026EE4D /* AppInfo.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = AppInfo.xcconfig; sourceTree = "<group>"; };
 		7AFA3C8E1D35360C0083082E /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
 		9740EEB21CF90195004384FC /* Debug.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
+		CC16000000000000000001A0 /* DeviceInfoRegistrar.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DeviceInfoRegistrar.swift; sourceTree = "<group>"; };
+		CC16000000000000000002A0 /* TickerRegistrar.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TickerRegistrar.swift; sourceTree = "<group>"; };
+		CC16000000000000000003A0 /* NativeViewRegistrar.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NativeViewRegistrar.swift; sourceTree = "<group>"; };
+		CC16000000000000000004A0 /* HardwareProbeRegistrar.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HardwareProbeRegistrar.swift; sourceTree = "<group>"; };
+		CC16000000000000000005A0 /* BiometricsProbe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BiometricsProbe.swift; sourceTree = "<group>"; };
+		CC16000000000000000006A0 /* StorageProbe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StorageProbe.swift; sourceTree = "<group>"; };
+		CC16000000000000000007A0 /* ConnectivityProbe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ConnectivityProbe.swift; sourceTree = "<group>"; };
+		CC16000000000000000008A0 /* PlatformChannelsProbe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PlatformChannelsProbe.swift; sourceTree = "<group>"; };
+		CC16000000000000000009A0 /* PlatformViewsProbe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PlatformViewsProbe.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -162,6 +180,15 @@
 		33FAB671232836740065AC1E /* Runner */ = {
 			isa = PBXGroup;
 			children = (
+				CC16000000000000000001A0 /* DeviceInfoRegistrar.swift */,
+				CC16000000000000000002A0 /* TickerRegistrar.swift */,
+				CC16000000000000000003A0 /* NativeViewRegistrar.swift */,
+				CC16000000000000000004A0 /* HardwareProbeRegistrar.swift */,
+				CC16000000000000000005A0 /* BiometricsProbe.swift */,
+				CC16000000000000000006A0 /* StorageProbe.swift */,
+				CC16000000000000000007A0 /* ConnectivityProbe.swift */,
+				CC16000000000000000008A0 /* PlatformChannelsProbe.swift */,
+				CC16000000000000000009A0 /* PlatformViewsProbe.swift */,
 				33CC10F02044A3C60003C045 /* AppDelegate.swift */,
 				33CC11122044BFA00003C045 /* MainFlutterWindow.swift */,
 				33E51913231747F40026EE4D /* DebugProfile.entitlements */,
@@ -344,6 +371,15 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CC16000000000000000001B0 /* DeviceInfoRegistrar.swift in Sources */,
+				CC16000000000000000002B0 /* TickerRegistrar.swift in Sources */,
+				CC16000000000000000003B0 /* NativeViewRegistrar.swift in Sources */,
+				CC16000000000000000004B0 /* HardwareProbeRegistrar.swift in Sources */,
+				CC16000000000000000005B0 /* BiometricsProbe.swift in Sources */,
+				CC16000000000000000006B0 /* StorageProbe.swift in Sources */,
+				CC16000000000000000007B0 /* ConnectivityProbe.swift in Sources */,
+				CC16000000000000000008B0 /* PlatformChannelsProbe.swift in Sources */,
+				CC16000000000000000009B0 /* PlatformViewsProbe.swift in Sources */,
 				33CC11132044BFA00003C045 /* MainFlutterWindow.swift in Sources */,
 				33CC10F12044A3C60003C045 /* AppDelegate.swift in Sources */,
 				335BBD1B22A9A15E00E9071D /* GeneratedPluginRegistrant.swift in Sources */,

@@ -1,0 +1,5 @@
+// [FEATURE: platform_channels] android/app/build.gradle.kts (buildTypes.release)
+proguardFiles(
+    getDefaultProguardFile("proguard-android-optimize.txt"),
+    "proguard-rules.pro",
+)

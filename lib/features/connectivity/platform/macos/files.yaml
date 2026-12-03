@@ -1,0 +1,23 @@
+# Inventario completo de archivos para connectivity en macos
+feature: connectivity
+platform: macos
+platform_files:
+  - lib/features/connectivity/platform/macos/ConnectivityProbe.swift
+  - lib/features/connectivity/platform/macos/Entitlements.fragment
+  - lib/features/connectivity/platform/macos/Info.plist.fragment
+shared_native_files:
+  []
+dart_files:
+  - lib/features/connectivity/connectivity_feature.dart
+  - lib/features/connectivity/data/real_network_service.dart
+  - lib/features/connectivity/domain/network_service.dart
+  - lib/features/connectivity/presentation/bloc/network_bloc.dart
+  - lib/features/connectivity/presentation/bloc/network_event.dart
+  - lib/features/connectivity/presentation/bloc/network_state.dart
+  - lib/features/connectivity/presentation/view/network_view.dart
+  - lib/features/connectivity/theory/connectivity_theory.dart
+runner_targets:
+  - macos/Runner/ConnectivityProbe.swift
+  - macos/Runner/DebugProfile.entitlements
+  - macos/Runner/Info.plist
+  - macos/Runner/Release.entitlements

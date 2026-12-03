@@ -1,0 +1,5 @@
+<!-- [FEATURE: audio] Descripción de privacidad en macOS. -->
+<dict>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Se usa el micrófono para grabar y reproducir audio en la demo de audio.</string>
+</dict>

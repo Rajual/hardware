@@ -1,0 +1,18 @@
+# Inventario completo de archivos para magnetometer en ios
+feature: magnetometer
+platform: ios
+platform_files:
+  - lib/features/magnetometer/platform/ios/Info.plist.fragment
+  - lib/features/magnetometer/platform/ios/MagnetometerProbe.swift
+shared_native_files:
+  []
+dart_files:
+  - lib/features/magnetometer/data/real_magnetometer_service.dart
+  - lib/features/magnetometer/domain/magnetometer_service.dart
+  - lib/features/magnetometer/magnetometer_feature.dart
+  - lib/features/magnetometer/presentation/bloc/magnetometer_bloc.dart
+  - lib/features/magnetometer/presentation/view/magnetometer_view.dart
+  - lib/features/magnetometer/theory/magnetometer_theory.dart
+runner_targets:
+  - ios/Runner/Info.plist
+  - ios/Runner/MagnetometerProbe.swift

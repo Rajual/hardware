@@ -18,6 +18,28 @@
 		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
 		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
+		BB16000000000000000001B0 /* HardwareProbeRegistrar.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB16000000000000000001A0 /* HardwareProbeRegistrar.swift */; };
+		BB16000000000000000002B0 /* BiometricsProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB16000000000000000002A0 /* BiometricsProbe.swift */; };
+		BB16000000000000000003B0 /* AccelerometerProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB16000000000000000003A0 /* AccelerometerProbe.swift */; };
+		BB16000000000000000004B0 /* GyroscopeProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB16000000000000000004A0 /* GyroscopeProbe.swift */; };
+		BB16000000000000000005B0 /* MagnetometerProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB16000000000000000005A0 /* MagnetometerProbe.swift */; };
+		BB16000000000000000006B0 /* BarometerProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB16000000000000000006A0 /* BarometerProbe.swift */; };
+		BB16000000000000000007B0 /* GpsProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB16000000000000000007A0 /* GpsProbe.swift */; };
+		BB16000000000000000008B0 /* CameraProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB16000000000000000008A0 /* CameraProbe.swift */; };
+		BB16000000000000000009B0 /* ConnectivityProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB16000000000000000009A0 /* ConnectivityProbe.swift */; };
+		BB1600000000000000000AB0 /* BleProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB1600000000000000000AA0 /* BleProbe.swift */; };
+		BB1600000000000000000BB0 /* NfcProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB1600000000000000000BA0 /* NfcProbe.swift */; };
+		BB1600000000000000000CB0 /* AudioProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB1600000000000000000CA0 /* AudioProbe.swift */; };
+		BB1600000000000000000DB0 /* HapticsProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB1600000000000000000DA0 /* HapticsProbe.swift */; };
+		BB1600000000000000000EB0 /* LightSensorProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB1600000000000000000EA0 /* LightSensorProbe.swift */; };
+		BB1600000000000000000FB0 /* ProximityProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB1600000000000000000FA0 /* ProximityProbe.swift */; };
+		BB16000000000000000010B0 /* MultiTouchProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB16000000000000000010A0 /* MultiTouchProbe.swift */; };
+		BB16000000000000000011B0 /* BatteryProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB16000000000000000011A0 /* BatteryProbe.swift */; };
+		BB16000000000000000012B0 /* StorageProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB16000000000000000012A0 /* StorageProbe.swift */; };
+		BB16000000000000000013B0 /* InputPeripheralsProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB16000000000000000013A0 /* InputPeripheralsProbe.swift */; };
+		BB16000000000000000014B0 /* PlatformChannelsProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB16000000000000000014A0 /* PlatformChannelsProbe.swift */; };
+		BB16000000000000000015B0 /* FfiProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB16000000000000000015A0 /* FfiProbe.swift */; };
+		BB16000000000000000016B0 /* PlatformViewsProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB16000000000000000016A0 /* PlatformViewsProbe.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -63,6 +85,28 @@
 		97C146FD1CF9000F007C117D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		97C147001CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		BB16000000000000000001A0 /* HardwareProbeRegistrar.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HardwareProbeRegistrar.swift; sourceTree = "<group>"; };
+		BB16000000000000000002A0 /* BiometricsProbe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BiometricsProbe.swift; sourceTree = "<group>"; };
+		BB16000000000000000003A0 /* AccelerometerProbe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AccelerometerProbe.swift; sourceTree = "<group>"; };
+		BB16000000000000000004A0 /* GyroscopeProbe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GyroscopeProbe.swift; sourceTree = "<group>"; };
+		BB16000000000000000005A0 /* MagnetometerProbe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MagnetometerProbe.swift; sourceTree = "<group>"; };
+		BB16000000000000000006A0 /* BarometerProbe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BarometerProbe.swift; sourceTree = "<group>"; };
+		BB16000000000000000007A0 /* GpsProbe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GpsProbe.swift; sourceTree = "<group>"; };
+		BB16000000000000000008A0 /* CameraProbe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CameraProbe.swift; sourceTree = "<group>"; };
+		BB16000000000000000009A0 /* ConnectivityProbe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ConnectivityProbe.swift; sourceTree = "<group>"; };
+		BB1600000000000000000AA0 /* BleProbe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BleProbe.swift; sourceTree = "<group>"; };
+		BB1600000000000000000BA0 /* NfcProbe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NfcProbe.swift; sourceTree = "<group>"; };
+		BB1600000000000000000CA0 /* AudioProbe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AudioProbe.swift; sourceTree = "<group>"; };
+		BB1600000000000000000DA0 /* HapticsProbe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HapticsProbe.swift; sourceTree = "<group>"; };
+		BB1600000000000000000EA0 /* LightSensorProbe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LightSensorProbe.swift; sourceTree = "<group>"; };
+		BB1600000000000000000FA0 /* ProximityProbe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProximityProbe.swift; sourceTree = "<group>"; };
+		BB16000000000000000010A0 /* MultiTouchProbe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MultiTouchProbe.swift; sourceTree = "<group>"; };
+		BB16000000000000000011A0 /* BatteryProbe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BatteryProbe.swift; sourceTree = "<group>"; };
+		BB16000000000000000012A0 /* StorageProbe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StorageProbe.swift; sourceTree = "<group>"; };
+		BB16000000000000000013A0 /* InputPeripheralsProbe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InputPeripheralsProbe.swift; sourceTree = "<group>"; };
+		BB16000000000000000014A0 /* PlatformChannelsProbe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PlatformChannelsProbe.swift; sourceTree = "<group>"; };
+		BB16000000000000000015A0 /* FfiProbe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FfiProbe.swift; sourceTree = "<group>"; };
+		BB16000000000000000016A0 /* PlatformViewsProbe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PlatformViewsProbe.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -117,6 +161,28 @@
 		97C146F01CF9000F007C117D /* Runner */ = {
 			isa = PBXGroup;
 			children = (
+				BB16000000000000000001A0 /* HardwareProbeRegistrar.swift */,
+				BB16000000000000000002A0 /* BiometricsProbe.swift */,
+				BB16000000000000000003A0 /* AccelerometerProbe.swift */,
+				BB16000000000000000004A0 /* GyroscopeProbe.swift */,
+				BB16000000000000000005A0 /* MagnetometerProbe.swift */,
+				BB16000000000000000006A0 /* BarometerProbe.swift */,
+				BB16000000000000000007A0 /* GpsProbe.swift */,
+				BB16000000000000000008A0 /* CameraProbe.swift */,
+				BB16000000000000000009A0 /* ConnectivityProbe.swift */,
+				BB1600000000000000000AA0 /* BleProbe.swift */,
+				BB1600000000000000000BA0 /* NfcProbe.swift */,
+				BB1600000000000000000CA0 /* AudioProbe.swift */,
+				BB1600000000000000000DA0 /* HapticsProbe.swift */,
+				BB1600000000000000000EA0 /* LightSensorProbe.swift */,
+				BB1600000000000000000FA0 /* ProximityProbe.swift */,
+				BB16000000000000000010A0 /* MultiTouchProbe.swift */,
+				BB16000000000000000011A0 /* BatteryProbe.swift */,
+				BB16000000000000000012A0 /* StorageProbe.swift */,
+				BB16000000000000000013A0 /* InputPeripheralsProbe.swift */,
+				BB16000000000000000014A0 /* PlatformChannelsProbe.swift */,
+				BB16000000000000000015A0 /* FfiProbe.swift */,
+				BB16000000000000000016A0 /* PlatformViewsProbe.swift */,
 				97C146FA1CF9000F007C117D /* Main.storyboard */,
 				97C146FD1CF9000F007C117D /* Assets.xcassets */,
 				97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */,
@@ -280,6 +346,28 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BB16000000000000000001B0 /* HardwareProbeRegistrar.swift in Sources */,
+				BB16000000000000000002B0 /* BiometricsProbe.swift in Sources */,
+				BB16000000000000000003B0 /* AccelerometerProbe.swift in Sources */,
+				BB16000000000000000004B0 /* GyroscopeProbe.swift in Sources */,
+				BB16000000000000000005B0 /* MagnetometerProbe.swift in Sources */,
+				BB16000000000000000006B0 /* BarometerProbe.swift in Sources */,
+				BB16000000000000000007B0 /* GpsProbe.swift in Sources */,
+				BB16000000000000000008B0 /* CameraProbe.swift in Sources */,
+				BB16000000000000000009B0 /* ConnectivityProbe.swift in Sources */,
+				BB1600000000000000000AB0 /* BleProbe.swift in Sources */,
+				BB1600000000000000000BB0 /* NfcProbe.swift in Sources */,
+				BB1600000000000000000CB0 /* AudioProbe.swift in Sources */,
+				BB1600000000000000000DB0 /* HapticsProbe.swift in Sources */,
+				BB1600000000000000000EB0 /* LightSensorProbe.swift in Sources */,
+				BB1600000000000000000FB0 /* ProximityProbe.swift in Sources */,
+				BB16000000000000000010B0 /* MultiTouchProbe.swift in Sources */,
+				BB16000000000000000011B0 /* BatteryProbe.swift in Sources */,
+				BB16000000000000000012B0 /* StorageProbe.swift in Sources */,
+				BB16000000000000000013B0 /* InputPeripheralsProbe.swift in Sources */,
+				BB16000000000000000014B0 /* PlatformChannelsProbe.swift in Sources */,
+				BB16000000000000000015B0 /* FfiProbe.swift in Sources */,
+				BB16000000000000000016B0 /* PlatformViewsProbe.swift in Sources */,
 				74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */,
 				AA15010000000000000000B1 /* DeviceInfoApi.g.swift in Sources */,
 				AA15010000000000000000B2 /* DeviceInfoRegistrar.swift in Sources */,

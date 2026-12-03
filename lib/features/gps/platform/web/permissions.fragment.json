@@ -1,0 +1,6 @@
+{
+  "feature": "gps",
+  "webApis": [
+    "geolocation"
+  ]
+}

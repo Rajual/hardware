@@ -33,7 +33,7 @@ const connectivityFeature = FeatureManifest(
   availability: {
     AppPlatform.android: Availability.available,
     AppPlatform.ios: Availability.available,
-    AppPlatform.web: Availability.unsupported,
+    AppPlatform.web: Availability.available,
     AppPlatform.macos: Availability.available,
     AppPlatform.windows: Availability.available,
     AppPlatform.linux: Availability.available,

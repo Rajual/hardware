@@ -1,0 +1,20 @@
+# Inventario completo de archivos para ble en web
+feature: ble
+platform: web
+platform_files:
+  - lib/features/ble/platform/web/index.html.fragment
+  - lib/features/ble/platform/web/permissions.fragment.json
+shared_native_files:
+  []
+dart_files:
+  - lib/features/ble/ble_feature.dart
+  - lib/features/ble/data/real_ble_service.dart
+  - lib/features/ble/domain/ble_service.dart
+  - lib/features/ble/presentation/bloc/ble_bloc.dart
+  - lib/features/ble/presentation/bloc/ble_event.dart
+  - lib/features/ble/presentation/bloc/ble_state.dart
+  - lib/features/ble/presentation/view/ble_view.dart
+  - lib/features/ble/theory/ble_theory.dart
+runner_targets:
+  - web/index.html
+  - web/manifest.json

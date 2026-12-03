@@ -1,0 +1,5 @@
+<!-- [FEATURE: gps] Descripción de privacidad en macOS. -->
+<dict>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>Se usa la ubicación para mostrar coordenadas y el nombre de la red Wi-Fi.</string>
+</dict>

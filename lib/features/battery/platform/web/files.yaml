@@ -1,0 +1,23 @@
+# Inventario completo de archivos para battery en web
+feature: battery
+platform: web
+platform_files:
+  - lib/features/battery/platform/web/battery_probe_web.dart
+  - lib/features/battery/platform/web/index.html.fragment
+  - lib/features/battery/platform/web/permissions.fragment.json
+shared_native_files:
+  []
+dart_files:
+  - lib/features/battery/battery_feature.dart
+  - lib/features/battery/data/real_battery_service.dart
+  - lib/features/battery/domain/battery_rules.dart
+  - lib/features/battery/domain/battery_service.dart
+  - lib/features/battery/presentation/bloc/battery_bloc.dart
+  - lib/features/battery/presentation/bloc/battery_event.dart
+  - lib/features/battery/presentation/bloc/battery_state.dart
+  - lib/features/battery/presentation/view/battery_view.dart
+  - lib/features/battery/theory/battery_theory.dart
+runner_targets:
+  - lib/app/web_probes_registry_web.dart
+  - web/index.html
+  - web/manifest.json

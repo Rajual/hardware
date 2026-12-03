@@ -1,0 +1,18 @@
+# Inventario completo de archivos para gyroscope en ios
+feature: gyroscope
+platform: ios
+platform_files:
+  - lib/features/gyroscope/platform/ios/GyroscopeProbe.swift
+  - lib/features/gyroscope/platform/ios/Info.plist.fragment
+shared_native_files:
+  []
+dart_files:
+  - lib/features/gyroscope/data/real_gyroscope_service.dart
+  - lib/features/gyroscope/domain/gyroscope_service.dart
+  - lib/features/gyroscope/gyroscope_feature.dart
+  - lib/features/gyroscope/presentation/bloc/gyroscope_bloc.dart
+  - lib/features/gyroscope/presentation/view/gyroscope_view.dart
+  - lib/features/gyroscope/theory/gyroscope_theory.dart
+runner_targets:
+  - ios/Runner/GyroscopeProbe.swift
+  - ios/Runner/Info.plist

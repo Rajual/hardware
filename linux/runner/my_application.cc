@@ -6,6 +6,8 @@
 #endif
 
 #include "flutter/generated_plugin_registrant.h"
+#include "hardware_probes.h"
+#include "../../lib/features/platform_channels/platform/linux/platform_channels_linux.h"
 
 struct _MyApplication {
   GtkApplication parent_instance;
@@ -72,6 +74,8 @@ static void my_application_activate(GApplication* application) {
   gtk_widget_realize(GTK_WIDGET(view));
 
   fl_register_plugins(FL_PLUGIN_REGISTRY(view));
+  register_linux_hardware_probes(FL_PLUGIN_REGISTRY(view));
+  register_platform_channels_linux(FL_PLUGIN_REGISTRY(view));
 
   gtk_widget_grab_focus(GTK_WIDGET(view));
 }

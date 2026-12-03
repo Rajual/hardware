@@ -9,6 +9,10 @@ class MainFlutterWindow: NSWindow {
     self.setFrame(windowFrame, display: true)
 
     RegisterGeneratedPlugins(registry: flutterViewController)
+    HardwareProbeRegistrar.register(controller: flutterViewController)
+    DeviceInfoRegistrar.register(controller: flutterViewController)
+    TickerRegistrar.register(controller: flutterViewController)
+    NativeViewRegistrar.register(controller: flutterViewController)
 
     super.awakeFromNib()
   }

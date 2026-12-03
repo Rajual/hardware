@@ -1,0 +1,28 @@
+# Inventario completo de archivos para ffi en web
+feature: ffi
+platform: web
+platform_files:
+  - lib/features/ffi/platform/web/permissions.fragment.json
+shared_native_files:
+  - lib/features/ffi/platform/native/CMakeLists.txt
+  - lib/features/ffi/platform/native/ffigen.yaml
+  - lib/features/ffi/platform/native/fibonacci.c
+  - lib/features/ffi/platform/native/fibonacci.h
+  - lib/features/ffi/platform/native/fibonacci_native_io.dart
+dart_files:
+  - lib/features/ffi/data/fibonacci_bindings.g.dart
+  - lib/features/ffi/data/fibonacci_dart.dart
+  - lib/features/ffi/data/fibonacci_native.dart
+  - lib/features/ffi/data/fibonacci_native_stub.dart
+  - lib/features/ffi/data/real_fibonacci_service.dart
+  - lib/features/ffi/domain/fibonacci_result.dart
+  - lib/features/ffi/domain/fibonacci_service.dart
+  - lib/features/ffi/domain/fibonacci_validator.dart
+  - lib/features/ffi/ffi_feature.dart
+  - lib/features/ffi/presentation/bloc/ffi_cubit.dart
+  - lib/features/ffi/presentation/bloc/ffi_state.dart
+  - lib/features/ffi/presentation/view/ffi_view.dart
+  - lib/features/ffi/theory/ffi_theory.dart
+runner_targets:
+  - web/index.html
+  - web/manifest.json

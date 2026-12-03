@@ -1,0 +1,6 @@
+{
+  "feature": "battery",
+  "webApis": [
+    "getBattery"
+  ]
+}

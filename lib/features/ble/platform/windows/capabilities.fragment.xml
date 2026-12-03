@@ -1,0 +1,4 @@
+<!-- [FEATURE: ble] Capacidades requeridas en Windows. -->
+<Capabilities>
+  <DeviceCapability Name="bluetooth" />
+</Capabilities>

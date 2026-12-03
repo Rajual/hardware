@@ -29,7 +29,7 @@ const TheoryTopic storageTheoryTopic = TheoryTopic(
 
 const CodeInsight storageCodeInsight = CodeInsight(
   id: 'storage',
-  sourcePath: 'lib/features/storage/data/real_storage_service.dart',
+  sourcePath: 'lib/features/storage/platform/native/real_storage_service_io.dart',
   snippet: r'''
   Future<File> _file(String name) async {
     final dir = await _directoryProvider();

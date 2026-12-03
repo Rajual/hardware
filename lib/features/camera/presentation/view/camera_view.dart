@@ -1,6 +1,3 @@
-import 'dart:io' show File;
-
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hardware/core/design_system/design_system.dart';
@@ -10,6 +7,7 @@ import 'package:hardware/core/platform/permission_gateway.dart';
 
 import '../../domain/camera_service.dart';
 import '../bloc/camera_bloc.dart';
+import '../widgets/captured_image_preview.dart';
 
 /// Textos en español de la demo de cámara.
 abstract final class CameraStrings {
@@ -409,21 +407,11 @@ class _Thumb extends StatelessWidget {
   Widget build(BuildContext context) {
     const size = 96.0;
     const fallback = Icon(Icons.image, size: 48);
-    final image = kIsWeb
-        ? Image.network(
-            media.path,
-            width: size,
-            height: size,
-            fit: BoxFit.cover,
-            errorBuilder: (_, _, _) => fallback,
-          )
-        : Image.file(
-            File(media.path),
-            width: size,
-            height: size,
-            fit: BoxFit.cover,
-            errorBuilder: (_, _, _) => fallback,
-          );
+    final image = buildCapturedImage(
+      path: media.path,
+      size: size,
+      fallback: fallback,
+    );
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(

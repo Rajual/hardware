@@ -1,0 +1,19 @@
+# Inventario completo de archivos para barometer en macos
+feature: barometer
+platform: macos
+platform_files:
+  - lib/features/barometer/platform/macos/Entitlements.fragment
+  - lib/features/barometer/platform/macos/Info.plist.fragment
+shared_native_files:
+  []
+dart_files:
+  - lib/features/barometer/barometer_feature.dart
+  - lib/features/barometer/data/real_barometer_service.dart
+  - lib/features/barometer/domain/barometer_service.dart
+  - lib/features/barometer/presentation/bloc/barometer_bloc.dart
+  - lib/features/barometer/presentation/view/barometer_view.dart
+  - lib/features/barometer/theory/barometer_theory.dart
+runner_targets:
+  - macos/Runner/DebugProfile.entitlements
+  - macos/Runner/Info.plist
+  - macos/Runner/Release.entitlements

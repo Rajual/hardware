@@ -1,0 +1,17 @@
+# Inventario completo de archivos para input_peripherals en android
+feature: input_peripherals
+platform: android
+platform_files:
+  - lib/features/input_peripherals/platform/android/AndroidManifest.fragment.xml
+  - lib/features/input_peripherals/platform/android/InputPeripheralsProbe.kt
+shared_native_files:
+  []
+dart_files:
+  - lib/features/input_peripherals/input_peripherals_feature.dart
+  - lib/features/input_peripherals/presentation/bloc/input_peripherals_cubit.dart
+  - lib/features/input_peripherals/presentation/bloc/input_peripherals_state.dart
+  - lib/features/input_peripherals/presentation/view/input_peripherals_view.dart
+  - lib/features/input_peripherals/theory/input_peripherals_theory.dart
+runner_targets:
+  - android/app/src/main/AndroidManifest.xml
+  - android/app/src/main/kotlin/com/example/hardware/probes/InputPeripheralsProbe.kt

@@ -1,0 +1,16 @@
+# Inventario completo de archivos para barometer en linux
+feature: barometer
+platform: linux
+platform_files:
+  - lib/features/barometer/platform/linux/system_dependencies.yaml
+shared_native_files:
+  []
+dart_files:
+  - lib/features/barometer/barometer_feature.dart
+  - lib/features/barometer/data/real_barometer_service.dart
+  - lib/features/barometer/domain/barometer_service.dart
+  - lib/features/barometer/presentation/bloc/barometer_bloc.dart
+  - lib/features/barometer/presentation/view/barometer_view.dart
+  - lib/features/barometer/theory/barometer_theory.dart
+runner_targets:
+  []

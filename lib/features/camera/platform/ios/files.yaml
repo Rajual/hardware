@@ -1,0 +1,25 @@
+# Inventario completo de archivos para camera en ios
+feature: camera
+platform: ios
+platform_files:
+  - lib/features/camera/platform/ios/CameraProbe.swift
+  - lib/features/camera/platform/ios/Info.plist.fragment
+  - lib/features/camera/platform/ios/Podfile.fragment
+shared_native_files:
+  - lib/features/camera/platform/native/captured_image_preview_io.dart
+dart_files:
+  - lib/features/camera/camera_feature.dart
+  - lib/features/camera/data/real_camera_service.dart
+  - lib/features/camera/domain/camera_rules.dart
+  - lib/features/camera/domain/camera_service.dart
+  - lib/features/camera/presentation/bloc/camera_bloc.dart
+  - lib/features/camera/presentation/bloc/camera_event.dart
+  - lib/features/camera/presentation/bloc/camera_state.dart
+  - lib/features/camera/presentation/view/camera_view.dart
+  - lib/features/camera/presentation/widgets/captured_image_preview.dart
+  - lib/features/camera/presentation/widgets/captured_image_preview_stub.dart
+  - lib/features/camera/theory/camera_theory.dart
+runner_targets:
+  - ios/Podfile
+  - ios/Runner/CameraProbe.swift
+  - ios/Runner/Info.plist

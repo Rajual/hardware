@@ -1,0 +1,22 @@
+# Inventario completo de archivos para ble en linux
+feature: ble
+platform: linux
+platform_files:
+  - lib/features/ble/platform/linux/CMakeLists.fragment.cmake
+  - lib/features/ble/platform/linux/ble_probe_linux.cc
+  - lib/features/ble/platform/linux/ble_probe_linux.h
+  - lib/features/ble/platform/linux/system_dependencies.yaml
+shared_native_files:
+  []
+dart_files:
+  - lib/features/ble/ble_feature.dart
+  - lib/features/ble/data/real_ble_service.dart
+  - lib/features/ble/domain/ble_service.dart
+  - lib/features/ble/presentation/bloc/ble_bloc.dart
+  - lib/features/ble/presentation/bloc/ble_event.dart
+  - lib/features/ble/presentation/bloc/ble_state.dart
+  - lib/features/ble/presentation/view/ble_view.dart
+  - lib/features/ble/theory/ble_theory.dart
+runner_targets:
+  - linux/runner/CMakeLists.txt
+  - linux/runner/hardware_probes.cc

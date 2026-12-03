@@ -1,0 +1,21 @@
+# Inventario completo de archivos para battery en android
+feature: battery
+platform: android
+platform_files:
+  - lib/features/battery/platform/android/AndroidManifest.fragment.xml
+  - lib/features/battery/platform/android/BatteryProbe.kt
+shared_native_files:
+  []
+dart_files:
+  - lib/features/battery/battery_feature.dart
+  - lib/features/battery/data/real_battery_service.dart
+  - lib/features/battery/domain/battery_rules.dart
+  - lib/features/battery/domain/battery_service.dart
+  - lib/features/battery/presentation/bloc/battery_bloc.dart
+  - lib/features/battery/presentation/bloc/battery_event.dart
+  - lib/features/battery/presentation/bloc/battery_state.dart
+  - lib/features/battery/presentation/view/battery_view.dart
+  - lib/features/battery/theory/battery_theory.dart
+runner_targets:
+  - android/app/src/main/AndroidManifest.xml
+  - android/app/src/main/kotlin/com/example/hardware/probes/BatteryProbe.kt

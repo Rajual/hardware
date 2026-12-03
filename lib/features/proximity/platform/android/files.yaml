@@ -1,0 +1,23 @@
+# Inventario completo de archivos para proximity en android
+feature: proximity
+platform: android
+platform_files:
+  - lib/features/proximity/platform/android/AndroidManifest.fragment.xml
+  - lib/features/proximity/platform/android/MainActivity.fragment.kt
+  - lib/features/proximity/platform/android/ProximityProbe.kt
+  - lib/features/proximity/platform/android/ProximitySensorRegistrar.kt
+shared_native_files:
+  []
+dart_files:
+  - lib/features/proximity/data/real_proximity_service.dart
+  - lib/features/proximity/domain/proximity_sample.dart
+  - lib/features/proximity/domain/proximity_service.dart
+  - lib/features/proximity/presentation/bloc/proximity_bloc.dart
+  - lib/features/proximity/presentation/view/proximity_view.dart
+  - lib/features/proximity/proximity_feature.dart
+  - lib/features/proximity/theory/proximity_theory.dart
+runner_targets:
+  - android/app/src/main/AndroidManifest.xml
+  - android/app/src/main/kotlin/com/example/hardware/MainActivity.kt
+  - android/app/src/main/kotlin/com/example/hardware/ProximitySensorRegistrar.kt
+  - android/app/src/main/kotlin/com/example/hardware/probes/ProximityProbe.kt

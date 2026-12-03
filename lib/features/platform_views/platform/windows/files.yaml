@@ -1,0 +1,18 @@
+# Inventario completo de archivos para platform_views en windows
+feature: platform_views
+platform: windows
+platform_files:
+  - lib/features/platform_views/platform/windows/capabilities.fragment.xml
+shared_native_files:
+  - lib/features/platform_views/platform/native/native_view_platform_io.dart
+dart_files:
+  - lib/features/platform_views/platform_views_feature.dart
+  - lib/features/platform_views/presentation/bloc/platform_views_cubit.dart
+  - lib/features/platform_views/presentation/bloc/platform_views_state.dart
+  - lib/features/platform_views/presentation/native_view.dart
+  - lib/features/platform_views/presentation/native_view_platform.dart
+  - lib/features/platform_views/presentation/native_view_platform_stub.dart
+  - lib/features/platform_views/presentation/view/platform_views_view.dart
+  - lib/features/platform_views/theory/platform_views_theory.dart
+runner_targets:
+  []

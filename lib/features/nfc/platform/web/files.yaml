@@ -1,0 +1,19 @@
+# Inventario completo de archivos para nfc en web
+feature: nfc
+platform: web
+platform_files:
+  - lib/features/nfc/platform/web/permissions.fragment.json
+shared_native_files:
+  []
+dart_files:
+  - lib/features/nfc/data/real_nfc_service.dart
+  - lib/features/nfc/domain/nfc_service.dart
+  - lib/features/nfc/nfc_feature.dart
+  - lib/features/nfc/presentation/bloc/nfc_bloc.dart
+  - lib/features/nfc/presentation/bloc/nfc_event.dart
+  - lib/features/nfc/presentation/bloc/nfc_state.dart
+  - lib/features/nfc/presentation/view/nfc_view.dart
+  - lib/features/nfc/theory/nfc_theory.dart
+runner_targets:
+  - web/index.html
+  - web/manifest.json

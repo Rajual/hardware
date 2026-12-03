@@ -1,0 +1,18 @@
+# Inventario completo de archivos para ble en windows
+feature: ble
+platform: windows
+platform_files:
+  - lib/features/ble/platform/windows/capabilities.fragment.xml
+shared_native_files:
+  []
+dart_files:
+  - lib/features/ble/ble_feature.dart
+  - lib/features/ble/data/real_ble_service.dart
+  - lib/features/ble/domain/ble_service.dart
+  - lib/features/ble/presentation/bloc/ble_bloc.dart
+  - lib/features/ble/presentation/bloc/ble_event.dart
+  - lib/features/ble/presentation/bloc/ble_state.dart
+  - lib/features/ble/presentation/view/ble_view.dart
+  - lib/features/ble/theory/ble_theory.dart
+runner_targets:
+  []

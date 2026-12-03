@@ -1,0 +1,5 @@
+<!-- [FEATURE: ble] Descripción de privacidad en macOS. -->
+<dict>
+    <key>NSBluetoothAlwaysUsageDescription</key>
+    <string>Se usa Bluetooth para buscar y conectarse a dispositivos cercanos en la demo BLE.</string>
+</dict>

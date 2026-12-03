@@ -1,0 +1,19 @@
+# Inventario completo de archivos para magnetometer en macos
+feature: magnetometer
+platform: macos
+platform_files:
+  - lib/features/magnetometer/platform/macos/Entitlements.fragment
+  - lib/features/magnetometer/platform/macos/Info.plist.fragment
+shared_native_files:
+  []
+dart_files:
+  - lib/features/magnetometer/data/real_magnetometer_service.dart
+  - lib/features/magnetometer/domain/magnetometer_service.dart
+  - lib/features/magnetometer/magnetometer_feature.dart
+  - lib/features/magnetometer/presentation/bloc/magnetometer_bloc.dart
+  - lib/features/magnetometer/presentation/view/magnetometer_view.dart
+  - lib/features/magnetometer/theory/magnetometer_theory.dart
+runner_targets:
+  - macos/Runner/DebugProfile.entitlements
+  - macos/Runner/Info.plist
+  - macos/Runner/Release.entitlements

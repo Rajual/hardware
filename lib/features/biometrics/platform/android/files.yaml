@@ -1,0 +1,24 @@
+# Inventario completo de archivos para biometrics en android
+feature: biometrics
+platform: android
+platform_files:
+  - lib/features/biometrics/platform/android/AndroidManifest.fragment.xml
+  - lib/features/biometrics/platform/android/BiometricsProbe.kt
+  - lib/features/biometrics/platform/android/MainActivity.fragment.kt
+shared_native_files:
+  []
+dart_files:
+  - lib/features/biometrics/biometrics_feature.dart
+  - lib/features/biometrics/data/biometric_error_mapper.dart
+  - lib/features/biometrics/data/real_biometric_service.dart
+  - lib/features/biometrics/domain/biometric_capability.dart
+  - lib/features/biometrics/domain/biometric_service.dart
+  - lib/features/biometrics/presentation/bloc/biometric_bloc.dart
+  - lib/features/biometrics/presentation/bloc/biometric_event.dart
+  - lib/features/biometrics/presentation/bloc/biometric_state.dart
+  - lib/features/biometrics/presentation/view/biometric_view.dart
+  - lib/features/biometrics/theory/biometric_theory.dart
+runner_targets:
+  - android/app/src/main/AndroidManifest.xml
+  - android/app/src/main/kotlin/com/example/hardware/MainActivity.kt
+  - android/app/src/main/kotlin/com/example/hardware/probes/BiometricsProbe.kt

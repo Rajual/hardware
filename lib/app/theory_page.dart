@@ -379,12 +379,18 @@ class DsReferenceTemplate extends StatelessWidget {
               ),
               actions: actions,
             ),
-            body: SingleChildScrollView(
-              key: storageKey,
-              padding: DsSpacing.pagePadding,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: children,
+            body: Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 840),
+                child: SingleChildScrollView(
+                  key: storageKey,
+                  padding: DsSpacing.pagePadding,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: children,
+                  ),
+                ),
               ),
             ),
           ),

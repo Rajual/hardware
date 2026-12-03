@@ -1,0 +1,5 @@
+<!-- [FEATURE: camera] Descripción de privacidad en macOS. -->
+<dict>
+    <key>NSCameraUsageDescription</key>
+    <string>Se usa la cámara para mostrar la vista previa y capturar fotos o video en la demo de cámara.</string>
+</dict>

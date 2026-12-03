@@ -27,11 +27,11 @@ dependencies:
 ```xml
 <!-- [FEATURE: light_sensor] No requiere permisos en AndroidManifest.xml.
      Requiere registrar LightSensorRegistrar.register(flutterEngine, applicationContext)
-     en MainActivity.kt (ver platform/native/android/LightSensorRegistrar.kt). -->
+     en MainActivity.kt (ver platform/android/LightSensorRegistrar.kt). -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 </manifest>
 ```
-- **Notas Android**: Copiar `platform/native/android/LightSensorRegistrar.kt` y registrar `LightSensorRegistrar.register(flutterEngine, applicationContext)` en `MainActivity.kt`.
+- **Notas Android**: Copiar `platform/android/LightSensorRegistrar.kt` y registrar `LightSensorRegistrar.register(flutterEngine, applicationContext)` en `MainActivity.kt`.
 
 ### iOS (`ios/Runner/Info.plist`)
 ```xml
@@ -57,7 +57,7 @@ dependencies:
 | Servicio Flutter real | [`data/real_light_sensor_service.dart`](data/real_light_sensor_service.dart) |
 | Estado (BLoC) | [`presentation/bloc/light_bloc.dart`](presentation/bloc/light_bloc.dart) |
 | Vista e interactividad | [`presentation/view/light_view.dart`](presentation/view/light_view.dart) |
-| Nativo Android (Kotlin) | [`platform/native/android/LightSensorRegistrar.kt`](platform/native/android/LightSensorRegistrar.kt) |
+| Nativo Android (Kotlin) | [`platform/android/LightSensorRegistrar.kt`](platform/android/LightSensorRegistrar.kt) |
 | Teoría in-app | [`theory/light_theory.dart`](theory/light_theory.dart) |
 
 ---
@@ -66,5 +66,5 @@ dependencies:
 
 1. Copia la carpeta `lib/features/light_sensor/` a tu proyecto junto con el núcleo compartido `lib/core/` (o los contratos equivalentes de `FeatureManifest`, `HardwareFailure` y `PermissionGateway`).
 2. Agrega las dependencias de [`platform/pubspec_dependencies.yaml`](platform/pubspec_dependencies.yaml) a tu `pubspec.yaml`.
-3. Integra los fragmentos nativos de [`platform/android/AndroidManifest.fragment.xml`](platform/android/AndroidManifest.fragment.xml) y [`platform/ios/Info.plist.fragment`](platform/ios/Info.plist.fragment) (y los registradores en `platform/native/` si existen).
+3. Integra los fragmentos nativos de [`platform/android/AndroidManifest.fragment.xml`](platform/android/AndroidManifest.fragment.xml) y [`platform/ios/Info.plist.fragment`](platform/ios/Info.plist.fragment) (y los registradores en `platform/<plataforma>/` si existen).
 4. Registra el manifiesto en tu catálogo de features (`lib/app/features_catalog.dart`).

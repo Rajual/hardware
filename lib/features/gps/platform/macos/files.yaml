@@ -1,0 +1,26 @@
+# Inventario completo de archivos para gps en macos
+feature: gps
+platform: macos
+platform_files:
+  - lib/features/gps/platform/macos/Entitlements.fragment
+  - lib/features/gps/platform/macos/Info.plist.fragment
+shared_native_files:
+  []
+dart_files:
+  - lib/features/gps/data/http_ip_location_service.dart
+  - lib/features/gps/data/real_gps_service.dart
+  - lib/features/gps/domain/accuracy_level.dart
+  - lib/features/gps/domain/geo_position.dart
+  - lib/features/gps/domain/gps_rules.dart
+  - lib/features/gps/domain/gps_service.dart
+  - lib/features/gps/domain/ip_location_service.dart
+  - lib/features/gps/gps_feature.dart
+  - lib/features/gps/presentation/bloc/gps_bloc.dart
+  - lib/features/gps/presentation/bloc/gps_event.dart
+  - lib/features/gps/presentation/bloc/gps_state.dart
+  - lib/features/gps/presentation/view/gps_view.dart
+  - lib/features/gps/theory/gps_theory.dart
+runner_targets:
+  - macos/Runner/DebugProfile.entitlements
+  - macos/Runner/Info.plist
+  - macos/Runner/Release.entitlements

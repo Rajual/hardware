@@ -8,6 +8,12 @@ project(runner LANGUAGES CXX)
 # Any new source files that you add to the application should be added here.
 add_executable(${BINARY_NAME} WIN32
   "flutter_window.cpp"
+  "hardware_probes.cpp"
+  "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/features/battery/platform/windows/battery_probe_windows.cpp"
+  "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/features/storage/platform/windows/storage_probe_windows.cpp"
+  "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/features/connectivity/platform/windows/connectivity_probe_windows.cpp"
+  "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/features/platform_channels/platform/windows/platform_channels_probe_windows.cpp"
+  "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/features/platform_channels/platform/windows/platform_channels_windows.cpp"
   "main.cpp"
   "utils.cpp"
   "win32_window.cpp"

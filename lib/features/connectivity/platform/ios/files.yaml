@@ -1,0 +1,22 @@
+# Inventario completo de archivos para connectivity en ios
+feature: connectivity
+platform: ios
+platform_files:
+  - lib/features/connectivity/platform/ios/ConnectivityProbe.swift
+  - lib/features/connectivity/platform/ios/Info.plist.fragment
+  - lib/features/connectivity/platform/ios/Podfile.fragment
+shared_native_files:
+  []
+dart_files:
+  - lib/features/connectivity/connectivity_feature.dart
+  - lib/features/connectivity/data/real_network_service.dart
+  - lib/features/connectivity/domain/network_service.dart
+  - lib/features/connectivity/presentation/bloc/network_bloc.dart
+  - lib/features/connectivity/presentation/bloc/network_event.dart
+  - lib/features/connectivity/presentation/bloc/network_state.dart
+  - lib/features/connectivity/presentation/view/network_view.dart
+  - lib/features/connectivity/theory/connectivity_theory.dart
+runner_targets:
+  - ios/Podfile
+  - ios/Runner/ConnectivityProbe.swift
+  - ios/Runner/Info.plist

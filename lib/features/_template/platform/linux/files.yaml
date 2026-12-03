@@ -1,0 +1,11 @@
+# Inventario completo de archivos para _template en linux
+feature: _template
+platform: linux
+platform_files:
+  - lib/features/_template/platform/linux/system_dependencies.yaml
+shared_native_files:
+  []
+dart_files:
+  - lib/features/_template/template_feature.dart
+runner_targets:
+  []

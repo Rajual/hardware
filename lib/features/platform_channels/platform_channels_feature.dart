@@ -8,9 +8,8 @@ import 'package:hardware/core/foundation/component_id.dart';
 import 'package:hardware/core/foundation/feature_manifest.dart';
 import 'package:hardware/core/platform/availability.dart';
 
-import 'data/device_info_channel.dart';
-import 'data/jni_device_info_reader.dart';
-import 'data/native_ticker_channel.dart';
+import 'data/jni_reader.dart';
+import 'data/platform_channels_bridge.dart';
 import 'domain/device_info_channel.dart';
 import 'domain/native_ticker_channel.dart';
 import 'presentation/bloc/platform_channels_cubit.dart';
@@ -38,10 +37,10 @@ const platformChannelsFeature = FeatureManifest(
   availability: {
     AppPlatform.android: Availability.available,
     AppPlatform.ios: Availability.available,
-    AppPlatform.web: Availability.unsupported,
-    AppPlatform.macos: Availability.unsupported,
-    AppPlatform.windows: Availability.unsupported,
-    AppPlatform.linux: Availability.unsupported,
+    AppPlatform.web: Availability.available,
+    AppPlatform.macos: Availability.available,
+    AppPlatform.windows: Availability.available,
+    AppPlatform.linux: Availability.available,
   },
   registerDependencies: _register,
   buildDemo: _buildDemo,

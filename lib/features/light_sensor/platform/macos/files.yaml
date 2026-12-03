@@ -1,0 +1,20 @@
+# Inventario completo de archivos para light_sensor en macos
+feature: light_sensor
+platform: macos
+platform_files:
+  - lib/features/light_sensor/platform/macos/Entitlements.fragment
+  - lib/features/light_sensor/platform/macos/Info.plist.fragment
+shared_native_files:
+  []
+dart_files:
+  - lib/features/light_sensor/data/real_light_sensor_service.dart
+  - lib/features/light_sensor/domain/light_rules.dart
+  - lib/features/light_sensor/domain/light_sensor_service.dart
+  - lib/features/light_sensor/light_sensor_feature.dart
+  - lib/features/light_sensor/presentation/bloc/light_bloc.dart
+  - lib/features/light_sensor/presentation/view/light_view.dart
+  - lib/features/light_sensor/theory/light_theory.dart
+runner_targets:
+  - macos/Runner/DebugProfile.entitlements
+  - macos/Runner/Info.plist
+  - macos/Runner/Release.entitlements

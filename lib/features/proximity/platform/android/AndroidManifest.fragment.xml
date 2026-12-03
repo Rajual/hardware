@@ -1,5 +1,5 @@
 <!-- [FEATURE: proximity] No requiere permisos en AndroidManifest.xml.
      Requiere registrar ProximitySensorRegistrar.register(flutterEngine, applicationContext)
-     en MainActivity.kt (ver platform/native/android/ProximitySensorRegistrar.kt). -->
+     en MainActivity.kt (ver platform/android/ProximitySensorRegistrar.kt). -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 </manifest>

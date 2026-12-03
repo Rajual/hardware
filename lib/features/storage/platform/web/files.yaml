@@ -1,0 +1,23 @@
+# Inventario completo de archivos para storage en web
+feature: storage
+platform: web
+platform_files:
+  - lib/features/storage/platform/web/index.html.fragment
+  - lib/features/storage/platform/web/permissions.fragment.json
+  - lib/features/storage/platform/web/real_storage_service_web.dart
+  - lib/features/storage/platform/web/storage_probe_web.dart
+shared_native_files:
+  - lib/features/storage/platform/native/real_storage_service_io.dart
+dart_files:
+  - lib/features/storage/data/real_storage_service.dart
+  - lib/features/storage/domain/storage_service.dart
+  - lib/features/storage/presentation/bloc/storage_bloc.dart
+  - lib/features/storage/presentation/bloc/storage_event.dart
+  - lib/features/storage/presentation/bloc/storage_state.dart
+  - lib/features/storage/presentation/view/storage_view.dart
+  - lib/features/storage/storage_feature.dart
+  - lib/features/storage/theory/storage_theory.dart
+runner_targets:
+  - lib/app/web_probes_registry_web.dart
+  - web/index.html
+  - web/manifest.json

@@ -1,0 +1,16 @@
+# Inventario completo de archivos para magnetometer en windows
+feature: magnetometer
+platform: windows
+platform_files:
+  - lib/features/magnetometer/platform/windows/capabilities.fragment.xml
+shared_native_files:
+  []
+dart_files:
+  - lib/features/magnetometer/data/real_magnetometer_service.dart
+  - lib/features/magnetometer/domain/magnetometer_service.dart
+  - lib/features/magnetometer/magnetometer_feature.dart
+  - lib/features/magnetometer/presentation/bloc/magnetometer_bloc.dart
+  - lib/features/magnetometer/presentation/view/magnetometer_view.dart
+  - lib/features/magnetometer/theory/magnetometer_theory.dart
+runner_targets:
+  []

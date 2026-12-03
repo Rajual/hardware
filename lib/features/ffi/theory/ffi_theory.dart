@@ -70,7 +70,7 @@ const TheoryTopic directNativeInteropTheoryTopic = TheoryTopic(
 
 const CodeInsight ffiCodeInsight = CodeInsight(
   id: 'ffi',
-  sourcePath: 'lib/features/ffi/data/fibonacci_native_io.dart',
+  sourcePath: 'lib/features/ffi/platform/native/fibonacci_native_io.dart',
   snippet: r'''
     final bindings = FibonacciBindings(lib);
     // Verifica que el símbolo exista al inicializar los bindings.

@@ -1,0 +1,23 @@
+# Inventario completo de archivos para storage en macos
+feature: storage
+platform: macos
+platform_files:
+  - lib/features/storage/platform/macos/Entitlements.fragment
+  - lib/features/storage/platform/macos/Info.plist.fragment
+  - lib/features/storage/platform/macos/StorageProbe.swift
+shared_native_files:
+  - lib/features/storage/platform/native/real_storage_service_io.dart
+dart_files:
+  - lib/features/storage/data/real_storage_service.dart
+  - lib/features/storage/domain/storage_service.dart
+  - lib/features/storage/presentation/bloc/storage_bloc.dart
+  - lib/features/storage/presentation/bloc/storage_event.dart
+  - lib/features/storage/presentation/bloc/storage_state.dart
+  - lib/features/storage/presentation/view/storage_view.dart
+  - lib/features/storage/storage_feature.dart
+  - lib/features/storage/theory/storage_theory.dart
+runner_targets:
+  - macos/Runner/DebugProfile.entitlements
+  - macos/Runner/Info.plist
+  - macos/Runner/Release.entitlements
+  - macos/Runner/StorageProbe.swift

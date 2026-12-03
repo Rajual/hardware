@@ -1,0 +1,5 @@
+<!-- [FEATURE: ble] Entitlements sandbox en macOS. -->
+<dict>
+    <key>com.apple.security.device.bluetooth</key>
+    <true/>
+</dict>

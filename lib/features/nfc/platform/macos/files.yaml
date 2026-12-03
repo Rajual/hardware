@@ -1,0 +1,21 @@
+# Inventario completo de archivos para nfc en macos
+feature: nfc
+platform: macos
+platform_files:
+  - lib/features/nfc/platform/macos/Entitlements.fragment
+  - lib/features/nfc/platform/macos/Info.plist.fragment
+shared_native_files:
+  []
+dart_files:
+  - lib/features/nfc/data/real_nfc_service.dart
+  - lib/features/nfc/domain/nfc_service.dart
+  - lib/features/nfc/nfc_feature.dart
+  - lib/features/nfc/presentation/bloc/nfc_bloc.dart
+  - lib/features/nfc/presentation/bloc/nfc_event.dart
+  - lib/features/nfc/presentation/bloc/nfc_state.dart
+  - lib/features/nfc/presentation/view/nfc_view.dart
+  - lib/features/nfc/theory/nfc_theory.dart
+runner_targets:
+  - macos/Runner/DebugProfile.entitlements
+  - macos/Runner/Info.plist
+  - macos/Runner/Release.entitlements

@@ -261,11 +261,53 @@ class DsSensorLabTemplate extends StatelessWidget {
       onBack: onBack,
       onDispose: onDispose,
       actions: actions,
-      body: ListView.separated(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-        itemCount: sections.length,
-        separatorBuilder: (_, _) => const SizedBox(height: DsSpacing.md),
-        itemBuilder: (_, index) => sections[index],
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final w = constraints.maxWidth;
+          if (w >= 1024 && sections.length >= 2) {
+            return Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 1080),
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(24, 20, 24, 32),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(flex: 3, child: sections.first),
+                      const SizedBox(width: DsSpacing.lg),
+                      Expanded(
+                        flex: 2,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            for (var i = 1; i < sections.length; i++) ...[
+                              sections[i],
+                              if (i < sections.length - 1)
+                                const SizedBox(height: DsSpacing.md),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          }
+
+          final maxW = w >= 600 ? 720.0 : double.infinity;
+          return Center(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: maxW),
+              child: ListView.separated(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+                itemCount: sections.length,
+                separatorBuilder: (_, _) => const SizedBox(height: DsSpacing.md),
+                itemBuilder: (_, index) => sections[index],
+              ),
+            ),
+          );
+        },
       ),
     );
   }
@@ -307,7 +349,14 @@ class DsActionDemoTemplate extends StatelessWidget {
       onBack: onBack,
       onDispose: onDispose,
       actions: actions,
-      body: padded ? Padding(padding: DsSpacing.pagePadding, child: body) : body,
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 900),
+          child: padded
+              ? Padding(padding: DsSpacing.pagePadding, child: body)
+              : body,
+        ),
+      ),
     );
   }
 }

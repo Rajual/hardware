@@ -27,11 +27,11 @@ dependencies:
 ```xml
 <!-- [FEATURE: proximity] No requiere permisos en AndroidManifest.xml.
      Requiere registrar ProximitySensorRegistrar.register(flutterEngine, applicationContext)
-     en MainActivity.kt (ver platform/native/android/ProximitySensorRegistrar.kt). -->
+     en MainActivity.kt (ver platform/android/ProximitySensorRegistrar.kt). -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 </manifest>
 ```
-- **Notas Android**: Copiar `platform/native/android/ProximitySensorRegistrar.kt` y registrar `ProximitySensorRegistrar.register(flutterEngine, applicationContext)` en `MainActivity.kt`.
+- **Notas Android**: Copiar `platform/android/ProximitySensorRegistrar.kt` y registrar `ProximitySensorRegistrar.register(flutterEngine, applicationContext)` en `MainActivity.kt`.
 
 ### iOS (`ios/Runner/Info.plist`)
 ```xml
@@ -57,7 +57,7 @@ dependencies:
 | Servicio Flutter real | [`data/real_proximity_service.dart`](data/real_proximity_service.dart) |
 | Estado (BLoC) | [`presentation/bloc/proximity_bloc.dart`](presentation/bloc/proximity_bloc.dart) |
 | Vista e interactividad | [`presentation/view/proximity_view.dart`](presentation/view/proximity_view.dart) |
-| Nativo Android (Kotlin) | [`platform/native/android/ProximitySensorRegistrar.kt`](platform/native/android/ProximitySensorRegistrar.kt) |
+| Nativo Android (Kotlin) | [`platform/android/ProximitySensorRegistrar.kt`](platform/android/ProximitySensorRegistrar.kt) |
 | Teoría in-app | [`theory/proximity_theory.dart`](theory/proximity_theory.dart) |
 
 ---
@@ -66,5 +66,5 @@ dependencies:
 
 1. Copia la carpeta `lib/features/proximity/` a tu proyecto junto con el núcleo compartido `lib/core/` (o los contratos equivalentes de `FeatureManifest`, `HardwareFailure` y `PermissionGateway`).
 2. Agrega las dependencias de [`platform/pubspec_dependencies.yaml`](platform/pubspec_dependencies.yaml) a tu `pubspec.yaml`.
-3. Integra los fragmentos nativos de [`platform/android/AndroidManifest.fragment.xml`](platform/android/AndroidManifest.fragment.xml) y [`platform/ios/Info.plist.fragment`](platform/ios/Info.plist.fragment) (y los registradores en `platform/native/` si existen).
+3. Integra los fragmentos nativos de [`platform/android/AndroidManifest.fragment.xml`](platform/android/AndroidManifest.fragment.xml) y [`platform/ios/Info.plist.fragment`](platform/ios/Info.plist.fragment) (y los registradores en `platform/<plataforma>/` si existen).
 4. Registra el manifiesto en tu catálogo de features (`lib/app/features_catalog.dart`).

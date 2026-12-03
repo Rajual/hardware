@@ -1,0 +1,6 @@
+{
+  "feature": "platform_views",
+  "webApis": [
+    "HtmlElementView"
+  ]
+}

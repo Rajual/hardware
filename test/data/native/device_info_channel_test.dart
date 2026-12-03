@@ -6,7 +6,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:hardware/core/foundation/hardware_failure.dart';
 import 'package:hardware/features/platform_channels/data/device_info_api.g.dart';
 import 'package:hardware/features/platform_channels/data/device_info_channel.dart';
-import 'package:hardware/features/platform_channels/data/jni_device_info_reader.dart';
+import 'package:hardware/features/platform_channels/platform/android/jni_device_info_reader.dart';
 import 'package:hardware/features/platform_channels/data/native_ticker_channel.dart';
 import 'package:hardware/features/platform_channels/domain/device_info.dart';
 import 'package:hardware/features/platform_channels/domain/jni_device_info_sample.dart';

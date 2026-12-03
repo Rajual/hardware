@@ -1,30 +1,32 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
-/// Identificador del tipo de vista registrado en Kotlin y Swift.
+import 'native_view_platform.dart';
+
+/// Identificador del tipo de vista nativa.
 const String kNativeViewType = 'hardware/native_view';
 
 /// Prefijo del canal por instancia (`hardware/native_view_<id>`).
 const String kNativeViewChannelPrefix = 'hardware/native_view_';
 
-/// Textos en español de la Vista_Nativa.
+/// Textos en español de la vista nativa.
 abstract final class NativeViewStrings {
   static const String semantics = 'Vista nativa';
 }
 
 /// Indica si la plataforma actual soporta Platform Views.
 bool platformViewsSupported({bool? isWeb, TargetPlatform? target}) {
-  if (isWeb ?? kIsWeb) return false;
+  if (isWeb ?? kIsWeb) return true;
   final platform = target ?? defaultTargetPlatform;
-  return platform == TargetPlatform.android || platform == TargetPlatform.iOS;
+  return platform == TargetPlatform.android ||
+      platform == TargetPlatform.iOS ||
+      platform == TargetPlatform.macOS;
 }
 
-/// Vista_Nativa.
+/// Vista nativa embebida mediante Platform Views.
 class NativeView extends StatefulWidget {
   const NativeView({
     required this.color,
@@ -36,7 +38,7 @@ class NativeView extends StatefulWidget {
   final Color color;
   final String text;
 
-  /// Sustituye la detección de plataforma (pruebas).
+  /// Sustituye la detección de plataforma en pruebas.
   final bool? supportedOverride;
 
   @override
@@ -85,48 +87,19 @@ class _NativeViewState extends State<NativeView> {
 
   @override
   Widget build(BuildContext context) {
-    final Widget child;
-    if (!_useNative) {
-      child = const SizedBox.shrink();
-    } else if (defaultTargetPlatform == TargetPlatform.iOS) {
-      child = UiKitView(
-        viewType: kNativeViewType,
-        creationParams: _params,
-        creationParamsCodec: const StandardMessageCodec(),
-        onPlatformViewCreated: _onCreated,
-      );
-    } else {
-      child = _hybridAndroidView();
-    }
+    final Widget child = _useNative
+        ? buildPlatformNativeView(
+            context: context,
+            viewType: kNativeViewType,
+            params: _params,
+            onCreated: _onCreated,
+          )
+        : const SizedBox.shrink();
+
     return Semantics(
       label: '${NativeViewStrings.semantics}: ${widget.text}',
       container: true,
       child: child,
-    );
-  }
-
-  /// Android con Hybrid Composition.
-  Widget _hybridAndroidView() {
-    return PlatformViewLink(
-      viewType: kNativeViewType,
-      surfaceFactory: (context, controller) => AndroidViewSurface(
-        controller: controller as AndroidViewController,
-        gestureRecognizers: const <Factory<OneSequenceGestureRecognizer>>{},
-        hitTestBehavior: PlatformViewHitTestBehavior.opaque,
-      ),
-      onCreatePlatformView: (params) {
-        return PlatformViewsService.initExpensiveAndroidView(
-            id: params.id,
-            viewType: kNativeViewType,
-            layoutDirection: Directionality.of(context),
-            creationParams: _params,
-            creationParamsCodec: const StandardMessageCodec(),
-            onFocus: () => params.onFocusChanged(true),
-          )
-          ..addOnPlatformViewCreatedListener(params.onPlatformViewCreated)
-          ..addOnPlatformViewCreatedListener(_onCreated)
-          ..create();
-      },
     );
   }
 }

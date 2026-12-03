@@ -1,0 +1,12 @@
+# Inventario completo de archivos para _template en macos
+feature: _template
+platform: macos
+platform_files:
+  - lib/features/_template/platform/macos/Entitlements.fragment
+  - lib/features/_template/platform/macos/Info.plist.fragment
+shared_native_files:
+  []
+dart_files:
+  - lib/features/_template/template_feature.dart
+runner_targets:
+  []

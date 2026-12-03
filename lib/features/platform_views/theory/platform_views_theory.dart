@@ -36,14 +36,17 @@ const TheoryTopic platformViewsTheoryTopic = TheoryTopic(
 
 const CodeInsight platformViewsCodeInsight = CodeInsight(
   id: 'platform_views',
-  sourcePath: 'lib/features/platform_views/presentation/native_view.dart',
+  sourcePath:
+      'lib/features/platform_views/platform/native/native_view_platform_io.dart',
   snippet: r'''
-    } else if (defaultTargetPlatform == TargetPlatform.iOS) {
-      child = UiKitView(
-        viewType: kNativeViewType,
-        creationParams: _params,
-        creationParamsCodec: const StandardMessageCodec(),
-        onPlatformViewCreated: _onCreated,''',
+  if (defaultTargetPlatform == TargetPlatform.iOS) {
+    return UiKitView(
+      viewType: viewType,
+      creationParams: params,
+      creationParamsCodec: const StandardMessageCodec(),
+      onPlatformViewCreated: onCreated,
+    );
+  }''',
   summaryLabel: 'Código que incrusta una vista nativa UiKitView/AndroidView en el árbol de Flutter',
   relatedDemo: ComponentId.platformViews,
 );

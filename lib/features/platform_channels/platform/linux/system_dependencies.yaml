@@ -1,0 +1,4 @@
+# [FEATURE: platform_channels] Dependencias de sistema en Linux.
+system_dependencies:
+  - gtk+-3.0
+  - glib-2.0

@@ -1,0 +1,32 @@
+# Inventario completo de archivos para platform_channels en web
+feature: platform_channels
+platform: web
+platform_files:
+  - lib/features/platform_channels/platform/web/index.html.fragment
+  - lib/features/platform_channels/platform/web/permissions.fragment.json
+  - lib/features/platform_channels/platform/web/platform_channels_probe_web.dart
+  - lib/features/platform_channels/platform/web/platform_channels_web.dart
+shared_native_files:
+  - lib/features/platform_channels/platform/native/device_info.dart
+dart_files:
+  - lib/features/platform_channels/data/android_build_jni_bindings.g.dart
+  - lib/features/platform_channels/data/device_info_api.g.dart
+  - lib/features/platform_channels/data/device_info_channel.dart
+  - lib/features/platform_channels/data/jni_reader.dart
+  - lib/features/platform_channels/data/jni_reader_stub.dart
+  - lib/features/platform_channels/data/native_ticker_channel.dart
+  - lib/features/platform_channels/data/platform_channels_bridge.dart
+  - lib/features/platform_channels/domain/device_info.dart
+  - lib/features/platform_channels/domain/device_info_channel.dart
+  - lib/features/platform_channels/domain/jni_device_info_sample.dart
+  - lib/features/platform_channels/domain/native_ticker_channel.dart
+  - lib/features/platform_channels/platform_channels_feature.dart
+  - lib/features/platform_channels/presentation/bloc/platform_channels_cubit.dart
+  - lib/features/platform_channels/presentation/bloc/platform_channels_state.dart
+  - lib/features/platform_channels/presentation/view/platform_channels_view.dart
+  - lib/features/platform_channels/presentation/widgets/federated_plugins_card.dart
+  - lib/features/platform_channels/theory/platform_channels_theory.dart
+runner_targets:
+  - lib/app/web_probes_registry_web.dart
+  - web/index.html
+  - web/manifest.json

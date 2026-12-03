@@ -1,0 +1,21 @@
+# Inventario completo de archivos para ble en macos
+feature: ble
+platform: macos
+platform_files:
+  - lib/features/ble/platform/macos/Entitlements.fragment
+  - lib/features/ble/platform/macos/Info.plist.fragment
+shared_native_files:
+  []
+dart_files:
+  - lib/features/ble/ble_feature.dart
+  - lib/features/ble/data/real_ble_service.dart
+  - lib/features/ble/domain/ble_service.dart
+  - lib/features/ble/presentation/bloc/ble_bloc.dart
+  - lib/features/ble/presentation/bloc/ble_event.dart
+  - lib/features/ble/presentation/bloc/ble_state.dart
+  - lib/features/ble/presentation/view/ble_view.dart
+  - lib/features/ble/theory/ble_theory.dart
+runner_targets:
+  - macos/Runner/DebugProfile.entitlements
+  - macos/Runner/Info.plist
+  - macos/Runner/Release.entitlements

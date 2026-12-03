@@ -1,0 +1,22 @@
+# Inventario completo de archivos para connectivity en web
+feature: connectivity
+platform: web
+platform_files:
+  - lib/features/connectivity/platform/web/connectivity_probe_web.dart
+  - lib/features/connectivity/platform/web/index.html.fragment
+  - lib/features/connectivity/platform/web/permissions.fragment.json
+shared_native_files:
+  []
+dart_files:
+  - lib/features/connectivity/connectivity_feature.dart
+  - lib/features/connectivity/data/real_network_service.dart
+  - lib/features/connectivity/domain/network_service.dart
+  - lib/features/connectivity/presentation/bloc/network_bloc.dart
+  - lib/features/connectivity/presentation/bloc/network_event.dart
+  - lib/features/connectivity/presentation/bloc/network_state.dart
+  - lib/features/connectivity/presentation/view/network_view.dart
+  - lib/features/connectivity/theory/connectivity_theory.dart
+runner_targets:
+  - lib/app/web_probes_registry_web.dart
+  - web/index.html
+  - web/manifest.json

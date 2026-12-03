@@ -1,0 +1,6 @@
+{
+  "feature": "connectivity",
+  "webApis": [
+    "navigator.onLine"
+  ]
+}

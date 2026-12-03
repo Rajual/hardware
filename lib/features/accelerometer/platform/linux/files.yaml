@@ -1,0 +1,19 @@
+# Inventario completo de archivos para accelerometer en linux
+feature: accelerometer
+platform: linux
+platform_files:
+  - lib/features/accelerometer/platform/linux/system_dependencies.yaml
+shared_native_files:
+  []
+dart_files:
+  - lib/features/accelerometer/accelerometer_feature.dart
+  - lib/features/accelerometer/data/real_accelerometer_service.dart
+  - lib/features/accelerometer/domain/accel_sample.dart
+  - lib/features/accelerometer/domain/accelerometer_service.dart
+  - lib/features/accelerometer/presentation/bloc/accelerometer_bloc.dart
+  - lib/features/accelerometer/presentation/bloc/accelerometer_event.dart
+  - lib/features/accelerometer/presentation/bloc/accelerometer_state.dart
+  - lib/features/accelerometer/presentation/view/accelerometer_view.dart
+  - lib/features/accelerometer/theory/accelerometer_theory.dart
+runner_targets:
+  []

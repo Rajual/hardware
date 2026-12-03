@@ -1,0 +1,11 @@
+# Inventario completo de archivos para _template en ios
+feature: _template
+platform: ios
+platform_files:
+  - lib/features/_template/platform/ios/Info.plist.fragment
+shared_native_files:
+  []
+dart_files:
+  - lib/features/_template/template_feature.dart
+runner_targets:
+  []

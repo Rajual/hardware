@@ -1,0 +1,18 @@
+# Inventario completo de archivos para haptics en web
+feature: haptics
+platform: web
+platform_files:
+  - lib/features/haptics/platform/web/permissions.fragment.json
+shared_native_files:
+  []
+dart_files:
+  - lib/features/haptics/data/real_haptics_service.dart
+  - lib/features/haptics/domain/haptics_service.dart
+  - lib/features/haptics/haptics_feature.dart
+  - lib/features/haptics/presentation/bloc/haptics_cubit.dart
+  - lib/features/haptics/presentation/bloc/haptics_state.dart
+  - lib/features/haptics/presentation/view/haptics_view.dart
+  - lib/features/haptics/theory/haptics_theory.dart
+runner_targets:
+  - web/index.html
+  - web/manifest.json

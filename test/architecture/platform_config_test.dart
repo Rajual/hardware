@@ -70,4 +70,85 @@ void main() {
       });
     }
   });
+
+  group('macOS Info.plist y Entitlements', () {
+    final macPlist = File('macos/Runner/Info.plist').readAsStringSync();
+    final debugEnt =
+        File('macos/Runner/DebugProfile.entitlements').readAsStringSync();
+    final releaseEnt =
+        File('macos/Runner/Release.entitlements').readAsStringSync();
+
+    const macKeys = [
+      'NSCameraUsageDescription',
+      'NSMicrophoneUsageDescription',
+      'NSLocationWhenInUseUsageDescription',
+      'NSBluetoothAlwaysUsageDescription',
+    ];
+
+    for (final key in macKeys) {
+      test('macos/Runner/Info.plist incluye $key válida', () {
+        final m = RegExp('<key>$key</key>\\s*<string>([^<]*)</string>')
+            .firstMatch(macPlist);
+        expect(m, isNotNull, reason: '$key no está declarada en macOS');
+        final length = m!.group(1)!.trim().runes.length;
+        expect(length, inInclusiveRange(1, 200));
+      });
+    }
+
+    const macEntitlements = [
+      'com.apple.security.network.client',
+      'com.apple.security.device.camera',
+      'com.apple.security.device.audio-input',
+      'com.apple.security.personal-information.location',
+      'com.apple.security.device.bluetooth',
+    ];
+
+    for (final ent in macEntitlements) {
+      test('Entitlement $ent declarado en DebugProfile y Release', () {
+        expect(debugEnt, contains('<key>$ent</key>'));
+        expect(releaseEnt, contains('<key>$ent</key>'));
+      });
+    }
+  });
+
+  group('Inventario didáctico files.yaml por plataforma', () {
+    const platforms = ['android', 'ios', 'macos', 'linux', 'windows', 'web'];
+    const nonHardware = {'home', 'permissions_debug', '_template'};
+
+    test('Los 21 features tienen files.yaml válido en las 6 plataformas', () {
+      final featureDirs = Directory('lib/features')
+          .listSync()
+          .whereType<Directory>()
+          .where((d) {
+            final name = d.uri.pathSegments
+                .where((s) => s.isNotEmpty)
+                .last;
+            return !nonHardware.contains(name);
+          })
+          .toList();
+
+      expect(featureDirs.length, 21);
+
+      for (final dir in featureDirs) {
+        for (final plat in platforms) {
+          final filesYaml = File('${dir.path}/platform/$plat/files.yaml');
+          expect(
+            filesYaml.existsSync(),
+            isTrue,
+            reason: 'Falta ${filesYaml.path}',
+          );
+          for (final raw in filesYaml.readAsLinesSync()) {
+            final trimmed = raw.trim();
+            if (!trimmed.startsWith('- ')) continue;
+            final rel = trimmed.substring(2).trim();
+            expect(
+              File(rel).existsSync(),
+              isTrue,
+              reason: 'Ruta inexistente en ${filesYaml.path}: $rel',
+            );
+          }
+        }
+      }
+    });
+  });
 }

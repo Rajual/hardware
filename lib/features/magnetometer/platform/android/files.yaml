@@ -1,0 +1,18 @@
+# Inventario completo de archivos para magnetometer en android
+feature: magnetometer
+platform: android
+platform_files:
+  - lib/features/magnetometer/platform/android/AndroidManifest.fragment.xml
+  - lib/features/magnetometer/platform/android/MagnetometerProbe.kt
+shared_native_files:
+  []
+dart_files:
+  - lib/features/magnetometer/data/real_magnetometer_service.dart
+  - lib/features/magnetometer/domain/magnetometer_service.dart
+  - lib/features/magnetometer/magnetometer_feature.dart
+  - lib/features/magnetometer/presentation/bloc/magnetometer_bloc.dart
+  - lib/features/magnetometer/presentation/view/magnetometer_view.dart
+  - lib/features/magnetometer/theory/magnetometer_theory.dart
+runner_targets:
+  - android/app/src/main/AndroidManifest.xml
+  - android/app/src/main/kotlin/com/example/hardware/probes/MagnetometerProbe.kt

@@ -1,0 +1,18 @@
+# Inventario completo de archivos para gyroscope en android
+feature: gyroscope
+platform: android
+platform_files:
+  - lib/features/gyroscope/platform/android/AndroidManifest.fragment.xml
+  - lib/features/gyroscope/platform/android/GyroscopeProbe.kt
+shared_native_files:
+  []
+dart_files:
+  - lib/features/gyroscope/data/real_gyroscope_service.dart
+  - lib/features/gyroscope/domain/gyroscope_service.dart
+  - lib/features/gyroscope/gyroscope_feature.dart
+  - lib/features/gyroscope/presentation/bloc/gyroscope_bloc.dart
+  - lib/features/gyroscope/presentation/view/gyroscope_view.dart
+  - lib/features/gyroscope/theory/gyroscope_theory.dart
+runner_targets:
+  - android/app/src/main/AndroidManifest.xml
+  - android/app/src/main/kotlin/com/example/hardware/probes/GyroscopeProbe.kt

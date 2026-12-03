@@ -1,0 +1,5 @@
+<!-- [FEATURE: connectivity] Entitlements sandbox en macOS. -->
+<dict>
+    <key>com.apple.security.network.client</key>
+    <true/>
+</dict>

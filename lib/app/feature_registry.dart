@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:get_it/get_it.dart';
+import 'package:hardware/app/web_probes_registry.dart';
 import 'package:hardware/core/foundation/component_id.dart';
 import 'package:hardware/core/foundation/feature_manifest.dart';
 import 'package:hardware/core/foundation/theory_topic.dart';
@@ -142,7 +143,7 @@ class FeatureRegistry implements FeatureRegistrationContext {
       addLazy<PermissionGateway>(RealPermissionGateway.new);
     }
     if (!_locator.isRegistered<DeviceHardwareProbe>()) {
-      addLazy<DeviceHardwareProbe>(NativeDeviceHardwareProbe.new);
+      addLazy<DeviceHardwareProbe>(createAppDeviceProbe);
     }
 
     // Registro de cada feature por manifiesto

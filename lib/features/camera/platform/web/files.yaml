@@ -1,0 +1,26 @@
+# Inventario completo de archivos para camera en web
+feature: camera
+platform: web
+platform_files:
+  - lib/features/camera/platform/web/camera_probe_web.dart
+  - lib/features/camera/platform/web/captured_image_preview_web.dart
+  - lib/features/camera/platform/web/index.html.fragment
+  - lib/features/camera/platform/web/permissions.fragment.json
+shared_native_files:
+  - lib/features/camera/platform/native/captured_image_preview_io.dart
+dart_files:
+  - lib/features/camera/camera_feature.dart
+  - lib/features/camera/data/real_camera_service.dart
+  - lib/features/camera/domain/camera_rules.dart
+  - lib/features/camera/domain/camera_service.dart
+  - lib/features/camera/presentation/bloc/camera_bloc.dart
+  - lib/features/camera/presentation/bloc/camera_event.dart
+  - lib/features/camera/presentation/bloc/camera_state.dart
+  - lib/features/camera/presentation/view/camera_view.dart
+  - lib/features/camera/presentation/widgets/captured_image_preview.dart
+  - lib/features/camera/presentation/widgets/captured_image_preview_stub.dart
+  - lib/features/camera/theory/camera_theory.dart
+runner_targets:
+  - lib/app/web_probes_registry_web.dart
+  - web/index.html
+  - web/manifest.json

@@ -1,0 +1,44 @@
+# Inventario completo de archivos para platform_channels en android
+feature: platform_channels
+platform: android
+platform_files:
+  - lib/features/platform_channels/platform/android/AndroidManifest.fragment.xml
+  - lib/features/platform_channels/platform/android/DeviceInfoApi.g.kt
+  - lib/features/platform_channels/platform/android/DeviceInfoRegistrar.kt
+  - lib/features/platform_channels/platform/android/MainActivity.fragment.kt
+  - lib/features/platform_channels/platform/android/PlatformChannelsProbe.kt
+  - lib/features/platform_channels/platform/android/TickerRegistrar.kt
+  - lib/features/platform_channels/platform/android/build.gradle.kts.fragment
+  - lib/features/platform_channels/platform/android/jni_device_info_reader.dart
+  - lib/features/platform_channels/platform/android/jnigen.yaml
+  - lib/features/platform_channels/platform/android/proguard-rules.pro
+shared_native_files:
+  - lib/features/platform_channels/platform/native/device_info.dart
+dart_files:
+  - lib/features/platform_channels/data/android_build_jni_bindings.g.dart
+  - lib/features/platform_channels/data/device_info_api.g.dart
+  - lib/features/platform_channels/data/device_info_channel.dart
+  - lib/features/platform_channels/data/jni_reader.dart
+  - lib/features/platform_channels/data/jni_reader_stub.dart
+  - lib/features/platform_channels/data/native_ticker_channel.dart
+  - lib/features/platform_channels/data/platform_channels_bridge.dart
+  - lib/features/platform_channels/domain/device_info.dart
+  - lib/features/platform_channels/domain/device_info_channel.dart
+  - lib/features/platform_channels/domain/jni_device_info_sample.dart
+  - lib/features/platform_channels/domain/native_ticker_channel.dart
+  - lib/features/platform_channels/platform_channels_feature.dart
+  - lib/features/platform_channels/presentation/bloc/platform_channels_cubit.dart
+  - lib/features/platform_channels/presentation/bloc/platform_channels_state.dart
+  - lib/features/platform_channels/presentation/view/platform_channels_view.dart
+  - lib/features/platform_channels/presentation/widgets/federated_plugins_card.dart
+  - lib/features/platform_channels/theory/platform_channels_theory.dart
+runner_targets:
+  - android/app/build.gradle.kts
+  - android/app/proguard-rules.pro
+  - android/app/src/main/AndroidManifest.xml
+  - android/app/src/main/kotlin/com/example/hardware/DeviceInfoApi.g.kt
+  - android/app/src/main/kotlin/com/example/hardware/DeviceInfoRegistrar.kt
+  - android/app/src/main/kotlin/com/example/hardware/MainActivity.kt
+  - android/app/src/main/kotlin/com/example/hardware/TickerRegistrar.kt
+  - android/app/src/main/kotlin/com/example/hardware/probes/PlatformChannelsProbe.kt
+  - jnigen.yaml

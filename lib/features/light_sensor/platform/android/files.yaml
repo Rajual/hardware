@@ -1,0 +1,23 @@
+# Inventario completo de archivos para light_sensor en android
+feature: light_sensor
+platform: android
+platform_files:
+  - lib/features/light_sensor/platform/android/AndroidManifest.fragment.xml
+  - lib/features/light_sensor/platform/android/LightSensorProbe.kt
+  - lib/features/light_sensor/platform/android/LightSensorRegistrar.kt
+  - lib/features/light_sensor/platform/android/MainActivity.fragment.kt
+shared_native_files:
+  []
+dart_files:
+  - lib/features/light_sensor/data/real_light_sensor_service.dart
+  - lib/features/light_sensor/domain/light_rules.dart
+  - lib/features/light_sensor/domain/light_sensor_service.dart
+  - lib/features/light_sensor/light_sensor_feature.dart
+  - lib/features/light_sensor/presentation/bloc/light_bloc.dart
+  - lib/features/light_sensor/presentation/view/light_view.dart
+  - lib/features/light_sensor/theory/light_theory.dart
+runner_targets:
+  - android/app/src/main/AndroidManifest.xml
+  - android/app/src/main/kotlin/com/example/hardware/LightSensorRegistrar.kt
+  - android/app/src/main/kotlin/com/example/hardware/MainActivity.kt
+  - android/app/src/main/kotlin/com/example/hardware/probes/LightSensorProbe.kt

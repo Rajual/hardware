@@ -1,0 +1,17 @@
+# Inventario completo de archivos para haptics en windows
+feature: haptics
+platform: windows
+platform_files:
+  - lib/features/haptics/platform/windows/capabilities.fragment.xml
+shared_native_files:
+  []
+dart_files:
+  - lib/features/haptics/data/real_haptics_service.dart
+  - lib/features/haptics/domain/haptics_service.dart
+  - lib/features/haptics/haptics_feature.dart
+  - lib/features/haptics/presentation/bloc/haptics_cubit.dart
+  - lib/features/haptics/presentation/bloc/haptics_state.dart
+  - lib/features/haptics/presentation/view/haptics_view.dart
+  - lib/features/haptics/theory/haptics_theory.dart
+runner_targets:
+  []

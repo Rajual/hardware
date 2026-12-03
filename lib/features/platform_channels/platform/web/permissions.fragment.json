@@ -1,0 +1,6 @@
+{
+  "feature": "platform_channels",
+  "webApis": [
+    "navigator"
+  ]
+}

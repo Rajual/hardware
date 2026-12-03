@@ -1,0 +1,22 @@
+# Inventario completo de archivos para connectivity en windows
+feature: connectivity
+platform: windows
+platform_files:
+  - lib/features/connectivity/platform/windows/CMakeLists.fragment.cmake
+  - lib/features/connectivity/platform/windows/capabilities.fragment.xml
+  - lib/features/connectivity/platform/windows/connectivity_probe_windows.cpp
+  - lib/features/connectivity/platform/windows/connectivity_probe_windows.h
+shared_native_files:
+  []
+dart_files:
+  - lib/features/connectivity/connectivity_feature.dart
+  - lib/features/connectivity/data/real_network_service.dart
+  - lib/features/connectivity/domain/network_service.dart
+  - lib/features/connectivity/presentation/bloc/network_bloc.dart
+  - lib/features/connectivity/presentation/bloc/network_event.dart
+  - lib/features/connectivity/presentation/bloc/network_state.dart
+  - lib/features/connectivity/presentation/view/network_view.dart
+  - lib/features/connectivity/theory/connectivity_theory.dart
+runner_targets:
+  - windows/runner/CMakeLists.txt
+  - windows/runner/hardware_probes.cpp

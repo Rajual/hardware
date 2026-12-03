@@ -1,0 +1,23 @@
+# Inventario completo de archivos para audio en linux
+feature: audio
+platform: linux
+platform_files:
+  - lib/features/audio/platform/linux/system_dependencies.yaml
+shared_native_files:
+  - lib/features/audio/platform/native/audio_temp_files_io.dart
+dart_files:
+  - lib/features/audio/audio_feature.dart
+  - lib/features/audio/data/audio_temp_files.dart
+  - lib/features/audio/data/audio_temp_files_stub.dart
+  - lib/features/audio/data/real_audio_player_service.dart
+  - lib/features/audio/data/real_audio_recorder_service.dart
+  - lib/features/audio/domain/audio_player_service.dart
+  - lib/features/audio/domain/audio_recorder_service.dart
+  - lib/features/audio/domain/audio_rules.dart
+  - lib/features/audio/presentation/bloc/audio_bloc.dart
+  - lib/features/audio/presentation/bloc/audio_event.dart
+  - lib/features/audio/presentation/bloc/audio_state.dart
+  - lib/features/audio/presentation/view/audio_view.dart
+  - lib/features/audio/theory/audio_theory.dart
+runner_targets:
+  []

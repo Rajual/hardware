@@ -1,0 +1,16 @@
+# Inventario completo de archivos para gyroscope en windows
+feature: gyroscope
+platform: windows
+platform_files:
+  - lib/features/gyroscope/platform/windows/capabilities.fragment.xml
+shared_native_files:
+  []
+dart_files:
+  - lib/features/gyroscope/data/real_gyroscope_service.dart
+  - lib/features/gyroscope/domain/gyroscope_service.dart
+  - lib/features/gyroscope/gyroscope_feature.dart
+  - lib/features/gyroscope/presentation/bloc/gyroscope_bloc.dart
+  - lib/features/gyroscope/presentation/view/gyroscope_view.dart
+  - lib/features/gyroscope/theory/gyroscope_theory.dart
+runner_targets:
+  []

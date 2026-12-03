@@ -1,5 +1,5 @@
 <!-- [FEATURE: light_sensor] No requiere permisos en AndroidManifest.xml.
      Requiere registrar LightSensorRegistrar.register(flutterEngine, applicationContext)
-     en MainActivity.kt (ver platform/native/android/LightSensorRegistrar.kt). -->
+     en MainActivity.kt (ver platform/android/LightSensorRegistrar.kt). -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 </manifest>

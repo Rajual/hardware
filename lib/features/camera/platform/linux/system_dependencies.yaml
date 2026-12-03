@@ -1,0 +1,3 @@
+# [FEATURE: camera] Dependencias de sistema en Linux.
+system_dependencies:
+  - v4l-utils

@@ -1,0 +1,22 @@
+# Inventario completo de archivos para biometrics en ios
+feature: biometrics
+platform: ios
+platform_files:
+  - lib/features/biometrics/platform/ios/BiometricsProbe.swift
+  - lib/features/biometrics/platform/ios/Info.plist.fragment
+shared_native_files:
+  []
+dart_files:
+  - lib/features/biometrics/biometrics_feature.dart
+  - lib/features/biometrics/data/biometric_error_mapper.dart
+  - lib/features/biometrics/data/real_biometric_service.dart
+  - lib/features/biometrics/domain/biometric_capability.dart
+  - lib/features/biometrics/domain/biometric_service.dart
+  - lib/features/biometrics/presentation/bloc/biometric_bloc.dart
+  - lib/features/biometrics/presentation/bloc/biometric_event.dart
+  - lib/features/biometrics/presentation/bloc/biometric_state.dart
+  - lib/features/biometrics/presentation/view/biometric_view.dart
+  - lib/features/biometrics/theory/biometric_theory.dart
+runner_targets:
+  - ios/Runner/BiometricsProbe.swift
+  - ios/Runner/Info.plist

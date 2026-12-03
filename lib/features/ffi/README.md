@@ -52,7 +52,7 @@ dependencies:
 | :--- | :--- |
 | Manifiesto y DI | [`ffi_feature.dart`](ffi_feature.dart) |
 | Bindings ffigen | [`data/fibonacci_bindings.g.dart`](data/fibonacci_bindings.g.dart) |
-| Carga DynamicLibrary | [`data/fibonacci_native_io.dart`](data/fibonacci_native_io.dart) |
+| Carga DynamicLibrary | [`platform/native/fibonacci_native_io.dart`](platform/native/fibonacci_native_io.dart) |
 | Código fuente C | [`platform/native/fibonacci.c`](platform/native/fibonacci.c) |
 | Header C (input ffigen) | [`platform/native/fibonacci.h`](platform/native/fibonacci.h) |
 | CMake | [`platform/native/CMakeLists.txt`](platform/native/CMakeLists.txt) |

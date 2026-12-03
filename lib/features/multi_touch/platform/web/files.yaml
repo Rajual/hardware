@@ -1,0 +1,19 @@
+# Inventario completo de archivos para multi_touch en web
+feature: multi_touch
+platform: web
+platform_files:
+  - lib/features/multi_touch/platform/web/permissions.fragment.json
+shared_native_files:
+  []
+dart_files:
+  - lib/features/multi_touch/domain/pointer_rules.dart
+  - lib/features/multi_touch/domain/pointer_state.dart
+  - lib/features/multi_touch/multi_touch_feature.dart
+  - lib/features/multi_touch/presentation/bloc/multitouch_cubit.dart
+  - lib/features/multi_touch/presentation/bloc/refresh_rate_cubit.dart
+  - lib/features/multi_touch/presentation/bloc/refresh_rate_state.dart
+  - lib/features/multi_touch/presentation/view/multitouch_view.dart
+  - lib/features/multi_touch/theory/multi_touch_theory.dart
+runner_targets:
+  - web/index.html
+  - web/manifest.json

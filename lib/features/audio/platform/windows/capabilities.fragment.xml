@@ -1,0 +1,4 @@
+<!-- [FEATURE: audio] Capacidades requeridas en Windows. -->
+<Capabilities>
+  <DeviceCapability Name="microphone" />
+</Capabilities>

@@ -1,0 +1,20 @@
+# Inventario completo de archivos para multi_touch en android
+feature: multi_touch
+platform: android
+platform_files:
+  - lib/features/multi_touch/platform/android/AndroidManifest.fragment.xml
+  - lib/features/multi_touch/platform/android/MultiTouchProbe.kt
+shared_native_files:
+  []
+dart_files:
+  - lib/features/multi_touch/domain/pointer_rules.dart
+  - lib/features/multi_touch/domain/pointer_state.dart
+  - lib/features/multi_touch/multi_touch_feature.dart
+  - lib/features/multi_touch/presentation/bloc/multitouch_cubit.dart
+  - lib/features/multi_touch/presentation/bloc/refresh_rate_cubit.dart
+  - lib/features/multi_touch/presentation/bloc/refresh_rate_state.dart
+  - lib/features/multi_touch/presentation/view/multitouch_view.dart
+  - lib/features/multi_touch/theory/multi_touch_theory.dart
+runner_targets:
+  - android/app/src/main/AndroidManifest.xml
+  - android/app/src/main/kotlin/com/example/hardware/probes/MultiTouchProbe.kt

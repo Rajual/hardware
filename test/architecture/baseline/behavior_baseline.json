@@ -46,26 +46,173 @@
     "platformViews": "/demo/platformViews"
   },
   "supportMatrix": {
-    "camera": { "android": "available", "ios": "available", "web": "available", "macos": "available", "windows": "unsupported", "linux": "unsupported" },
-    "biometrics": { "android": "available", "ios": "available", "web": "unsupported", "macos": "available", "windows": "available", "linux": "unsupported" },
-    "gps": { "android": "available", "ios": "available", "web": "available", "macos": "available", "windows": "available", "linux": "unsupported" },
-    "accelerometer": { "android": "available", "ios": "available", "web": "unsupported", "macos": "unsupported", "windows": "unsupported", "linux": "unsupported" },
-    "gyroscope": { "android": "available", "ios": "available", "web": "unsupported", "macos": "unsupported", "windows": "unsupported", "linux": "unsupported" },
-    "magnetometer": { "android": "available", "ios": "available", "web": "unsupported", "macos": "unsupported", "windows": "unsupported", "linux": "unsupported" },
-    "barometer": { "android": "available", "ios": "available", "web": "unsupported", "macos": "unsupported", "windows": "unsupported", "linux": "unsupported" },
-    "connectivity": { "android": "available", "ios": "available", "web": "unsupported", "macos": "available", "windows": "available", "linux": "available" },
-    "ble": { "android": "available", "ios": "available", "web": "unsupported", "macos": "available", "windows": "available", "linux": "available" },
-    "nfc": { "android": "available", "ios": "available", "web": "unsupported", "macos": "unsupported", "windows": "unsupported", "linux": "unsupported" },
-    "audio": { "android": "available", "ios": "available", "web": "available", "macos": "available", "windows": "available", "linux": "available" },
-    "haptics": { "android": "available", "ios": "available", "web": "unsupported", "macos": "unsupported", "windows": "unsupported", "linux": "unsupported" },
-    "lightSensor": { "android": "available", "ios": "unsupported", "web": "unsupported", "macos": "unsupported", "windows": "unsupported", "linux": "unsupported" },
-    "proximity": { "android": "available", "ios": "unsupported", "web": "unsupported", "macos": "unsupported", "windows": "unsupported", "linux": "unsupported" },
-    "multiTouch": { "android": "available", "ios": "available", "web": "available", "macos": "available", "windows": "available", "linux": "available" },
-    "battery": { "android": "available", "ios": "available", "web": "unsupported", "macos": "available", "windows": "available", "linux": "available" },
-    "storage": { "android": "available", "ios": "available", "web": "unsupported", "macos": "available", "windows": "available", "linux": "available" },
-    "inputPeripherals": { "android": "available", "ios": "available", "web": "available", "macos": "available", "windows": "available", "linux": "available" },
-    "platformChannels": { "android": "available", "ios": "available", "web": "unsupported", "macos": "unsupported", "windows": "unsupported", "linux": "unsupported" },
-    "ffi": { "android": "available", "ios": "available", "web": "unsupported", "macos": "available", "windows": "available", "linux": "available" },
-    "platformViews": { "android": "available", "ios": "available", "web": "unsupported", "macos": "unsupported", "windows": "unsupported", "linux": "unsupported" }
+    "camera": {
+      "android": "available",
+      "ios": "available",
+      "web": "available",
+      "macos": "available",
+      "windows": "unsupported",
+      "linux": "unsupported"
+    },
+    "biometrics": {
+      "android": "available",
+      "ios": "available",
+      "web": "unsupported",
+      "macos": "available",
+      "windows": "available",
+      "linux": "unsupported"
+    },
+    "gps": {
+      "android": "available",
+      "ios": "available",
+      "web": "available",
+      "macos": "available",
+      "windows": "available",
+      "linux": "unsupported"
+    },
+    "accelerometer": {
+      "android": "available",
+      "ios": "available",
+      "web": "unsupported",
+      "macos": "unsupported",
+      "windows": "unsupported",
+      "linux": "unsupported"
+    },
+    "gyroscope": {
+      "android": "available",
+      "ios": "available",
+      "web": "unsupported",
+      "macos": "unsupported",
+      "windows": "unsupported",
+      "linux": "unsupported"
+    },
+    "magnetometer": {
+      "android": "available",
+      "ios": "available",
+      "web": "unsupported",
+      "macos": "unsupported",
+      "windows": "unsupported",
+      "linux": "unsupported"
+    },
+    "barometer": {
+      "android": "available",
+      "ios": "available",
+      "web": "unsupported",
+      "macos": "unsupported",
+      "windows": "unsupported",
+      "linux": "unsupported"
+    },
+    "connectivity": {
+      "android": "available",
+      "ios": "available",
+      "web": "available",
+      "macos": "available",
+      "windows": "available",
+      "linux": "available"
+    },
+    "ble": {
+      "android": "available",
+      "ios": "available",
+      "web": "unsupported",
+      "macos": "available",
+      "windows": "available",
+      "linux": "available"
+    },
+    "nfc": {
+      "android": "available",
+      "ios": "available",
+      "web": "unsupported",
+      "macos": "unsupported",
+      "windows": "unsupported",
+      "linux": "unsupported"
+    },
+    "audio": {
+      "android": "available",
+      "ios": "available",
+      "web": "available",
+      "macos": "available",
+      "windows": "available",
+      "linux": "available"
+    },
+    "haptics": {
+      "android": "available",
+      "ios": "available",
+      "web": "unsupported",
+      "macos": "unsupported",
+      "windows": "unsupported",
+      "linux": "unsupported"
+    },
+    "lightSensor": {
+      "android": "available",
+      "ios": "unsupported",
+      "web": "unsupported",
+      "macos": "unsupported",
+      "windows": "unsupported",
+      "linux": "unsupported"
+    },
+    "proximity": {
+      "android": "available",
+      "ios": "unsupported",
+      "web": "unsupported",
+      "macos": "unsupported",
+      "windows": "unsupported",
+      "linux": "unsupported"
+    },
+    "multiTouch": {
+      "android": "available",
+      "ios": "available",
+      "web": "available",
+      "macos": "available",
+      "windows": "available",
+      "linux": "available"
+    },
+    "battery": {
+      "android": "available",
+      "ios": "available",
+      "web": "available",
+      "macos": "available",
+      "windows": "available",
+      "linux": "available"
+    },
+    "storage": {
+      "android": "available",
+      "ios": "available",
+      "web": "available",
+      "macos": "available",
+      "windows": "available",
+      "linux": "available"
+    },
+    "inputPeripherals": {
+      "android": "available",
+      "ios": "available",
+      "web": "available",
+      "macos": "available",
+      "windows": "available",
+      "linux": "available"
+    },
+    "platformChannels": {
+      "android": "available",
+      "ios": "available",
+      "web": "available",
+      "macos": "available",
+      "windows": "available",
+      "linux": "available"
+    },
+    "ffi": {
+      "android": "available",
+      "ios": "available",
+      "web": "unsupported",
+      "macos": "available",
+      "windows": "available",
+      "linux": "available"
+    },
+    "platformViews": {
+      "android": "available",
+      "ios": "available",
+      "web": "available",
+      "macos": "available",
+      "windows": "unsupported",
+      "linux": "unsupported"
+    }
   }
 }

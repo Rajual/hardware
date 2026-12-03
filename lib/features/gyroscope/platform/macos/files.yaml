@@ -1,0 +1,19 @@
+# Inventario completo de archivos para gyroscope en macos
+feature: gyroscope
+platform: macos
+platform_files:
+  - lib/features/gyroscope/platform/macos/Entitlements.fragment
+  - lib/features/gyroscope/platform/macos/Info.plist.fragment
+shared_native_files:
+  []
+dart_files:
+  - lib/features/gyroscope/data/real_gyroscope_service.dart
+  - lib/features/gyroscope/domain/gyroscope_service.dart
+  - lib/features/gyroscope/gyroscope_feature.dart
+  - lib/features/gyroscope/presentation/bloc/gyroscope_bloc.dart
+  - lib/features/gyroscope/presentation/view/gyroscope_view.dart
+  - lib/features/gyroscope/theory/gyroscope_theory.dart
+runner_targets:
+  - macos/Runner/DebugProfile.entitlements
+  - macos/Runner/Info.plist
+  - macos/Runner/Release.entitlements

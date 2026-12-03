@@ -1,0 +1,27 @@
+# Inventario completo de archivos para platform_views en macos
+feature: platform_views
+platform: macos
+platform_files:
+  - lib/features/platform_views/platform/macos/Entitlements.fragment
+  - lib/features/platform_views/platform/macos/Info.plist.fragment
+  - lib/features/platform_views/platform/macos/MainFlutterWindow.fragment.swift
+  - lib/features/platform_views/platform/macos/NativeViewRegistrar.swift
+  - lib/features/platform_views/platform/macos/PlatformViewsProbe.swift
+shared_native_files:
+  - lib/features/platform_views/platform/native/native_view_platform_io.dart
+dart_files:
+  - lib/features/platform_views/platform_views_feature.dart
+  - lib/features/platform_views/presentation/bloc/platform_views_cubit.dart
+  - lib/features/platform_views/presentation/bloc/platform_views_state.dart
+  - lib/features/platform_views/presentation/native_view.dart
+  - lib/features/platform_views/presentation/native_view_platform.dart
+  - lib/features/platform_views/presentation/native_view_platform_stub.dart
+  - lib/features/platform_views/presentation/view/platform_views_view.dart
+  - lib/features/platform_views/theory/platform_views_theory.dart
+runner_targets:
+  - macos/Runner/DebugProfile.entitlements
+  - macos/Runner/Info.plist
+  - macos/Runner/MainFlutterWindow.swift
+  - macos/Runner/NativeViewRegistrar.swift
+  - macos/Runner/PlatformViewsProbe.swift
+  - macos/Runner/Release.entitlements

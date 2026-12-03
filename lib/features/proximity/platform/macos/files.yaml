@@ -1,0 +1,20 @@
+# Inventario completo de archivos para proximity en macos
+feature: proximity
+platform: macos
+platform_files:
+  - lib/features/proximity/platform/macos/Entitlements.fragment
+  - lib/features/proximity/platform/macos/Info.plist.fragment
+shared_native_files:
+  []
+dart_files:
+  - lib/features/proximity/data/real_proximity_service.dart
+  - lib/features/proximity/domain/proximity_sample.dart
+  - lib/features/proximity/domain/proximity_service.dart
+  - lib/features/proximity/presentation/bloc/proximity_bloc.dart
+  - lib/features/proximity/presentation/view/proximity_view.dart
+  - lib/features/proximity/proximity_feature.dart
+  - lib/features/proximity/theory/proximity_theory.dart
+runner_targets:
+  - macos/Runner/DebugProfile.entitlements
+  - macos/Runner/Info.plist
+  - macos/Runner/Release.entitlements

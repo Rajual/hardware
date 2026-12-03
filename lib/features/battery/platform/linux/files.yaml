@@ -1,0 +1,23 @@
+# Inventario completo de archivos para battery en linux
+feature: battery
+platform: linux
+platform_files:
+  - lib/features/battery/platform/linux/CMakeLists.fragment.cmake
+  - lib/features/battery/platform/linux/battery_probe_linux.cc
+  - lib/features/battery/platform/linux/battery_probe_linux.h
+  - lib/features/battery/platform/linux/system_dependencies.yaml
+shared_native_files:
+  []
+dart_files:
+  - lib/features/battery/battery_feature.dart
+  - lib/features/battery/data/real_battery_service.dart
+  - lib/features/battery/domain/battery_rules.dart
+  - lib/features/battery/domain/battery_service.dart
+  - lib/features/battery/presentation/bloc/battery_bloc.dart
+  - lib/features/battery/presentation/bloc/battery_event.dart
+  - lib/features/battery/presentation/bloc/battery_state.dart
+  - lib/features/battery/presentation/view/battery_view.dart
+  - lib/features/battery/theory/battery_theory.dart
+runner_targets:
+  - linux/runner/CMakeLists.txt
+  - linux/runner/hardware_probes.cc

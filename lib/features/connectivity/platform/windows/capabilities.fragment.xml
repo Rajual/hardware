@@ -1,0 +1,4 @@
+<!-- [FEATURE: connectivity] Capacidades requeridas en Windows. -->
+<Capabilities>
+  <DeviceCapability Name="internetClient" />
+</Capabilities>

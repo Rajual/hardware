@@ -57,9 +57,9 @@ dependencies:
 | Bindings Direct JNI | [`data/android_build_jni_bindings.g.dart`](data/android_build_jni_bindings.g.dart) |
 | Lector cronometrado JNI | [`data/jni_device_info_reader.dart`](data/jni_device_info_reader.dart) |
 | Esquema Pigeon | [`platform/native/device_info.dart`](platform/native/device_info.dart) |
-| Nativo Android (Kotlin) | [`platform/native/android/DeviceInfoRegistrar.kt`](platform/native/android/DeviceInfoRegistrar.kt) |
-| Nativo iOS (Swift) | [`platform/native/ios/DeviceInfoRegistrar.swift`](platform/native/ios/DeviceInfoRegistrar.swift) |
-| Reglas R8/ProGuard | [`platform/native/android/proguard-rules.pro`](platform/native/android/proguard-rules.pro) |
+| Nativo Android (Kotlin) | [`platform/android/DeviceInfoRegistrar.kt`](platform/android/DeviceInfoRegistrar.kt) |
+| Nativo iOS (Swift) | [`platform/ios/DeviceInfoRegistrar.swift`](platform/ios/DeviceInfoRegistrar.swift) |
+| Reglas R8/ProGuard | [`platform/android/proguard-rules.pro`](platform/android/proguard-rules.pro) |
 | Estado (Cubit) | [`presentation/bloc/platform_channels_cubit.dart`](presentation/bloc/platform_channels_cubit.dart) |
 | Vista e interactividad | [`presentation/view/platform_channels_view.dart`](presentation/view/platform_channels_view.dart) |
 | Teoría in-app | [`theory/platform_channels_theory.dart`](theory/platform_channels_theory.dart) |
@@ -70,5 +70,5 @@ dependencies:
 
 1. Copia la carpeta `lib/features/platform_channels/` a tu proyecto junto con el núcleo compartido `lib/core/` (o los contratos equivalentes de `FeatureManifest`, `HardwareFailure` y `PermissionGateway`).
 2. Agrega las dependencias de [`platform/pubspec_dependencies.yaml`](platform/pubspec_dependencies.yaml) a tu `pubspec.yaml`.
-3. Integra los fragmentos nativos de [`platform/android/AndroidManifest.fragment.xml`](platform/android/AndroidManifest.fragment.xml) y [`platform/ios/Info.plist.fragment`](platform/ios/Info.plist.fragment) (y los registradores en `platform/native/` si existen).
+3. Integra los fragmentos nativos de [`platform/android/AndroidManifest.fragment.xml`](platform/android/AndroidManifest.fragment.xml) y [`platform/ios/Info.plist.fragment`](platform/ios/Info.plist.fragment) (y los registradores en `platform/<plataforma>/` si existen).
 4. Registra el manifiesto en tu catálogo de features (`lib/app/features_catalog.dart`).

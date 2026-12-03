@@ -1,0 +1,6 @@
+// [FEATURE: ffi] android/app/build.gradle.kts (dentro de android { ... })
+externalNativeBuild {
+    cmake {
+        path = file("../../lib/features/ffi/platform/native/CMakeLists.txt")
+    }
+}

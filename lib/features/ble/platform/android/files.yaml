@@ -1,0 +1,20 @@
+# Inventario completo de archivos para ble en android
+feature: ble
+platform: android
+platform_files:
+  - lib/features/ble/platform/android/AndroidManifest.fragment.xml
+  - lib/features/ble/platform/android/BleProbe.kt
+shared_native_files:
+  []
+dart_files:
+  - lib/features/ble/ble_feature.dart
+  - lib/features/ble/data/real_ble_service.dart
+  - lib/features/ble/domain/ble_service.dart
+  - lib/features/ble/presentation/bloc/ble_bloc.dart
+  - lib/features/ble/presentation/bloc/ble_event.dart
+  - lib/features/ble/presentation/bloc/ble_state.dart
+  - lib/features/ble/presentation/view/ble_view.dart
+  - lib/features/ble/theory/ble_theory.dart
+runner_targets:
+  - android/app/src/main/AndroidManifest.xml
+  - android/app/src/main/kotlin/com/example/hardware/probes/BleProbe.kt

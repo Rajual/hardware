@@ -1,0 +1,7 @@
+{
+  "feature": "audio",
+  "webApis": [
+    "microphone",
+    "mediaDevices"
+  ]
+}

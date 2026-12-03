@@ -1,0 +1,11 @@
+# Inventario completo de archivos para _template en web
+feature: _template
+platform: web
+platform_files:
+  - lib/features/_template/platform/web/permissions.fragment.json
+shared_native_files:
+  []
+dart_files:
+  - lib/features/_template/template_feature.dart
+runner_targets:
+  []

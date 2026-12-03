@@ -1,0 +1,4 @@
+# [FEATURE: ffi] Dependencias de sistema en Linux.
+system_dependencies:
+  - gcc
+  - cmake
