@@ -40,8 +40,8 @@ abstract final class BiometricStrings {
   };
 }
 
-/// Vista de la demo de biometría (Req. 3.3, 3.5, 3.6, 3.8, 3.9, 3.10,
-/// Stitch Feature 14: Bóveda TEE / Keystore).
+/// Vista de la demo de biometría (,
+///.
 class BiometricView extends StatelessWidget {
   const BiometricView({this.onOpenTheory, super.key});
 
@@ -77,26 +77,6 @@ class BiometricView extends StatelessWidget {
                 message: BiometricStrings.secureEnclave,
               ),
               const SizedBox(height: 16),
-              DsMissionChecklistCard(
-                title: 'Reto Bóveda Biométrica',
-                missions: [
-                  DsMissionItem(
-                    title: '1. Sondear capacidades del enclave',
-                    subtitle: 'Consulta si el hardware soporta biometría fuerte.',
-                    done: probed,
-                  ),
-                  DsMissionItem(
-                    title: '2. Invocar prompt del sistema operativo',
-                    subtitle: 'Inicia una solicitud de huella, rostro o PIN.',
-                    done: attempted || state is BiometricAuthenticating,
-                  ),
-                  DsMissionItem(
-                    title: '3. Desbloquear bóveda con éxito',
-                    subtitle: 'Recibe el token booleano positivo del enclave.',
-                    done: unlocked,
-                  ),
-                ],
-              ),
             ],
           );
         },

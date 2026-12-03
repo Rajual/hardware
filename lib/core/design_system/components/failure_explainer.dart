@@ -6,7 +6,7 @@ import 'package:hardware/core/foundation/secure_logger.dart';
 import 'package:hardware/core/sensor/failure_rules.dart';
 import 'package:hardware/core/sensor/learning_texts.dart';
 
-/// Explica un fallo de hardware en lenguaje claro (Req. 7.1, 7.4–7.8, Stitch ORG-06)
+/// Explica un fallo de hardware en lenguaje claro
 /// con contenedor carmesí mecanizado, barra lateral de 4px y terminal oscuro
 /// desplegable para el detalle técnico enmascarado por [SecureLogger.mask].
 class FailureExplainer extends StatelessWidget {

@@ -16,7 +16,7 @@ const List<Color> kNativeViewColors = [
 
 const int kNativeViewTextMax = 100;
 
-/// Cubit de la demo de Platform Views (Req. 11.9-11.11).
+/// Cubit de la demo de Platform Views.
 class PlatformViewsCubit extends Cubit<PlatformViewsState> {
   PlatformViewsCubit()
     : super(

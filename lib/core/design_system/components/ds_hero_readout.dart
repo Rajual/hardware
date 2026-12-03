@@ -5,7 +5,7 @@ import 'package:hardware/core/design_system/theme/ds_colors.dart';
 import 'package:hardware/core/design_system/theme/ds_spacing.dart';
 import 'package:hardware/core/design_system/theme/ds_typography.dart';
 
-/// Molécula M4: Indicador maestro central de instrumentación (Stitch MOL·04)
+/// Indicador maestro central de instrumentación
 /// con cifra tabular protagonista, unidad y badge de estado.
 class DsHeroReadout extends StatelessWidget {
   const DsHeroReadout({

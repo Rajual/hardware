@@ -35,17 +35,13 @@ void _check(int maxPerSecond, List<int> deltasMicros) {
 }
 
 void main() {
-  // Feature: interactive-hardware-demos, Property 14: El limitador acota las emisiones por segundo
-  // Validates: Requirements 5.4, 8.6, 9.9, 9.10, 14.6
   Glados(any.list(any.intInRange(0, 300000)), _cfg).test(
-    'Property 14: máximo 1 emisión por ventana de 1 s',
+    'máximo 1 emisión por ventana de 1 s',
     (deltas) => _check(1, deltas),
   );
 
-  // Feature: interactive-hardware-demos, Property 14: El limitador acota las emisiones por segundo
-  // Validates: Requirements 8.6, 8.7, 9.9, 9.10, 14.6
   Glados(any.list(any.intInRange(0, 40000)), _cfg).test(
-    'Property 14: máximo 15 emisiones por ventana de 1 s',
+    'máximo 15 emisiones por ventana de 1 s',
     (deltas) => _check(15, deltas),
   );
 }

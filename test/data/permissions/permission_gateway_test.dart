@@ -29,10 +29,8 @@ extension _Gens on Any {
 }
 
 void main() {
-  // Feature: native-hardware-showcase-app, Property 21: El mapeo de estados de permiso es total e inyectivo
-  // Validates: Requirements 12.1, 16.2
   Glados2(g.any.pluginStatus, g.any.pluginStatus, _cfg).test(
-    'Property 21: el mapeo está definido y estados de dominio distintos '
+    'el mapeo está definido y estados de dominio distintos '
     'tienen etiquetas distintas',
     (a, b) {
       final stateA = mapPermissionStatus(a);
@@ -52,13 +50,11 @@ void main() {
     },
   );
 
-  // Feature: native-hardware-showcase-app, Property 23: Web y escritorio devuelven "no requerido" para permisos no gestionados
-  // Validates: Requirements 12.15
   Glados2(
     g.any.appPermission,
     g.any.desktopPlatform,
     _cfg,
-  ).test('Property 23: Web y escritorio devuelven notRequired', (
+  ).test('Web y escritorio devuelven notRequired', (
     permission,
     desktop,
   ) async {

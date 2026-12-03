@@ -8,11 +8,9 @@ bool _leaks(String output, String raw) =>
     output.toLowerCase().contains(raw.toLowerCase());
 
 void main() {
-  // Feature: native-hardware-showcase-app, Property 26: El registro seguro no filtra datos sensibles
-  // Validates: Requirements 8.17, 14.1, 16.6
   Glados3(any.letterOrDigits, any.letterOrDigits, any.letterOrDigits, _cfg)
       .test(
-    'Property 26: mask elimina el valor sensible (id/SSID/NFC) del mensaje',
+    'mask elimina el valor sensible (id/SSID/NFC) del mensaje',
     (prefix, body, suffix) {
       final raw = 'v$body'; // no vacío
       final message = '$prefix $raw $suffix|${raw.toUpperCase()}';
@@ -23,15 +21,13 @@ void main() {
     },
   );
 
-  // Feature: native-hardware-showcase-app, Property 26: El registro seguro no filtra datos sensibles
-  // Validates: Requirements 8.17, 14.1, 16.6
   Glados3(
     any.doubleInRange(-180, 180),
     any.doubleInRange(-180, 180),
     any.intInRange(0, 256),
     _cfg,
   ).test(
-    'Property 26: mask elimina coordenadas e IP incrustadas en el mensaje',
+    'mask elimina coordenadas e IP incrustadas en el mensaje',
     (lat, lon, octet) {
       final coords = '$lat,$lon';
       final ip = '192.168.$octet.${octet ~/ 2}';
@@ -47,10 +43,8 @@ void main() {
     },
   );
 
-  // Feature: native-hardware-showcase-app, Property 26: El registro seguro no filtra datos sensibles
-  // Validates: Requirements 8.17, 14.1, 16.6
   Glados2(any.letterOrDigits, any.letterOrDigits, _cfg).test(
-    'Property 26: valores solapados o repetidos tampoco se filtran',
+    'valores solapados o repetidos tampoco se filtran',
     (a, b) {
       final v1 = 'x$a$b';
       final v2 = 'x$a'; // prefijo de v1

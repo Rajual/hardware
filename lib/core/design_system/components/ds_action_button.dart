@@ -3,10 +3,10 @@ import 'package:hardware/core/design_system/theme/app_theme.dart';
 import 'package:hardware/core/design_system/theme/ds_colors.dart';
 import 'package:hardware/core/design_system/theme/ds_spacing.dart';
 
-/// 5 variantes visuales del botón táctil [DsActionButton] (Stitch ATOM·05).
+/// 5 variantes visuales del botón táctil [DsActionButton].
 enum DsButtonVariant { primary, secondary, tonal, destructive, ghost }
 
-/// Átomo A5: Botón accesible con altura mínima 48 dp, radio de 14 dp,
+/// Botón accesible con altura mínima 48 dp, radio de 14 dp,
 /// tipografía ≥ 18 sp y 5 variantes "Instrumental Nativo".
 class DsActionButton extends StatelessWidget {
   const DsActionButton({

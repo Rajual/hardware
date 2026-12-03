@@ -11,14 +11,10 @@ import 'package:hardware/features/home/domain/layout.dart';
 
 import 'bloc/home_bloc.dart';
 import 'home_strings.dart';
-import 'widgets/catalog_layout.dart';
 import 'widgets/device_summary_header.dart';
 import 'widgets/hardware_card.dart';
 
-/// Menú principal con las 21 tarjetas, Hero Panel diagnóstico, búsqueda
-/// instantánea y filtros por categoría (Req. 1.1–1.9, 15.10, 17.10).
-///
-/// Requiere un [HomeBloc] provisto por un ancestro.
+/// Menú principal minimalista y mobile-first.
 class HomePage extends StatefulWidget {
   const HomePage({
     required this.contrast,
@@ -89,213 +85,213 @@ class _HomePageState extends State<HomePage> {
   void _clearFilters() {
     _searchController.clear();
     setState(() {
-      _query = '';
       _selectedCategory = HomeCategory.all;
+      _query = '';
     });
-  }
-
-  int _countForCategory(List<HardwareCardModel> cards, HomeCategory cat) {
-    if (cat == HomeCategory.all) return cards.length;
-    return cards.where((c) => componentCategory(c.id) == cat).length;
   }
 
   @override
   Widget build(BuildContext context) {
-    final ds = DsSemanticColors.of(context);
     final scheme = Theme.of(context).colorScheme;
+    final ds = DsSemanticColors.of(context);
+    final hc = ds.highContrast;
 
-    return BlocBuilder<HomeBloc, HomeState>(
-      builder: (context, state) {
-        final availableCount = state.cards
-            .where((c) => canOpenDemo(c.availability))
-            .length;
-        final filteredCards = state.cards.where(_matchesFilter).toList();
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text(HomeStrings.title),
+        actions: [
+          IconButton(
+            key: const Key('theory_button'),
+            tooltip: HomeStrings.theory,
+            icon: const Icon(Icons.menu_book_outlined),
+            onPressed: widget.onOpenTheory,
+          ),
+          IconButton(
+            key: const Key('delete_data_button'),
+            tooltip: HomeStrings.deleteData,
+            icon: const Icon(Icons.shield_outlined),
+            onPressed: widget.onOpenPermissions,
+          ),
+          ValueListenableBuilder<bool>(
+            valueListenable: widget.contrast,
+            builder: (context, enabled, _) => IconButton(
+              key: const Key('high_contrast_switch'),
+              tooltip: ThemeStrings.highContrastLabel,
+              icon: Icon(enabled ? Icons.contrast : Icons.contrast_outlined),
+              onPressed: () => widget.contrast.setEnabled(!enabled),
+            ),
+          ),
+          IconButton(
+            key: const Key('refresh_hardware_button'),
+            tooltip: HomeStrings.refreshHardware,
+            icon: const Icon(Icons.refresh),
+            onPressed: () =>
+                context.read<HomeBloc>().add(const HomeRefreshRequested()),
+          ),
+          const SizedBox(width: 4),
+        ],
+      ),
+      body: BlocBuilder<HomeBloc, HomeState>(
+        builder: (context, state) {
+          final availableCount = state.cards
+              .where((c) => c.availability == Availability.available)
+              .length;
+          final filtered = state.cards.where(_matchesFilter).toList();
+          final hasActiveFilter =
+              _selectedCategory != HomeCategory.all ||
+              _query.trim().isNotEmpty;
 
-        return DsCatalogTemplate(
-          title: HomeStrings.title,
-          loading: state.loading,
-          loadingSemanticsLabel: HomeStrings.loading,
-          wideBuilder: (w) => layoutFor(w) == LayoutKind.wide,
-          header: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              DsDeviceSummaryHeader(
-                eyebrow: 'LABORATORIO DE SENSORES NATIVOS',
-                subtitle:
-                    'Instrumentación de hardware, telemetría y diagnósticos en tiempo real.',
-                summaryText: HomeStrings.hardwareSummary(
-                  availableCount,
-                  state.cards.length,
-                ),
-                summaryKey: const Key('hardware_summary_label'),
-                availableCount: availableCount,
-                totalCount: state.cards.length,
-                notice: !supportsKeyboardNavigation(
-                  isWeb: kIsWeb,
-                  platform: defaultTargetPlatform,
-                )
-                    ? Semantics(
-                        liveRegion: true,
-                        child: const Row(
-                          children: [
-                            Icon(Icons.keyboard_hide, size: 18),
-                            SizedBox(width: DsSpacing.sm),
-                            Expanded(
-                              child: Text(
-                                HomeStrings.keyboardUnavailable,
-                                key: Key('keyboard_unavailable_notice'),
-                                style: TextStyle(fontSize: kMinFontSize - 1),
-                              ),
-                            ),
-                          ],
-                        ),
-                      )
-                    : null,
-                controls: Card(
-                  margin: EdgeInsets.zero,
-                  child: ValueListenableBuilder<bool>(
-                    valueListenable: widget.contrast,
-                    builder: (context, enabled, _) => FocusRing(
-                      borderRadius: DsRadius.lg,
-                      child: Semantics(
-                        hint: ThemeStrings.highContrastHint,
-                        child: SwitchListTile(
-                          key: const Key('high_contrast_switch'),
-                          dense: true,
-                          title: const Text(ThemeStrings.highContrastLabel),
-                          value: enabled,
-                          onChanged: (v) => widget.contrast.setEnabled(v),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                actions: [
-                  DsActionButton(
-                    key: const Key('theory_button'),
-                    label: HomeStrings.theory,
-                    icon: Icons.menu_book,
-                    onPressed: widget.onOpenTheory,
-                  ),
-                  DsActionButton(
-                    key: const Key('delete_data_button'),
-                    label: HomeStrings.deleteData,
-                    icon: Icons.shield_outlined,
-                    variant: DsButtonVariant.secondary,
-                    onPressed: widget.onOpenPermissions,
-                  ),
-                  DsActionButton(
-                    key: const Key('refresh_hardware_button'),
-                    label: HomeStrings.refreshHardware,
-                    icon: Icons.refresh,
-                    variant: DsButtonVariant.secondary,
-                    onPressed: () => context.read<HomeBloc>().add(
-                      const HomeRefreshRequested(),
-                    ),
-                  ),
+          return LayoutBuilder(
+            builder: (context, constraints) => ListView(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+              children: [
+                if (state.loading) ...[
+                  const LinearProgressIndicator(),
+                  const SizedBox(height: DsSpacing.sm),
                 ],
-              ),
-              TextField(
-                key: const Key('home_search_field'),
-                controller: _searchController,
-                onChanged: (v) => setState(() => _query = v),
-                style: const TextStyle(fontSize: kMinFontSize),
-                decoration: InputDecoration(
-                  hintText: HomeStrings.searchHint,
-                  prefixIcon: const Icon(Icons.search_rounded),
-                  suffixIcon: _query.isNotEmpty
-                      ? IconButton(
-                          key: const Key('home_search_clear'),
-                          tooltip: HomeStrings.clearFilters,
-                          icon: const Icon(Icons.close_rounded),
-                          onPressed: () {
-                            _searchController.clear();
-                            setState(() => _query = '');
-                          },
+                DsDeviceSummaryHeader(
+                  eyebrow: '',
+                  subtitle: '',
+                  summaryText: HomeStrings.hardwareSummary(
+                    availableCount,
+                    state.cards.length,
+                  ),
+                  summaryKey: const Key('hardware_summary_label'),
+                  availableCount: availableCount,
+                  totalCount: state.cards.length,
+                  notice: !supportsKeyboardNavigation(
+                    isWeb: kIsWeb,
+                    platform: defaultTargetPlatform,
+                  )
+                      ? Semantics(
+                          liveRegion: true,
+                          child: const Row(
+                            children: [
+                              Icon(Icons.keyboard_hide, size: 16),
+                              SizedBox(width: DsSpacing.xs),
+                              Expanded(
+                                child: Text(
+                                  HomeStrings.keyboardUnavailable,
+                                  key: Key('keyboard_unavailable_notice'),
+                                  style: TextStyle(fontSize: 13),
+                                ),
+                              ),
+                            ],
+                          ),
                         )
                       : null,
-                  filled: true,
-                  fillColor: ds.highContrast ? ds.neutralBg : Colors.white,
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: DsSpacing.md,
-                    vertical: DsSpacing.sm + 4,
-                  ),
-                  border: OutlineInputBorder(
-                    borderRadius: DsRadius.mdAll,
-                    borderSide: BorderSide(color: ds.subtleBorder),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: DsRadius.mdAll,
-                    borderSide: BorderSide(color: ds.subtleBorder),
+                  actions: const [],
+                ),
+                TextField(
+                  key: const Key('home_search_field'),
+                  controller: _searchController,
+                  onChanged: (v) => setState(() => _query = v),
+                  style: const TextStyle(fontSize: 16),
+                  decoration: InputDecoration(
+                    hintText: HomeStrings.searchHint,
+                    prefixIcon: const Icon(Icons.search, size: 20),
+                    suffixIcon: _query.isNotEmpty
+                        ? IconButton(
+                            key: const Key('home_search_clear'),
+                            tooltip: HomeStrings.clearFilters,
+                            onPressed: () {
+                              _searchController.clear();
+                              setState(() => _query = '');
+                            },
+                            icon: const Icon(Icons.close, size: 18),
+                          )
+                        : null,
+                    filled: true,
+                    fillColor: hc ? scheme.surfaceContainerHighest : Colors.white,
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 12,
+                    ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(999),
+                      borderSide: BorderSide(
+                        color: hc ? ds.subtleBorder : const Color(0xFFE5E7EB),
+                      ),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(999),
+                      borderSide: BorderSide(
+                        color: hc ? ds.subtleBorder : const Color(0xFFE5E7EB),
+                      ),
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(height: DsSpacing.sm + 2),
-              Wrap(
-                spacing: DsSpacing.sm,
-                runSpacing: DsSpacing.xs,
-                children: [
-                  for (final cat in HomeCategory.values)
-                    ChoiceChip(
-                      key: ValueKey('home_category_${cat.name}'),
-                      label: Text(
-                        '${cat.label} (${_countForCategory(state.cards, cat)})',
-                        style: TextStyle(
-                          fontSize: kMinFontSize - 2,
-                          fontWeight: _selectedCategory == cat
-                              ? FontWeight.w700
-                              : FontWeight.w500,
-                          color: _selectedCategory == cat
-                              ? scheme.onPrimary
-                              : scheme.onSurface,
+                const SizedBox(height: DsSpacing.sm + 2),
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      for (final cat in HomeCategory.values) ...[
+                        Padding(
+                          padding: const EdgeInsets.only(right: 8),
+                          child: ChoiceChip(
+                            key: Key('home_category_${cat.name}'),
+                            label: Text(cat.label),
+                            selected: _selectedCategory == cat,
+                            showCheckmark: false,
+                            shape: const StadiumBorder(),
+                            onSelected: (_) =>
+                                setState(() => _selectedCategory = cat),
+                          ),
                         ),
-                      ),
-                      selected: _selectedCategory == cat,
-                      selectedColor: scheme.primary,
-                      backgroundColor: ds.highContrast
-                          ? ds.neutralBg
-                          : const Color(0xFFF1F5F9),
-                      side: BorderSide(
-                        color: _selectedCategory == cat
-                            ? scheme.primary
-                            : ds.subtleBorder,
-                      ),
-                      shape: const StadiumBorder(),
-                      showCheckmark: false,
-                      onSelected: (_) =>
-                          setState(() => _selectedCategory = cat),
-                    ),
-                ],
-              ),
-              if (filteredCards.isEmpty) ...[
-                const SizedBox(height: DsSpacing.md),
-                DsSectionCard(
-                  eyebrow: 'BÚSQUEDA SIN COINCIDENCIAS',
-                  title: HomeStrings.emptySearchTitle,
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: DsActionButton(
-                      key: const Key('home_clear_filters_button'),
-                      label: HomeStrings.clearFilters,
-                      icon: Icons.filter_alt_off_outlined,
-                      variant: DsButtonVariant.secondary,
-                      onPressed: _clearFilters,
-                    ),
+                      ],
+                    ],
                   ),
                 ),
+                const SizedBox(height: DsSpacing.md),
+                if (filtered.isEmpty)
+                  DsEmptyState(
+                    icon: Icons.search_off,
+                    message: HomeStrings.emptySearchTitle,
+                    action: hasActiveFilter
+                        ? DsActionButton(
+                            key: const Key('home_clear_filters_button'),
+                            label: HomeStrings.clearFilters,
+                            icon: Icons.filter_alt_off,
+                            variant: DsButtonVariant.secondary,
+                            onPressed: _clearFilters,
+                          )
+                        : null,
+                  )
+                else if (layoutFor(constraints.maxWidth) == LayoutKind.compact)
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (var i = 0; i < filtered.length; i++) ...[
+                        HardwareCard(
+                          model: filtered[i],
+                          onTap: () => _open(context, filtered[i]),
+                        ),
+                        if (i < filtered.length - 1)
+                          const SizedBox(height: DsSpacing.sm + 2),
+                      ],
+                    ],
+                  )
+                else
+                  Wrap(
+                    spacing: DsSpacing.md,
+                    runSpacing: DsSpacing.md,
+                    children: [
+                      for (final card in filtered)
+                        SizedBox(
+                          width: 340,
+                          child: HardwareCard(
+                            model: card,
+                            onTap: () => _open(context, card),
+                          ),
+                        ),
+                    ],
+                  ),
               ],
-            ],
-          ),
-          itemCount: filteredCards.length,
-          itemBuilder: (context, index) {
-            final card = filteredCards[index];
-            return HardwareCard(
-              model: card,
-              onTap: () => unawaited(_open(context, card)),
-            );
-          },
-        );
-      },
+            ),
+          );
+        },
+      ),
     );
   }
 }

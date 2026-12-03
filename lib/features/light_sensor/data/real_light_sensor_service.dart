@@ -7,9 +7,9 @@ import '../domain/light_sensor_service.dart';
 typedef LightEventStreamFactory = Stream<dynamic> Function();
 
 /// Sensor de luz real vía EventChannel `hardware/light` (solo Android,
-/// Req. 7.6). Sin implementación nativa disponible, devuelve un
+///). Sin implementación nativa disponible, devuelve un
 /// [UnsupportedFailure] tipado; nunca cambia a una implementación simulada
-/// (Req. 7.7).
+///.
 class RealLightSensorService implements LightSensorService {
   RealLightSensorService({LightEventStreamFactory? streamFactory})
     : _factory = streamFactory ?? _defaultFactory;

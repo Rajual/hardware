@@ -5,7 +5,7 @@ import 'package:vibration/vibration.dart';
 
 import '../domain/haptics_service.dart';
 
-/// Háptica real con `HapticFeedback` y el paquete `vibration` (Req. 9.7-9.9).
+/// Háptica real con `HapticFeedback` y el paquete `vibration`.
 class RealHapticsService implements HapticsService {
   @override
   Future<Result<bool>> hasVibrator() => guard(() async {

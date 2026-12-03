@@ -7,7 +7,7 @@ import 'package:hardware/core/foundation/component_id.dart';
 String _normalize(String text) => text.replaceAll(RegExp(r'\s+'), ' ').trim();
 
 void main() {
-  group('Fragmentos de código reales (Req. 6.5, 6.6)', () {
+  group('Fragmentos de código reales', () {
     test('hay al menos un fragmento', () {
       expect(catalogCodeInsights, isNotEmpty);
     });
@@ -49,7 +49,7 @@ void main() {
     });
   });
 
-  group('Temas teóricos de las demos interactivas (Req. 6.7)', () {
+  group('Temas teóricos de las demos interactivas', () {
     const demos = [
       ComponentId.accelerometer,
       ComponentId.gps,

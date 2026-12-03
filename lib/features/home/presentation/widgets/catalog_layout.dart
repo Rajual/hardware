@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hardware/core/design_system/theme/ds_spacing.dart';
 
-/// Template T1: Pantalla de catálogo con encabezado superior, indicador de
+/// Pantalla de catálogo con encabezado superior, indicador de
 /// carga opcional y grilla responsiva (1 columna en compacto, 2..6 en amplio).
 class DsCatalogTemplate extends StatelessWidget {
   const DsCatalogTemplate({

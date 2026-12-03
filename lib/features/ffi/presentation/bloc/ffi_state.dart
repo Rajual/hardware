@@ -18,7 +18,7 @@ class FfiState extends Equatable {
   /// evitar bloquear el hilo de interfaz (buena práctica de Direct Native Interop).
   final bool useIsolate;
 
-  /// Verdadero cuando no hubo medición nativa que comparar (Req. 11.8).
+  /// Verdadero cuando no hubo medición nativa que comparar.
   bool get onlyDart => result?.onlyDart ?? false;
 
   @override

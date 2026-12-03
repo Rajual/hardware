@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:hardware/core/design_system/theme/app_theme.dart';
 
 /// Dibuja un anillo visible alrededor de [child] mientras algún descendiente
-/// tiene el foco del teclado (Req. 18.9). El color por defecto es `onSurface`,
+/// tiene el foco del teclado. El color por defecto es `onSurface`,
 /// con contraste ≥ 3:1 frente a las superficies del tema.
 class FocusRing extends StatefulWidget {
   const FocusRing({

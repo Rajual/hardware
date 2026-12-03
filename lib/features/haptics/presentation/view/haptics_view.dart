@@ -19,7 +19,7 @@ abstract final class HapticsViewStrings {
   static const String emptyLog = 'Sin eventos todavía';
 }
 
-/// Vista de la demo de háptica (Req. 9.7-9.11, Stitch Feature 15:
+/// Vista de la demo de háptica (
 /// Secuenciador LRA/ERM + Mini-Juego Adivina el Impulso Háptico).
 class HapticsView extends StatefulWidget {
   const HapticsView({this.onOpenTheory, this.onBack, super.key});

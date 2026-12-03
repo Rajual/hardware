@@ -7,10 +7,8 @@ import 'package:hardware/core/platform/demo_lifecycle.dart';
 final _cfg = ExploreConfig(numRuns: 100);
 
 void main() {
-  // Feature: native-hardware-showcase-app, Property 24: Pausa y reanudación restauran las suscripciones activas
-  // Validates: Requirements 13.2, 13.3
   Glados(any.list(any.bool), _cfg).test(
-    'Property 24: pausar y reanudar deja activas exactamente las que lo '
+    'pausar y reanudar deja activas exactamente las que lo '
     'estaban y las inactivas siguen inactivas',
     (initial) async {
       final coordinator = LifecycleCoordinator(attach: false);
@@ -40,10 +38,8 @@ void main() {
     },
   );
 
-  // Feature: native-hardware-showcase-app, Property 24: Pausa y reanudación restauran las suscripciones activas
-  // Validates: Requirements 13.2, 13.3
   Glados(any.list(any.bool), _cfg).test(
-    'Property 24: el ciclo vía handleStateChange (paused/resumed) también '
+    'el ciclo vía handleStateChange (paused/resumed) también '
     'restaura el estado previo',
     (initial) async {
       final coordinator = LifecycleCoordinator(attach: false);

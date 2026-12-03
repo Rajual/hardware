@@ -12,8 +12,8 @@ import 'camera_state.dart';
 export 'camera_event.dart';
 export 'camera_state.dart';
 
-/// Orquesta la demo de cámara (Req. 6.1–6.12). Al cerrarse detiene la
-/// grabación en curso y libera el controlador (Req. 6.12).
+/// Orquesta la demo de cámara. Al cerrarse detiene la
+/// grabación en curso y libera el controlador.
 class CameraBloc extends Bloc<CameraEvent, CameraState> {
   CameraBloc({
     required CameraService service,

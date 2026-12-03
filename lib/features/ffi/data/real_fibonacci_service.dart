@@ -12,16 +12,16 @@ import 'fibonacci_native.dart';
 /// Función top-level ejecutada dentro de `Isolate.run`.
 ///
 /// No captura ningún `DynamicLibrary` ni closure del hilo principal: el
-/// Isolate trabajador abre `libfibonacci` localmente mediante `loadNativeFib()`,
+/// Isolate trabajador abre `libfibonacci` localmente mediante `loadNativeFib`,
 /// evitando `Illegal argument in isolate message: (object is a DynamicLibrary)`.
 Result<FibonacciResult> _computeTimedInWorker(int n) =>
     RealFibonacciService().computeTimedSync(n);
 
-/// Fibonacci vía `dart:ffi` con comparación contra Dart (Req. 11.6, 2.6).
+/// Fibonacci vía `dart:ffi` con comparación contra Dart.
 ///
 /// Si la biblioteca nativa no se puede cargar (o en Web), el resultado de
 /// Dart sigue siendo real: solo se indica que no hubo medición nativa que
-/// comparar (Req. 11.8).
+/// comparar.
 class RealFibonacciService implements FibonacciService {
   RealFibonacciService({int Function(int)? nativeFib})
     : _hasCustomNative = nativeFib != null,

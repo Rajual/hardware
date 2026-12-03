@@ -8,7 +8,7 @@ import '../domain/gyroscope_service.dart';
 typedef GyroEventStreamFactory =
     Stream<GyroscopeEvent> Function(Duration samplingPeriod);
 
-/// Giroscopio real con `sensors_plus` (Req. 7.1, 7.8).
+/// Giroscopio real con `sensors_plus`.
 ///
 /// Sin el sensor o el plugin disponible, devuelve un [UnsupportedFailure]
 /// tipado; nunca cambia a una implementación simulada.

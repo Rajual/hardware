@@ -4,7 +4,7 @@ import 'package:hardware/core/design_system/theme/ds_colors.dart';
 import 'package:hardware/core/design_system/theme/ds_spacing.dart';
 import 'package:hardware/core/design_system/theme/ds_typography.dart';
 
-/// Molécula M3: Fila de especificación técnica clave-valor (Stitch MOL·03)
+/// Fila de especificación técnica clave-valor
 /// con divisor hairline inferior y cifras tabulares.
 class DsKeyValueRow extends StatelessWidget {
   const DsKeyValueRow({

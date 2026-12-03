@@ -4,9 +4,7 @@ import 'package:hardware/core/design_system/components/ds_section_header.dart';
 import 'package:hardware/core/design_system/theme/ds_colors.dart';
 import 'package:hardware/core/design_system/theme/ds_spacing.dart';
 
-/// Organismo O1: Tarjeta estándar "Instrumental Nativo" (Stitch ORG-01)
-/// con superficie `#FFFFFF`, borde hairline `#E2E8F0` de 1px, radio 14px,
-/// divisor hairline de cabecera, cuerpo y pie opcional.
+/// Tarjeta contenedora minimalista con cabecera, divisor opcional y pie.
 class DsSectionCard extends StatelessWidget {
   const DsSectionCard({
     required this.child,
@@ -34,9 +32,18 @@ class DsSectionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ds = DsSemanticColors.of(context);
+    final scheme = Theme.of(context).colorScheme;
     final hasHeader = eyebrow != null || title != null;
     return Card(
       margin: margin,
+      elevation: 0,
+      color: ds.highContrast ? scheme.surfaceContainerHighest : Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: BorderSide(
+          color: ds.highContrast ? ds.subtleBorder : const Color(0xFFE5E7EB),
+        ),
+      ),
       child: Padding(
         padding: padding,
         child: Column(

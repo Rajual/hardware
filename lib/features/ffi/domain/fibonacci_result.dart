@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-/// Resultado de la demo FFI con tiempos en microsegundos (Req. 11.6, 11.8).
+/// Resultado de la demo FFI con tiempos en microsegundos.
 class FibonacciResult extends Equatable {
   const FibonacciResult({
     required this.value,

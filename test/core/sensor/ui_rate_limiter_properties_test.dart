@@ -5,10 +5,8 @@ import 'package:hardware/core/sensor/ui_rate_limiter.dart';
 final _cfg = ExploreConfig(numRuns: 100);
 
 void main() {
-  // Feature: native-hardware-showcase-app, Property 25: Limitación de frecuencia de la interfaz
-  // Validates: Requirements 13.6, 16.5
   Glados(any.list(any.intInRange(0, 60000)), _cfg).test(
-    'Property 25: máximo 30 muestras por ventana de 1 s y se conserva el orden',
+    'máximo 30 muestras por ventana de 1 s y se conserva el orden',
     (deltasMicros) {
       var t = 0;
       final samples = <Timestamped<int>>[];

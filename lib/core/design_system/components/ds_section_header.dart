@@ -3,7 +3,7 @@ import 'package:hardware/core/design_system/components/ds_eyebrow.dart';
 import 'package:hardware/core/design_system/theme/ds_spacing.dart';
 import 'package:hardware/core/design_system/theme/ds_typography.dart';
 
-/// Átomo A4: Encabezado de sección accesible (`Semantics(header: true)`)
+/// Encabezado de sección accesible (`Semantics(header: true)`)
 /// con soporte para etiqueta técnica superior (`eyebrow`), subtítulo y badge.
 class DsSectionHeader extends StatelessWidget {
   const DsSectionHeader({

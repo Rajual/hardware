@@ -1,13 +1,12 @@
 /// Punto único de entrada al Sistema de Diseño (*Instrumental Nativo*).
 ///
-/// Taxonomía Atomic Design: átomos (`ds_action_button`, `ds_badge`, ...),
-/// moléculas (`ds_banner`, `ds_metric_tile`, ...), organismos
-/// (`challenge_card`, `permission_flow_gate`, ...) y templates
+/// Taxonomía Atomic Design: átomos (`ds_action_button`, `ds_badge`...),
+/// moléculas (`ds_banner`, `ds_metric_tile`...), organismos
+/// (`challenge_card`, `permission_flow_gate`...) y templates
 /// (`demo_scaffold`), todos en `components/`.
 library;
 
 // Componentes
-export 'components/challenge_card.dart';
 export 'components/code_insight_card.dart';
 export 'components/demo_scaffold.dart';
 export 'components/ds_action_button.dart';
@@ -24,7 +23,6 @@ export 'components/ds_hero_readout.dart';
 export 'components/ds_icon_box.dart';
 export 'components/ds_key_value_row.dart';
 export 'components/ds_metric_tile.dart';
-export 'components/ds_mission_checklist_card.dart';
 export 'components/ds_progress_bar.dart';
 export 'components/ds_section_card.dart';
 export 'components/ds_section_header.dart';

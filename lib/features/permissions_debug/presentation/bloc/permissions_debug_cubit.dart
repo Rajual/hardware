@@ -7,7 +7,7 @@ import 'permissions_debug_state.dart';
 export 'permissions_debug_state.dart';
 
 /// Borra un grupo de datos de la demo (archivos temporales, caché, etc.).
-/// Debe devolver un informe y no lanzar (Req. 14.8, 14.9).
+/// Debe devolver un informe y no lanzar.
 typedef DemoDataDeleterCallback = Future<DeletionReport> Function();
 
 /// Borrador inyectable de datos de una demo.
@@ -19,7 +19,7 @@ class DemoDataDeleter {
 }
 
 /// Cubit de la pantalla de depuración de permisos y borrado de datos
-/// (Req. 12.12, 14.8, 14.9, 14.10).
+///.
 class PermissionsDebugCubit extends Cubit<PermissionsDebugState> {
   PermissionsDebugCubit({
     required PermissionGateway gateway,
@@ -51,7 +51,7 @@ class PermissionsDebugCubit extends Cubit<PermissionsDebugState> {
   /// borradores aunque alguno falle.
   Future<void> deleteDemoData() => _run(_deleters);
 
-  /// Reintenta solo los borradores que fallaron (Req. 14.10).
+  /// Reintenta solo los borradores que fallaron.
   Future<void> retryDeletion() => _run(_pending ?? _deleters);
 
   Future<void> _run(List<DemoDataDeleter> targets) async {

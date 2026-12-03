@@ -41,7 +41,7 @@ abstract final class CameraStrings {
   };
 }
 
-/// Vista de la demo de cámara (Req. 6.1–6.12, 14.7, 14.8, Stitch Feature 12).
+/// Vista de la demo de cámara.
 class CameraView extends StatelessWidget {
   const CameraView({
     required this.gateway,
@@ -170,29 +170,6 @@ class _CameraBodyState extends State<_CameraBody> {
           const SizedBox(height: 16),
           _Results(state: state),
           const SizedBox(height: 16),
-          DsMissionChecklistCard(
-            title: 'Reto Laboratorio Óptico',
-            missions: [
-              DsMissionItem(
-                title: '1. Inicializar canal de cámara',
-                subtitle: 'Activa la vista previa del sensor CMOS.',
-                done: state.status == CameraStatus.ready,
-              ),
-              DsMissionItem(
-                title: '2. Capturar fotograma o clip de video',
-                subtitle: 'Toma una foto o graba un video en el sandbox local.',
-                done: state.photo != null || state.video != null,
-              ),
-              DsMissionItem(
-                title: '3. Inspeccionar captura o selector',
-                subtitle: 'Verifica la miniatura generada o importa una imagen.',
-                done:
-                    state.photo != null ||
-                    state.picked != null ||
-                    state.video != null,
-              ),
-            ],
-          ),
         ],
       ),
     );

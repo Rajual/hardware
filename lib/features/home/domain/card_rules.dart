@@ -6,7 +6,7 @@ import 'hardware_card_model.dart';
 export 'package:hardware/core/platform/availability.dart'
     show canOpenDemo, demoBlockedReason, availabilityText;
 
-/// Longitud máxima de la etiqueta de una tarjeta (Requisitos 1.2, 18.2).
+/// Longitud máxima de la etiqueta de una tarjeta.
 const int maxCardLabelLength = 80;
 
 /// Texto corto de permiso. Es distinto para cada estado.

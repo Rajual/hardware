@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:hardware/core/design_system/theme/ds_colors.dart';
 import 'package:hardware/core/design_system/theme/ds_spacing.dart';
 
-/// Átomo A2: Contenedor cuadrado mecanizado (10px radius, 1px hairline border)
-/// para simbología de hardware nativo y sensores físicos (Stitch ATOM·02).
+/// Contenedor cuadrado mecanizado (10px radius, 1px hairline border)
+/// para simbología de hardware nativo y sensores físicos.
 class DsIconBox extends StatelessWidget {
   const DsIconBox({
     required this.icon,

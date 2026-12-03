@@ -16,7 +16,7 @@ class BleState extends Equatable {
 
   final BleAdapterState? adapter;
 
-  /// Se conserva al detener el escaneo (Req. 8.6).
+  /// Se conserva al detener el escaneo.
   final List<BleDevice> devices;
   final bool scanning;
   final String? selectedId;
@@ -24,7 +24,7 @@ class BleState extends Equatable {
   final HardwareFailure? failure;
 
   /// `true` si la plataforma no permite activar el Bluetooth desde la app y
-  /// debe ofrecerse abrir los ajustes (Req. 8.9).
+  /// debe ofrecerse abrir los ajustes.
   final bool enableUnsupported;
 
   BleState copyWith({

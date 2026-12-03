@@ -16,11 +16,9 @@ abstract final class PermissionFlowStrings {
 }
 
 
-// ---------------------------------------------------------------------------
 // Bloc
-// ---------------------------------------------------------------------------
 
-/// Flujo de permisos Just-In-Time (Req. 12.2-12.11).
+/// Flujo de permisos Just-In-Time.
 ///
 /// No solicita nada al crearse: solo [PermissionFlowStarted] consulta el
 /// estado y únicamente [RationaleAccepted] o [RetryRequested] solicitan al
@@ -171,7 +169,7 @@ class PermissionFlowBloc
   }
 }
 
-/// Resultado del flujo de permisos Just-In-Time (Requisitos 12.2-12.8, 12.15).
+/// Resultado del flujo de permisos Just-In-Time.
 class PermissionFlowOutcome extends Equatable {
   const PermissionFlowOutcome({
     required this.showRationale,

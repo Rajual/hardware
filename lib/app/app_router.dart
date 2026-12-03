@@ -21,7 +21,7 @@ const String homePath = '/';
 const String permissionsPath = '/permissions';
 
 /// Crea el enrutador con la pantalla de inicio, una ruta por demo, la teoría
-/// y la depuración de permisos (Req. 1.3, 17.1, 12.12).
+/// y la depuración de permisos.
 GoRouter buildRouter(GetIt locator) {
   return GoRouter(
     routes: [

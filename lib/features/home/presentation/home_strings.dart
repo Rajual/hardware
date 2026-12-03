@@ -47,7 +47,7 @@ bool supportsKeyboardNavigation({
     platform == TargetPlatform.windows ||
     platform == TargetPlatform.linux;
 
-/// Orden del menú: Biometría, Acelerómetro y GPS primero (Req. 1.1).
+/// Orden del menú: Biometría, Acelerómetro y GPS primero.
 const List<ComponentId> homeOrder = [
   ComponentId.biometrics,
   ComponentId.accelerometer,

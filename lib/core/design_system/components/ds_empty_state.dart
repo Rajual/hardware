@@ -4,8 +4,8 @@ import 'package:hardware/core/design_system/theme/ds_colors.dart';
 import 'package:hardware/core/design_system/theme/ds_spacing.dart';
 import 'package:hardware/core/design_system/theme/ds_typography.dart';
 
-/// Molécula M9: Estado vacío técnico con caja de ícono mecanizada,
-/// mensaje y acción opcional (Stitch MOL·09).
+/// Estado vacío técnico con caja de ícono mecanizada,
+/// mensaje y acción opcional.
 class DsEmptyState extends StatelessWidget {
   const DsEmptyState({
     required this.message,

@@ -4,8 +4,7 @@ import 'package:hardware/core/design_system/theme/ds_colors.dart';
 import 'package:hardware/core/design_system/theme/ds_spacing.dart';
 import 'package:hardware/core/design_system/theme/ds_typography.dart';
 
-/// Molécula M2: Tarjeta de metrología atómica (Stitch MOL·02)
-/// con superficie blanca `#FFFFFF`, borde hairline `#E2E8F0` y cifra tabular.
+/// Tarjeta compacta para mostrar una métrica con etiqueta y valor tabular.
 class DsMetricTile extends StatelessWidget {
   const DsMetricTile({
     required this.label,

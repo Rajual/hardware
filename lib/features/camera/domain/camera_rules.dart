@@ -1,7 +1,7 @@
-/// Límite de duración de video en segundos (Req. 6.6).
+/// Límite de duración de video en segundos.
 const int kVideoLimitSeconds = 60;
 
-/// Ajusta [value] al rango [[min], [max]] (Req. 6.8).
+/// Ajusta [value] al rango [[min], [max]].
 double clampZoom(double value, double min, double max) {
   final lo = min <= max ? min : max;
   final hi = min <= max ? max : min;

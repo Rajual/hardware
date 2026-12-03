@@ -4,7 +4,7 @@ import 'package:hardware/core/design_system/theme/ds_colors.dart';
 import 'package:hardware/core/design_system/theme/ds_spacing.dart';
 import 'package:hardware/core/design_system/theme/ds_typography.dart';
 
-/// Átomo A6: Barra de progreso lineal de precisión (Stitch ATOM·06)
+/// Barra de progreso lineal de precisión
 /// con canal `#F1F5F9`, borde hairline `#E2E8F0` y porcentaje tabular.
 class DsProgressBar extends StatelessWidget {
   const DsProgressBar({

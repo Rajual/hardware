@@ -51,7 +51,7 @@ Set<KeyModifier> activeModifiers() {
   };
 }
 
-/// Página de la demo: crea y cierra el [InputPeripheralsCubit] (Req. 10.14).
+/// Página de la demo: crea y cierra el [InputPeripheralsCubit].
 class InputPeripheralsDemoPage extends StatelessWidget {
   const InputPeripheralsDemoPage({
     required this.isMobile,
@@ -76,7 +76,7 @@ class InputPeripheralsDemoPage extends StatelessWidget {
   }
 }
 
-/// Vista de periféricos de entrada (Stitch Feature 18: Inspector HID).
+/// Vista de periféricos de entrada.
 class InputPeripheralsView extends StatefulWidget {
   const InputPeripheralsView({this.onOpenTheory, this.onBack, super.key});
 

@@ -9,13 +9,13 @@ import '../domain/geo_position.dart';
 import '../domain/gps_rules.dart';
 import '../domain/ip_location_service.dart';
 
-/// Tiempo máximo de la petición por IP (Req. 5.10).
+/// Tiempo máximo de la petición por IP.
 const Duration kIpLocationTimeout = Duration(seconds: 10);
 
 /// Geolocalización aproximada por IP.
 ///
 /// Solo con consentimiento; una única petición HTTPS GET sin cuerpo, sin
-/// cabeceras ni parámetros con datos del usuario (Req. 5.10, 5.11, 14.3, 14.4).
+/// cabeceras ni parámetros con datos del usuario.
 class HttpIpLocationService implements IpLocationService {
   HttpIpLocationService({
     http.Client? client,

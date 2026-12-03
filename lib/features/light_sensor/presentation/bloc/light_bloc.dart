@@ -3,7 +3,7 @@ import '../../domain/light_sensor_service.dart';
 
 export 'package:hardware/core/sensor/bloc/sensor_stream_bloc.dart';
 
-/// BLoC de la demo del sensor de luz, en lux (Req. 7.6, 7.7, 7.12).
+/// BLoC de la demo del sensor de luz, en lux.
 class LightBloc extends SensorStreamBloc<double> {
   LightBloc({
     required LightSensorService service,

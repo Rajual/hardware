@@ -4,8 +4,8 @@ import 'package:hardware/core/design_system/theme/ds_colors.dart';
 import 'package:hardware/core/design_system/theme/ds_spacing.dart';
 import 'package:hardware/core/design_system/theme/ds_typography.dart';
 
-/// Molécula M5: Módulo triaxial (X, Y, Z) en tarjetas mecanizadas con
-/// barra lateral de color por eje y lectura tabular (Stitch MOL·05).
+/// Módulo triaxial (X, Y, Z) en tarjetas mecanizadas con
+/// barra lateral de color por eje y lectura tabular.
 class DsAxisTriplet extends StatelessWidget {
   const DsAxisTriplet({
     required this.x,

@@ -35,7 +35,7 @@ class InputPeripheralsState extends Equatable {
   final Offset wheelDelta;
   final int secondaryClicks;
 
-  /// Aviso de que no hay periféricos detectados (Req. 10.13).
+  /// Aviso de que no hay periféricos detectados.
   final bool noPeripheralsNotice;
   final bool subscribed;
 

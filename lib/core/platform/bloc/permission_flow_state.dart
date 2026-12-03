@@ -40,7 +40,7 @@ final class PermissionFlowState extends Equatable {
   /// Último Estado_Permiso conocido (`null` antes de la primera consulta).
   final PermissionState? permissionState;
 
-  /// Mensaje si falló abrir los ajustes (Req. 12.9).
+  /// Mensaje si falló abrir los ajustes.
   final String? settingsError;
 
   /// Solicitudes al sistema realizadas por este flujo.

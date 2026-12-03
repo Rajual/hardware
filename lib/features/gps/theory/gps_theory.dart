@@ -1,7 +1,7 @@
 import 'package:hardware/core/foundation/component_id.dart';
 import 'package:hardware/core/foundation/theory_topic.dart';
 
-/// Normativas de privacidad asociadas al manejo de ubicación y sensores (Req. 14.11).
+/// Normativas de privacidad asociadas al manejo de ubicación y sensores.
 const List<PrivacyItem> privacySummaries = [
   PrivacyItem(
     'GDPR',

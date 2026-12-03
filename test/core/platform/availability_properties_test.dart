@@ -34,10 +34,8 @@ HardwareProbe _probeFor(ProbeOutcome outcome) {
 }
 
 void main() {
-  // Feature: native-hardware-showcase-app, Property 4: Resolución de disponibilidad sin hardware real
-  // Validates: Requirements 2.3, 2.4, 2.5
   Glados2(any.availability, any.probeOutcome, _cfg).test(
-    'Property 4: resolve es unsupported salvo sonda ok y matriz soportada',
+    'resolve es unsupported salvo sonda ok y matriz soportada',
     (matrixValue, probe) {
       final result = resolve(matrixValue: matrixValue, probe: probe);
       ft.expect(result, _expected(matrixValue, probe));
@@ -50,10 +48,8 @@ void main() {
     },
   );
 
-  // Feature: native-hardware-showcase-app, Property 4: Resolución de disponibilidad sin hardware real
-  // Validates: Requirements 2.3, 2.4, 2.5
   Glados(any.list(any.probeOutcome), ExploreConfig(numRuns: 100)).test(
-    'Property 4: resolveAll resuelve cada componente de forma independiente',
+    'resolveAll resuelve cada componente de forma independiente',
     (outcomes) {
       const ids = ComponentId.values;
       ProbeOutcome outcomeAt(int i) =>

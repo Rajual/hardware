@@ -38,10 +38,8 @@ void _expectMapped(Object error, HardwareFailure failure) {
 }
 
 void main() {
-  // Feature: native-hardware-showcase-app, Property 6: Los servicios no propagan excepciones
-  // Validates: Requirements 2.8, 13.9, 15.7, 15.8
   Glados2(any.intInRange(0, 7), any.letterOrDigits, _cfg).test(
-    'Property 6: guard devuelve Left tipado y nunca lanza',
+    'guard devuelve Left tipado y nunca lanza',
     (kind, text) async {
       final error = _errorFor(kind, text);
 
@@ -59,20 +57,16 @@ void main() {
     },
   );
 
-  // Feature: native-hardware-showcase-app, Property 6: Los servicios no propagan excepciones
-  // Validates: Requirements 2.8, 13.9, 15.7, 15.8
   Glados(any.int, _cfg).test(
-    'Property 6: guard devuelve Right con el valor cuando no hay excepción',
+    'guard devuelve Right con el valor cuando no hay excepción',
     (value) async {
       final r = await guard<int>(() async => value);
       ft.expect(r.getRight().toNullable(), value);
     },
   );
 
-  // Feature: native-hardware-showcase-app, Property 6: Los servicios no propagan excepciones
-  // Validates: Requirements 2.8, 13.9, 15.7, 15.8
   Glados2(any.intInRange(0, 7), any.letterOrDigits, _cfg).test(
-    'Property 6: guardStream convierte errores en Left sin errores no capturados',
+    'guardStream convierte errores en Left sin errores no capturados',
     (kind, text) async {
       final error = _errorFor(kind, text);
       final source = Stream<int>.multi((c) {

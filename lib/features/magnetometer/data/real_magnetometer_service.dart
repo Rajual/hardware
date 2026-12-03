@@ -8,7 +8,7 @@ import '../domain/magnetometer_service.dart';
 typedef MagnetEventStreamFactory =
     Stream<MagnetometerEvent> Function(Duration samplingPeriod);
 
-/// Magnetómetro real con `sensors_plus` (Req. 7.1, 7.8).
+/// Magnetómetro real con `sensors_plus`.
 ///
 /// Sin el sensor o el plugin disponible, devuelve un [UnsupportedFailure]
 /// tipado; nunca cambia a una implementación simulada.

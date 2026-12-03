@@ -16,7 +16,7 @@ abstract final class SensorDemoStrings {
   };
 }
 
-/// Selector de las tres frecuencias de muestreo (Req. 7.2).
+/// Selector de las tres frecuencias de muestreo.
 class SensorRateSelector extends StatelessWidget {
   const SensorRateSelector({
     required this.selected,
@@ -39,7 +39,7 @@ class SensorRateSelector extends StatelessWidget {
   }
 }
 
-/// Mensaje de error con botón de reintento (Req. 7.12).
+/// Mensaje de error con botón de reintento.
 class SensorErrorBanner extends StatelessWidget {
   const SensorErrorBanner({
     required this.message,
@@ -70,7 +70,7 @@ class SensorErrorBanner extends StatelessWidget {
   }
 }
 
-/// Fila de valores de ejes X, Y, Z con unidad (Req. 7.3, 7.4).
+/// Fila de valores de ejes X, Y, Z con unidad.
 class SensorAxisRow extends StatelessWidget {
   const SensorAxisRow({
     required this.x,

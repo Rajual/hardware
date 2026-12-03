@@ -2,7 +2,7 @@ import 'package:hardware/core/foundation/hardware_failure.dart';
 
 enum NetworkKind { wifi, mobile, ethernet, bluetooth, vpn, other, none }
 
-/// Causa por la que el SSID no está disponible (Req. 8.3).
+/// Causa por la que el SSID no está disponible.
 enum SsidUnavailableCause {
   /// Permiso de ubicación no concedido.
   locationPermission,

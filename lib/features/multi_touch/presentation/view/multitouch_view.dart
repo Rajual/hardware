@@ -56,7 +56,7 @@ Stream<Duration> frameIntervalStream() {
 }
 
 /// Vista de la tarjeta multi-touch con la pestaña de refresco de pantalla
-/// (Req. 7.9, 7.10, 7.11, Stitch Feature 17: Digitizador Capacitivo).
+///.
 class MultiTouchView extends StatelessWidget {
   const MultiTouchView({
     this.onOpenTheory,

@@ -16,7 +16,7 @@ class PlatformChannelsState extends Equatable {
     this.listening = false,
   });
 
-  /// Últimos valores correctos vía Pigeon; se conservan ante un fallo (Req. 11.2).
+  /// Últimos valores correctos vía Pigeon; se conservan ante un fallo.
   final DeviceInfo? deviceInfo;
 
   /// Tiempo medido en microsegundos (µs) de la llamada asíncrona vía Pigeon.

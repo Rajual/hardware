@@ -7,10 +7,10 @@ import 'package:record/record.dart';
 
 import '../domain/audio_recorder_service.dart';
 
-/// Intervalo de muestreo del nivel: 10 veces por segundo (Req. 9.1: >= 5/s).
+/// Intervalo de muestreo del nivel: 10 veces por segundo.
 const Duration kAmplitudeInterval = Duration(milliseconds: 100);
 
-/// Grabadora real con `record` (Req. 9.1, 9.2, 14.7, 15.3).
+/// Grabadora real con `record`.
 ///
 /// Los archivos se crean solo en el directorio temporal de la aplicación.
 class RealAudioRecorderService implements AudioRecorderService {

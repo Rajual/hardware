@@ -6,7 +6,7 @@ import 'package:hardware/core/foundation/service_locator.dart';
 
 import 'app_router.dart';
 
-/// Aplicación raíz: tema estándar o de alto contraste (Req. 17.10) y rutas.
+/// Aplicación raíz: tema estándar o de alto contraste y rutas.
 ///
 /// Requiere que `setupServiceLocator` se haya ejecutado antes.
 class ShowcaseApp extends StatefulWidget {

@@ -8,7 +8,7 @@ class Timestamped<T> {
   final DateTime timestamp;
 }
 
-/// Limita la frecuencia de emisión hacia la interfaz (Requisitos 13.6, 16.5).
+/// Limita la frecuencia de emisión hacia la interfaz.
 ///
 /// Es determinista: solo usa las marcas de tiempo de las muestras, nunca el
 /// reloj real. Conserva el orden de llegada y descarta las muestras que

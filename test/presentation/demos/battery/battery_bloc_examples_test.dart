@@ -39,7 +39,7 @@ void main() {
 
   blocTest<BatteryBloc, BatteryState>(
     'fallo tipado: conserva el motivo, nunca cambia a una implementación '
-    'simulada (Req. 10.3)',
+    'simulada',
     build: () {
       when(() => real.watch()).thenAnswer(
         (_) => Stream.value(

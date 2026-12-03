@@ -14,7 +14,7 @@ class BatteryState extends Equatable {
   final int? level;
   final BatteryChargeState charge;
 
-  /// Motivo del último fallo (Req. 10.3); se borra en cuanto llega una
+  /// Motivo del último fallo; se borra en cuanto llega una
   /// lectura válida.
   final String? errorMessage;
   final bool subscribed;

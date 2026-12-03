@@ -2,14 +2,14 @@ import 'package:hardware/core/foundation/hardware_failure.dart';
 
 enum HapticPattern { light, medium, heavy, success, error }
 
-/// Respuestas hápticas del sistema (`HapticFeedback`) (Req. 9.7).
+/// Respuestas hápticas del sistema (`HapticFeedback`).
 enum HapticFeedbackKind { vibrate, mediumImpact, selectionClick }
 
-/// Duración mínima/máxima de la vibración configurable en ms (Req. 9.9).
+/// Duración mínima/máxima de la vibración configurable en ms.
 const int kHapticMinDurationMs = 50;
 const int kHapticMaxDurationMs = 2000;
 
-/// Número máximo de segmentos del patrón de vibración (Req. 9.9).
+/// Número máximo de segmentos del patrón de vibración.
 const int kHapticMaxPatternSegments = 10;
 
 /// Ajusta [ms] a [kHapticMinDurationMs, kHapticMaxDurationMs].
@@ -27,14 +27,14 @@ abstract interface class HapticsService {
   Future<Result<bool>> hasVibrator();
   Future<Result<void>> vibrate(HapticPattern pattern);
 
-  /// Ejecuta la respuesta háptica del sistema indicada (Req. 9.7, 9.8).
+  /// Ejecuta la respuesta háptica del sistema indicada.
   Future<Result<void>> feedback(HapticFeedbackKind kind);
 
-  /// Vibra [milliseconds] ms, ajustado a [50, 2000] (Req. 9.9).
+  /// Vibra [milliseconds] ms, ajustado a [50, 2000].
   Future<Result<void>> vibrateFor(int milliseconds);
 
   /// Vibra con un patrón de duraciones en ms (máximo 10 segmentos, cada uno
-  /// ajustado a [50, 2000]) (Req. 9.9).
+  /// ajustado a [50, 2000]).
   Future<Result<void>> vibratePattern(List<int> segmentsMs);
 
   Future<Result<void>> cancel();

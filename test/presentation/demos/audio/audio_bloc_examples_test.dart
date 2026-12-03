@@ -55,7 +55,7 @@ void main() {
 
   tearDown(() => levels.close());
 
-  test('el límite de grabación es de 5 minutos (Req. 9.6)', () {
+  test('el límite de grabación es de 5 minutos', () {
     expect(kAudioRecordingLimit, const Duration(minutes: 5));
     expect(shouldStopRecording(const Duration(minutes: 4, seconds: 59),
         kAudioRecordingLimit), isFalse);
@@ -64,7 +64,7 @@ void main() {
   });
 
   group('grabación', () {
-    test('éxito: graba y publica el nivel en dB normalizado (Req. 9.5)',
+    test('éxito: graba y publica el nivel en dB normalizado',
         () async {
       final bloc = build();
       bloc.add(const AudioRecordRequested());
@@ -114,7 +114,7 @@ void main() {
       await bloc.close();
     });
 
-    test('al alcanzar el límite se detiene y avisa (Req. 9.6)', () async {
+    test('al alcanzar el límite se detiene y avisa', () async {
       final bloc = build(
         limit: const Duration(milliseconds: 120),
       );
@@ -179,7 +179,7 @@ void main() {
     });
   });
 
-  test('cerrar borra las grabaciones y libera recursos (Req. 14.8)', () async {
+  test('cerrar borra las grabaciones y libera recursos', () async {
     final bloc = build();
     bloc.add(const AudioRecordRequested());
     await pumpEventQueue();

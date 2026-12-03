@@ -44,7 +44,7 @@ Stream<Result<T>> guardStream<T>(Stream<T> source) {
   );
 }
 
-/// Adapta un stream crudo de plugin a `Stream<Result<T>>` (Req. 7.1, 7.8, 7.12).
+/// Adapta un stream crudo de plugin a `Stream<Result<T>>`.
 ///
 /// Nunca cambia a una implementación simulada: cualquier error se traduce a
 /// un [HardwareFailure] tipado y se propaga como `Left`. Sin el plugin nativo

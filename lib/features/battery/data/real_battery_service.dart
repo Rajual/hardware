@@ -9,7 +9,7 @@ import '../domain/battery_rules.dart';
 import '../domain/battery_service.dart';
 
 /// Intervalo de sondeo del nivel de batería; garantiza actualizar en menos
-/// de 2 s (Req. 10.2), porque battery_plus no notifica cambios de nivel.
+/// de 2 s, porque battery_plus no notifica cambios de nivel.
 const Duration kBatteryPollInterval = Duration(seconds: 1);
 
 /// Traduce el estado de battery_plus al del dominio.
@@ -29,7 +29,7 @@ HardwareFailure _toFailure(Object error) {
   return mapExceptionToFailure(error);
 }
 
-/// Implementación real con `battery_plus` (Req. 10.1, 10.2, 10.3).
+/// Implementación real con `battery_plus`.
 ///
 /// No propaga excepciones: devuelve `Left` con un [HardwareFailure].
 class RealBatteryService implements BatteryService {

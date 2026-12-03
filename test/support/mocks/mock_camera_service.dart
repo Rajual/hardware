@@ -8,7 +8,7 @@ import 'package:image_picker/image_picker.dart';
 /// Doble de prueba para la demo de cámara (no se usa en producción).
 ///
 /// Simulación de cámara para plataformas sin vista previa. Con [picker] la
-/// alternativa de `image_picker` selecciona archivos reales (Req. 6.9).
+/// alternativa de `image_picker` selecciona archivos reales.
 class MockCameraService implements CameraService {
   MockCameraService({this.picker, this.failure});
 

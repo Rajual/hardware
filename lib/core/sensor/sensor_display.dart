@@ -1,7 +1,7 @@
 /// Utilidades compartidas de presentación y validación de sensores.
 library;
 
-/// Formatea un valor de eje con exactamente dos decimales (Req. 4.2, 7.3).
+/// Formatea un valor de eje con exactamente dos decimales.
 ///
 /// Valores no finitos se muestran como `0.00`; `-0.00` se normaliza a `0.00`.
 String formatAxis(double value) {

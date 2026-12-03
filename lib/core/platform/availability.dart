@@ -26,7 +26,7 @@ String availabilityText(Availability availability) => switch (availability) {
 /// Plataformas soportadas por la Showcase_App.
 enum AppPlatform { android, ios, web, macos, windows, linux }
 
-/// Determina la plataforma actual (Requisito 2.1).
+/// Determina la plataforma actual.
 ///
 /// Recibe los parámetros de forma explícita para poder probarla sin depender
 /// de `kIsWeb` ni de `defaultTargetPlatform`. Siempre devuelve uno de los seis
@@ -58,10 +58,10 @@ AppPlatform detectCurrentPlatform() =>
 /// Resultado de la verificación de hardware en tiempo de ejecución.
 enum ProbeOutcome { ok, noHardware, threw, timedOut }
 
-/// Plazo máximo por componente (Requisitos 2.3 y 2.4).
+/// Plazo máximo por componente.
 const Duration availabilityTimeout = Duration(seconds: 3);
 
-/// Función pura de resolución (Requisitos 2.4 y 2.5).
+/// Función pura de resolución.
 ///
 /// - Sonda distinta de `ok` o matriz "no soportado": `unsupported`.
 /// - En los demás casos se conserva el valor de la matriz.

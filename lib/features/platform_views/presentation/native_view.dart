@@ -17,14 +17,14 @@ abstract final class NativeViewStrings {
   static const String semantics = 'Vista nativa';
 }
 
-/// Indica si la plataforma actual soporta Platform Views (Req. 11.11).
+/// Indica si la plataforma actual soporta Platform Views.
 bool platformViewsSupported({bool? isWeb, TargetPlatform? target}) {
   if (isWeb ?? kIsWeb) return false;
   final platform = target ?? defaultTargetPlatform;
   return platform == TargetPlatform.android || platform == TargetPlatform.iOS;
 }
 
-/// Vista_Nativa (Req. 11.9, 11.10, 11.11).
+/// Vista_Nativa.
 class NativeView extends StatefulWidget {
   const NativeView({
     required this.color,

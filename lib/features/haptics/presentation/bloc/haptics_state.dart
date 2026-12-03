@@ -8,7 +8,7 @@ class HapticsState extends Equatable {
     this.pattern = const [200, 100, 200],
   });
 
-  /// Registro visual, el más reciente primero (Req. 9.8, 9.10, 9.11).
+  /// Registro visual, el más reciente primero.
   final List<String> log;
 
   /// `null` mientras no se ha comprobado el motor de vibración.

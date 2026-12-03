@@ -17,7 +17,7 @@ abstract final class StorageStrings {
   static const String content = 'Contenido del archivo';
 }
 
-/// Página de la demo de almacenamiento (Req. 10.4-10.9, Stitch Feature 16).
+/// Página de la demo de almacenamiento.
 class StorageDemoPage extends StatelessWidget {
   const StorageDemoPage({
     required this.serviceFor,
@@ -152,26 +152,6 @@ class _StorageViewState extends State<StorageView> {
                 ),
               ],
               const SizedBox(height: DsSpacing.lg),
-              DsMissionChecklistCard(
-                title: 'Reto Ciclo de Persistencia',
-                missions: [
-                  DsMissionItem(
-                    title: '1. Escribir archivo en sandbox',
-                    subtitle: 'Guarda un texto válido de 1 a 1000 caracteres.',
-                    done: savedOk || readOk,
-                  ),
-                  DsMissionItem(
-                    title: '2. Leer y verificar integridad',
-                    subtitle: 'Recupera el contenido almacenado en disco.',
-                    done: readOk,
-                  ),
-                  DsMissionItem(
-                    title: '3. Explorar partición Temporal / Documentos',
-                    subtitle: 'Alterna entre los directorios del sandbox.',
-                    done: _switchedDirectory,
-                  ),
-                ],
-              ),
             ],
           ),
         );

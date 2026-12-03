@@ -6,7 +6,7 @@ import '../../domain/pointer_state.dart';
 export '../../domain/pointer_rules.dart';
 export '../../domain/pointer_state.dart';
 
-/// Cubit de la demo de multi-touch y gestos (Req. 7.9, 7.10).
+/// Cubit de la demo de multi-touch y gestos.
 ///
 /// Aplica [reducePointers] a cada evento: el contador de punteros activos se
 /// actualiza de inmediato y el último gesto se conserva al retirar todos los

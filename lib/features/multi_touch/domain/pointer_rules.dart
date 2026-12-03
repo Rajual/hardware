@@ -1,6 +1,6 @@
 import 'pointer_state.dart';
 
-/// Tipo de evento de puntero (Requisito 7.9).
+/// Tipo de evento de puntero.
 enum PointerEventKind { down, move, up, cancel }
 
 /// Evento de puntero independiente de Flutter.
@@ -46,7 +46,7 @@ PointerState reducePointers(PointerState state, PointerInput event) {
   );
 }
 
-/// Tasa de refresco en Hz a partir de duraciones de fotograma (Requisito 7.11).
+/// Tasa de refresco en Hz a partir de duraciones de fotograma.
 ///
 /// Devuelve `1e6 / promedio(µs)`; 0 si la lista está vacía o el promedio
 /// no es positivo.

@@ -7,7 +7,7 @@ import 'package:hardware/core/foundation/result_guard.dart';
 
 import '../domain/audio_player_service.dart';
 
-/// Reproductor real con `audioplayers` (Req. 9.2, 9.3, 15.3).
+/// Reproductor real con `audioplayers`.
 class RealAudioPlayerService implements AudioPlayerService {
   RealAudioPlayerService({AudioPlayer? player})
     : _player = player ?? AudioPlayer();

@@ -43,10 +43,8 @@ bool _isBiometricFailure(HardwareFailure f) => switch (f) {
 };
 
 void main() {
-  // Feature: native-hardware-showcase-app, Property 7: Mapeo de errores de biometría a fallos tipados
-  // Validates: Requirements 3.4, 3.5, 3.6, 3.7, 14.5
   Glados(any.authCode, _cfg).test(
-    'Property 7: todo código de local_auth produce un fallo del conjunto cerrado',
+    'todo código de local_auth produce un fallo del conjunto cerrado',
     (code) {
       final failure = mapLocalAuthCode(code);
       ft.expect(_isBiometricFailure(failure), isTrue);
@@ -76,10 +74,8 @@ void main() {
     },
   );
 
-  // Feature: native-hardware-showcase-app, Property 7: Mapeo de errores de biometría a fallos tipados
-  // Validates: Requirements 3.4, 3.5, 3.6, 3.7, 14.5
   Glados2(any.authCode, any.letterOrDigits, _cfg).test(
-    'Property 7: authenticate expone solo un fallo tipado, sin propagar la excepción',
+    'authenticate expone solo un fallo tipado, sin propagar la excepción',
     (code, description) async {
       final auth = _FakeAuth(error: LocalAuthException(code: code, description: description));
 
@@ -101,10 +97,8 @@ void main() {
     },
   );
 
-  // Feature: native-hardware-showcase-app, Property 7: Mapeo de errores de biometría a fallos tipados
-  // Validates: Requirements 3.4, 3.5, 3.6, 3.7, 14.5
   Glados(any.letterOrDigits, _cfg).test(
-    'Property 7: errores no de local_auth también se mapean a fallos tipados',
+    'errores no de local_auth también se mapean a fallos tipados',
     (text) {
       ft.expect(
         mapBiometricError(MissingPluginException(text)),
@@ -114,10 +108,8 @@ void main() {
     },
   );
 
-  // Feature: native-hardware-showcase-app, Property 7: Mapeo de errores de biometría a fallos tipados
-  // Validates: Requirements 3.4, 3.5, 3.6, 3.7, 14.5
   Glados(any.bool, _cfg).test(
-    'Property 7: authenticate exitoso solo expone un bool',
+    'authenticate exitoso solo expone un bool',
     (ok) async {
       final auth = _FakeAuth(answer: ok);
 

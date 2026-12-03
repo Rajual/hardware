@@ -5,10 +5,8 @@ import 'package:hardware/app/features_catalog.dart';
 import 'package:hardware/core/foundation/component_id.dart';
 
 void main() {
-  // Feature: native-hardware-showcase-app, Property 28: Contenido de los temas teóricos
   // Iteración exhaustiva sobre los temas teóricos provistos por cada feature.
-  // Validates: Requirements 17.2
-  group('Property 28: Contenido de los temas teóricos por feature', () {
+  group('Contenido de los temas teóricos por feature', () {
     test('cada uno de los 21 features provee al menos un tema teórico con IDs únicos', () {
       for (final manifest in featuresCatalog) {
         expect(

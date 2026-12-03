@@ -12,16 +12,16 @@ import 'ble_state.dart';
 export 'ble_event.dart';
 export 'ble_state.dart';
 
-/// Duración máxima del escaneo (Req. 8.5).
+/// Duración máxima del escaneo.
 const Duration kBleScanTimeout = Duration(seconds: 10);
 
-/// Tiempo máximo de conexión (Req. 8.8).
+/// Tiempo máximo de conexión.
 const Duration kBleConnectTimeout = Duration(seconds: 15);
 
-/// Tiempo máximo para liberar recursos al cerrar (Req. 8.16).
+/// Tiempo máximo para liberar recursos al cerrar.
 const Duration kBleCloseBudget = Duration(milliseconds: 450);
 
-/// Demo BLE (Req. 8.5–8.9, 8.16, 8.17).
+/// Demo BLE.
 class BleBloc extends Bloc<BleEvent, BleState> {
   BleBloc({required BleService service})
     : _service = service,
@@ -81,7 +81,7 @@ class BleBloc extends Bloc<BleEvent, BleState> {
     BleScanStopped event,
     Emitter<BleState> emit,
   ) async {
-    // Detiene primero el hardware (Req. 8.6: < 500 ms) y conserva la lista.
+    // Detiene primero el hardware y conserva la lista.
     emit(state.copyWith(scanning: false));
     await _service.stopScan();
     await _scanSub?.cancel();

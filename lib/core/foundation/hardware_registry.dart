@@ -8,7 +8,7 @@ import 'package:hardware/core/platform/device_hardware_probe.dart';
 import 'package:hardware/core/platform/permission_gateway.dart';
 import 'package:hardware/core/platform/real_permission_gateway.dart';
 
-/// Plazo máximo para cancelar una suscripción al reiniciar (Req. 15.10).
+/// Plazo máximo para cancelar una suscripción al reiniciar.
 const Duration kSubscriptionCancelTimeout = Duration(milliseconds: 500);
 
 /// Función que registra las dependencias en [locator] usando el contexto [context].

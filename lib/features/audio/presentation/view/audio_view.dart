@@ -42,7 +42,7 @@ abstract final class AudioStrings {
   }
 }
 
-/// Página de la demo de audio (Req. 9.4, 9.12, 12, 14.8, Stitch Feature 13).
+/// Página de la demo de audio.
 class AudioDemoPage extends StatelessWidget {
   const AudioDemoPage({
     required this.recorder,
@@ -253,28 +253,6 @@ class _AudioBody extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-            DsMissionChecklistCard(
-              title: 'Reto Estudio Acústico',
-              missions: [
-                DsMissionItem(
-                  title: '1. Activar captura de micrófono',
-                  subtitle: 'Inicia una grabación para medir el nivel en dB.',
-                  done: state.isRecording || state.recordings.isNotEmpty,
-                ),
-                DsMissionItem(
-                  title: '2. Almacenar muestra en sandbox',
-                  subtitle: 'Detén la grabación para guardar la pista temporal.',
-                  done: state.recordings.isNotEmpty,
-                ),
-                DsMissionItem(
-                  title: '3. Verificar reproducción de pista',
-                  subtitle: 'Pulsa reproducir sobre cualquiera de las tomas.',
-                  done:
-                      state.playerStatus == AudioPlayerStatus.playing ||
-                      state.playingPath != null,
-                ),
-              ],
-            ),
           ],
         );
       },

@@ -2,7 +2,7 @@ import 'package:hardware/core/foundation/hardware_failure.dart';
 
 enum CameraLens { back, front }
 
-/// Modos de flash/linterna (Req. 6.7).
+/// Modos de flash/linterna.
 enum CameraFlash { off, auto, on }
 
 /// Referencia a un archivo capturado (ruta interna de la app).
@@ -22,11 +22,11 @@ abstract interface class CameraService {
   Future<Result<({double min, double max})>> zoomRange();
   Future<Result<void>> setZoom(double zoom);
 
-  /// Modos de flash que soporta la cámara activa (Req. 6.7).
+  /// Modos de flash que soporta la cámara activa.
   Future<Result<List<CameraFlash>>> supportedFlashModes();
   Future<Result<void>> setFlash(CameraFlash mode);
 
-  /// Alternativa con `image_picker` (Req. 6.9). `CancelledFailure` si el
+  /// Alternativa con `image_picker`. `CancelledFailure` si el
   /// usuario no elige archivo.
   Future<Result<CapturedMedia>> pickFromGallery();
   Future<Result<void>> dispose();

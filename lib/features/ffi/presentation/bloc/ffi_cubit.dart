@@ -9,7 +9,7 @@ export 'ffi_state.dart';
 /// Cálculo cronometrado (p. ej. `RealFibonacciService.computeTimed`).
 typedef TimedFibonacci = Future<Result<FibonacciResult>> Function(int n);
 
-/// Cubit de la demo FFI (Req. 11.6-11.8).
+/// Cubit de la demo FFI.
 class FfiCubit extends Cubit<FfiState> {
   FfiCubit({
     required TimedFibonacci compute,

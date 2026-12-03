@@ -8,7 +8,7 @@ import '../domain/barometer_service.dart';
 typedef BaroEventStreamFactory =
     Stream<BarometerEvent> Function(Duration samplingPeriod);
 
-/// Barómetro real con `sensors_plus` (Req. 7.1, 7.8).
+/// Barómetro real con `sensors_plus`.
 ///
 /// Sin el sensor o el plugin disponible, devuelve un [UnsupportedFailure]
 /// tipado; nunca cambia a una implementación simulada.

@@ -11,17 +11,17 @@ sealed class AccelerometerEvent extends Equatable {
   List<Object?> get props => [];
 }
 
-/// Eventos que controlan la suscripción (se procesan con `restartable()`).
+/// Eventos que controlan la suscripción (se procesan con `restartable`).
 sealed class AccelSubscriptionEvent extends AccelerometerEvent {
   const AccelSubscriptionEvent();
 }
 
-/// La demo se abre: suscribe con la frecuencia por defecto (Req. 4.1).
+/// La demo se abre: suscribe con la frecuencia por defecto.
 final class AccelStarted extends AccelSubscriptionEvent {
   const AccelStarted();
 }
 
-/// El usuario cambia la frecuencia de muestreo (Req. 4.5).
+/// El usuario cambia la frecuencia de muestreo.
 final class AccelRateChanged extends AccelSubscriptionEvent {
   const AccelRateChanged(this.rate);
 
@@ -31,17 +31,17 @@ final class AccelRateChanged extends AccelSubscriptionEvent {
   List<Object?> get props => [rate];
 }
 
-/// Botón de reintento (Req. 4.8).
+/// Botón de reintento.
 final class AccelRetryRequested extends AccelSubscriptionEvent {
   const AccelRetryRequested();
 }
 
-/// La app pasa a segundo plano (Req. 13.2).
+/// La app pasa a segundo plano.
 final class AccelPaused extends AccelSubscriptionEvent {
   const AccelPaused();
 }
 
-/// La app vuelve a primer plano (Req. 13.3).
+/// La app vuelve a primer plano.
 final class AccelResumed extends AccelSubscriptionEvent {
   const AccelResumed();
 }

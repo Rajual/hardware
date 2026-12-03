@@ -1,6 +1,6 @@
 import 'package:hardware/core/foundation/hardware_failure.dart';
 
-/// Etiqueta NFC detectada (Req. 8.11).
+/// Etiqueta NFC detectada.
 class NfcTagData {
   const NfcTagData({required this.technology, required this.records});
 
@@ -14,7 +14,7 @@ class NfcTagData {
 abstract interface class NfcService {
   Future<Result<bool>> isAvailable();
 
-  /// Indica si el NFC está soportado pero desactivado (Req. 8.14).
+  /// Indica si el NFC está soportado pero desactivado.
   Future<Result<bool>> isDisabled();
 
   /// Lee un mensaje NDEF de texto (espera máxima de 30 s).
@@ -36,6 +36,6 @@ abstract interface class NfcService {
   /// Cancela la lectura o escritura en curso.
   Future<Result<void>> cancel();
 
-  /// Cierra la sesión activa liberando el hardware (Req. 8.16).
+  /// Cierra la sesión activa liberando el hardware.
   Future<void> closeSession();
 }

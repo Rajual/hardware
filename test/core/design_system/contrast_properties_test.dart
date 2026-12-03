@@ -6,10 +6,8 @@ import 'package:hardware/core/design_system/theme/app_theme.dart';
 final _cfg = ExploreConfig(numRuns: 100);
 
 void main() {
-  // Feature: native-hardware-showcase-app, Property 29: Contraste de las paletas
-  // Validates: Requirements 17.9, 18.5
   Glados2(any.bool, any.intInRange(0, 1000), _cfg).test(
-    'Property 29: todo par texto/fondo cumple 4.5:1 (estándar) o 7:1 (alto contraste)',
+    'todo par texto/fondo cumple 4.5:1 (estándar) o 7:1 (alto contraste)',
     (highContrast, index) {
       final palette = highContrast
           ? AppPalette.highContrast
@@ -32,10 +30,8 @@ void main() {
     },
   );
 
-  // Feature: native-hardware-showcase-app, Property 29: Contraste de las paletas
-  // Validates: Requirements 17.9, 18.5
   test(
-    'Property 29: el ColorScheme del tema usa pares que cumplen el mínimo',
+    'el ColorScheme del tema usa pares que cumplen el mínimo',
     () {
       for (final hc in [false, true]) {
         final theme = AppTheme.forMode(highContrast: hc);

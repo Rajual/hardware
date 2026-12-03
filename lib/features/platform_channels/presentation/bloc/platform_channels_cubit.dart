@@ -15,7 +15,7 @@ abstract final class PlatformChannelsStrings {
   static String tickError(String cause) => 'Error en el ticker: $cause';
 }
 
-/// Cubit de la demo de Platform Channels y Direct JNI Interop (Req. 11.1-11.5).
+/// Cubit de la demo de Platform Channels y Direct JNI Interop.
 class PlatformChannelsCubit extends Cubit<PlatformChannelsState> {
   PlatformChannelsCubit({
     required DeviceInfoChannel deviceChannel,

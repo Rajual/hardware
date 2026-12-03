@@ -18,7 +18,7 @@ abstract final class FfiViewStrings {
   static String value(int v) => 'fib = $v';
 }
 
-/// Vista de FFI (Req. 11.6-11.8, Stitch Feature 21: Direct Native Interop
+/// Vista de FFI (
 /// con bindings `ffigen` y modo `Isolate.run`).
 class FfiView extends StatefulWidget {
   const FfiView({this.onOpenTheory, this.onBack, super.key});
@@ -166,26 +166,6 @@ class _FfiViewState extends State<FfiView> {
                 ),
               ],
               const SizedBox(height: 16),
-              DsMissionChecklistCard(
-                title: 'Reto Direct Native Interop (ffigen)',
-                missions: [
-                  DsMissionItem(
-                    title: '1. Invocar binding tipado ffigen (64 bits)',
-                    subtitle: 'Ingresa un valor n (0 a 90) y pulsa Ejecutar.',
-                    done: r != null,
-                  ),
-                  DsMissionItem(
-                    title: '2. Probar descarga a Isolate.run',
-                    subtitle: 'Selecciona Isolate.run para no bloquear el hilo UI.',
-                    done: state.useIsolate && r != null,
-                  ),
-                  DsMissionItem(
-                    title: '3. Calcular orden alto (n ≥ 40)',
-                    subtitle: 'Prueba un término grande sin desbordar 64 bits.',
-                    done: r != null && r.value >= 102334155,
-                  ),
-                ],
-              ),
               const SizedBox(height: 16),
               CodeInsightCard(
                 insight: insight,

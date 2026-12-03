@@ -6,7 +6,7 @@ export 'package:hardware/core/sensor/bloc/sensor_stream_bloc.dart';
 export '../../domain/proximity_sample.dart';
 
 /// BLoC de la demo del sensor de proximidad con telemetría enriquecida
-/// (Req. 7.6, 7.7, 7.12).
+///.
 class ProximityBloc extends SensorStreamBloc<ProximitySample> {
   ProximityBloc({
     required ProximityService service,

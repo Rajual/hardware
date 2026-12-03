@@ -7,14 +7,14 @@ import 'package:hardware/core/foundation/result_guard.dart';
 
 import '../domain/native_ticker_channel.dart';
 
-/// Nombre del EventChannel nativo (Req. 11.3).
+/// Nombre del EventChannel nativo.
 const String kTickerChannelName = 'hardware/ticker';
 
 /// [NativeTickerChannel] real sobre `EventChannel('hardware/ticker')`.
 ///
 /// Ante `MissingPluginException` emite un [UnsupportedFailure] tipado; nunca
 /// degrada a un contador simulado. Cancelar la suscripción dispara
-/// `onCancel` nativo (Req. 11.4).
+/// `onCancel` nativo.
 class RealNativeTickerChannel implements NativeTickerChannel {
   RealNativeTickerChannel({Stream<dynamic> Function()? source})
     : _source =

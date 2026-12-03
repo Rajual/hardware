@@ -15,7 +15,7 @@ abstract interface class BarometerService {
 const double kFloorHeightMeters = 3;
 const double kFloorClimbMeters = 2.5;
 
-/// Presión en hPa con exactamente un decimal (Req. 7.5).
+/// Presión en hPa con exactamente un decimal.
 String formatHectopascals(double value) {
   if (!value.isFinite) return '0.0';
   final text = value.toStringAsFixed(1);

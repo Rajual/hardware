@@ -10,7 +10,7 @@ import '../domain/accelerometer_service.dart';
 typedef AccelEventStreamFactory =
     Stream<AccelerometerEvent> Function(Duration samplingPeriod);
 
-/// Acelerómetro real con `sensors_plus` (Req. 4.1, 4.4, 4.9, 15.3).
+/// Acelerómetro real con `sensors_plus`.
 ///
 /// Si el plugin no está disponible (`MissingPluginException`) devuelve un
 /// [UnsupportedFailure] tipado; nunca cambia a una implementación simulada.

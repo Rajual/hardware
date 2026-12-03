@@ -4,8 +4,7 @@ import 'package:hardware/core/design_system/theme/app_theme.dart';
 import 'package:hardware/core/design_system/theme/ds_colors.dart';
 import 'package:hardware/core/design_system/theme/ds_spacing.dart';
 
-/// Molécula M10: Diálogo modal "Instrumental Nativo" (Stitch MOL·10)
-/// con radio 14px, borde hairline 1px y botones de 48 dp.
+/// Diálogo modal de confirmación con botones táctiles accesibles.
 Future<bool> showDsConfirmDialog(
   BuildContext context, {
   required String title,

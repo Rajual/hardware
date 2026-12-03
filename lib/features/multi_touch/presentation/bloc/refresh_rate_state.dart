@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-/// Estado de la demo de refresco de pantalla (Req. 7.11).
+/// Estado de la demo de refresco de pantalla.
 class RefreshRateState extends Equatable {
   const RefreshRateState({this.hz = 0});
 

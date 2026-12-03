@@ -91,16 +91,6 @@ void main() {
                     labelOf: (v) => v,
                     onSelected: (_) {},
                   ),
-                  const DsMissionChecklistCard(
-                    title: 'Misiones',
-                    missions: [
-                      DsMissionItem(
-                        title: 'Paso 1',
-                        subtitle: 'Realiza la prueba',
-                        done: true,
-                      ),
-                    ],
-                  ),
                 ],
               ),
             ),
@@ -110,7 +100,6 @@ void main() {
 
         expect(tester.takeException(), isNull);
         expect(find.text('Disponible'), findsOneWidget);
-        expect(find.text('1 / 1'), findsOneWidget);
       },
     );
   });

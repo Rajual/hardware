@@ -4,21 +4,21 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hardware/core/foundation/hardware_failure.dart';
 
-/// Textos del aviso de fallo al reanudar (Req. 13.4).
+/// Textos del aviso de fallo al reanudar.
 abstract final class DemoLifecycleStrings {
   static String resumeFailed(String name, String reason) =>
       'No se pudo reanudar $name: $reason';
 }
 
 /// Describe cómo una demo se integra con el [LifecycleCoordinator]
-/// (Req. 13.1-13.4, 13.8). Se pasa a `DemoScaffold.lifecycle`; con
+///. Se pasa a `DemoScaffold.lifecycle`; con
 /// [coordinator] nulo no hace nada.
 ///
 /// - [isActive] informa si la suscripción está entregando datos ahora.
 /// - [onPause] se invoca al pasar la app a segundo plano.
 /// - [onResume] se invoca solo para las suscripciones que estaban activas
-///   antes de la pausa; si lanza, el coordinador la marca inactiva y la demo
-///   muestra el motivo.
+/// antes de la pausa; si lanza, el coordinador la marca inactiva y la demo
+/// muestra el motivo.
 class DemoLifecycleBinding {
   const DemoLifecycleBinding({
     required this.coordinator,
@@ -82,7 +82,7 @@ class _BoundSubscription extends PausableSubscription {
 
 /// Envía [dispatch] y espera hasta [timeout] a que el Bloc emita un estado con
 /// error; en ese caso lanza el mensaje del fallo para que el coordinador
-/// marque la suscripción como inactiva (Req. 13.4).
+/// marque la suscripción como inactiva.
 Future<void> resumeAndCheck<S>(
   BlocBase<S> bloc,
   void Function() dispatch,
@@ -108,7 +108,7 @@ Future<void> resumeAndCheck<S>(
 }
 
 /// Wrapper around a pausable resource (usually a [StreamSubscription]) with a
-/// name and an "active" flag, used by `LifecycleCoordinator` (Req. 13.1-13.4).
+/// name and an "active" flag, used by `LifecycleCoordinator`.
 ///
 /// `resume` may throw (e.g. permission revoked while paused). In that case the
 /// subscription stays inactive and the error is propagated to the caller.
@@ -181,13 +181,13 @@ class ResumeFailure {
   final Object error;
   final StackTrace? stackTrace;
 
-  /// Human-readable reason shown by the demo (Req. 13.4).
+  /// Human-readable reason shown by the demo.
   String get reason => error.toString();
 }
 
 /// Pauses registered subscriptions on `paused` and resumes only those that
 /// were active before the pause, reporting failures per subscription
-/// (Req. 13.1-13.4, 13.8; Property 24).
+///.
 class LifecycleCoordinator {
   /// Creates the coordinator. When [attach] is true (default) it listens to
   /// the app lifecycle through [AppLifecycleListener]; tests may pass false

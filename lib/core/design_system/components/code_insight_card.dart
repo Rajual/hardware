@@ -6,7 +6,7 @@ import 'package:hardware/core/foundation/theory_topic.dart';
 import 'package:hardware/core/sensor/learning_texts.dart';
 
 /// Bloque "Cómo lo hace el código": fragmento real, archivo de origen y
-/// acceso opcional a la teoría relacionada (Req. 6.1–6.4).
+/// acceso opcional a la teoría relacionada.
 class CodeInsightCard extends StatelessWidget {
   const CodeInsightCard({required this.insight, this.onOpenTheory, super.key});
 

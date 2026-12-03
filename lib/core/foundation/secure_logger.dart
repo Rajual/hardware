@@ -1,6 +1,6 @@
 import 'dart:developer' as developer;
 
-/// Registro seguro que enmascara datos sensibles (Requisitos 8.17, 14.1).
+/// Registro seguro que enmascara datos sensibles.
 class SecureLogger {
   const SecureLogger._();
 

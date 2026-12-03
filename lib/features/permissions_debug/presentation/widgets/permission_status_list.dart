@@ -21,7 +21,7 @@ class DsPermissionStatusEntry {
   final DsTone tone;
 }
 
-/// Organismo O7: Tarjeta agrupada con filas de estado de permisos (Stitch ORG-05)
+/// Tarjeta agrupada con filas de estado de permisos
 /// con divisores hairline, caja de ícono mecanizada y badge semántico con punto.
 class DsPermissionStatusList extends StatelessWidget {
   const DsPermissionStatusList({

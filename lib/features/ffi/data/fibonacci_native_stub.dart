@@ -1,2 +1,2 @@
-/// Web: dart:ffi no está disponible (Req. 11.8).
+/// Web: dart:ffi no está disponible.
 int Function(int)? loadNativeFib() => null;

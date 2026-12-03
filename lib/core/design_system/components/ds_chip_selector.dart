@@ -4,8 +4,7 @@ import 'package:hardware/core/design_system/theme/ds_colors.dart';
 import 'package:hardware/core/design_system/theme/ds_spacing.dart';
 import 'package:hardware/core/design_system/theme/ds_typography.dart';
 
-/// Molécula M7: Selector segmentado en canal `#F1F5F9` con pestaña activa
-/// `#FFFFFF` y borde Cobalto (Stitch MOL·07) usando `ChoiceChip` ≥ 48 dp.
+/// Selector segmentado en contenedor redondeado con chips accesibles (mínimo 48 dp).
 class DsChipSelector<T> extends StatelessWidget {
   const DsChipSelector({
     required this.options,
@@ -43,16 +42,17 @@ class DsChipSelector<T> extends StatelessWidget {
           width: double.infinity,
           padding: const EdgeInsets.all(6),
           decoration: BoxDecoration(
-            color: ds.neutralBg,
-            borderRadius: BorderRadius.circular(12),
+            color: ds.highContrast ? ds.neutralBg : Colors.white,
+            borderRadius: BorderRadius.circular(28),
             border: Border.all(
-              color: ds.subtleBorder,
+              color: ds.highContrast ? ds.subtleBorder : const Color(0xFFE5E7EB),
               width: ds.highContrast ? 1.5 : 1.0,
             ),
           ),
           child: Wrap(
             spacing: DsSpacing.sm,
             runSpacing: DsSpacing.sm,
+            alignment: WrapAlignment.spaceEvenly,
             children: [
               for (final option in options)
                 ConstrainedBox(
@@ -60,32 +60,28 @@ class DsChipSelector<T> extends StatelessWidget {
                     minHeight: DsSpacing.minTouchTarget,
                   ),
                   child: ChoiceChip(
-                    backgroundColor: ds.neutralBg,
-                    selectedColor: ds.highContrast
-                        ? scheme.primary
-                        : Colors.white,
+                    showCheckmark: false,
+                    backgroundColor: ds.highContrast
+                        ? ds.neutralBg
+                        : Colors.transparent,
+                    selectedColor: scheme.primary,
                     side: BorderSide(
                       color: option == selected
                           ? scheme.primary
-                          : ds.subtleBorder,
-                      width: option == selected ? 1.5 : 1.0,
+                          : Colors.transparent,
                     ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: DsRadius.mdAll,
-                    ),
+                    shape: const StadiumBorder(),
                     label: Text(
                       labelOf(option),
                       style: TextStyle(
-                        fontSize: kMinFontSize,
+                        fontSize: 15,
                         fontWeight: option == selected
-                            ? FontWeight.w700
+                            ? FontWeight.w600
                             : FontWeight.w500,
                         fontFeatures: DsTypography.tabularFigures,
                         color: option == selected
-                            ? (ds.highContrast
-                                  ? scheme.onPrimary
-                                  : scheme.primary)
-                            : scheme.onSurface,
+                            ? scheme.onPrimary
+                            : scheme.onSurface.withValues(alpha: 0.78),
                       ),
                     ),
                     selected: option == selected,

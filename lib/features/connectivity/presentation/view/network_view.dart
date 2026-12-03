@@ -37,7 +37,7 @@ abstract final class NetworkStrings {
   };
 }
 
-/// Vista de la demo de red (Req. 8.1–8.4, Stitch Feature 08).
+/// Vista de la demo de red.
 class NetworkView extends StatelessWidget {
   const NetworkView({
     required this.createBloc,
@@ -127,26 +127,6 @@ class _NetworkBodyState extends State<_NetworkBody> {
             ],
           ),
           const SizedBox(height: DsSpacing.md),
-          DsMissionChecklistCard(
-            title: 'Reto de Diagnóstico de Enlace',
-            missions: [
-              DsMissionItem(
-                title: '1. Verificar transporte de red activo',
-                subtitle: 'Detecta una interfaz Wi-Fi, móvil o Ethernet.',
-                done: !none,
-              ),
-              DsMissionItem(
-                title: '2. Resolver dirección IP local',
-                subtitle: 'Confirma la asignación de dirección IPv4/IPv6.',
-                done: ip != null && ip.isNotEmpty,
-              ),
-              DsMissionItem(
-                title: '3. Revalidar enlace bajo demanda',
-                subtitle: 'Pulsa "Reintentar" para ejecutar un sondeo activo.',
-                done: _manualProbeDone,
-              ),
-            ],
-          ),
         ],
         if (state.failure != null) ...[
           const SizedBox(height: DsSpacing.md),

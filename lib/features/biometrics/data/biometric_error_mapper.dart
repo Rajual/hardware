@@ -2,7 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:hardware/core/foundation/hardware_failure.dart';
 import 'package:local_auth/local_auth.dart';
 
-/// Mapea un código de error de `local_auth` a un fallo tipado (Property 7).
+/// Mapea un código de error de `local_auth` a un fallo tipado.
 ///
 /// Función pura y total: todo código produce exactamente un [HardwareFailure].
 HardwareFailure mapLocalAuthCode(LocalAuthExceptionCode code) {

@@ -2,18 +2,18 @@ import 'dart:io';
 
 /// Valida la sincronización 1:1 entre los 21 features de `lib/features/*/platform/`
 /// y los archivos raíz del repositorio:
-///   1. Esquema canónico de `platform/` (`android/AndroidManifest.fragment.xml`,
-///      `ios/Info.plist.fragment`, `pubspec_dependencies.yaml`).
-///   2. Permisos `<uses-permission>` y `<uses-feature>` en `AndroidManifest.xml`
-///      (sin faltantes ni huérfanos).
-///   3. Claves de privacidad (`NS*UsageDescription` / `NFCReaderUsageDescription`)
-///      en `ios/Runner/Info.plist` (sin faltantes ni huérfanas).
-///   4. Versiones exactas de dependencias en `pubspec.yaml`.
-///   5. Paridad byte-a-byte de archivos nativos espejo (`platform/native/android/`
-///      y `platform/native/ios/`) contra `android/` e `ios/Runner/`.
+/// 1. Esquema canónico de `platform/` (`android/AndroidManifest.fragment.xml`,
+/// `ios/Info.plist.fragment`, `pubspec_dependencies.yaml`).
+/// 2. Permisos `<uses-permission>` y `<uses-feature>` en `AndroidManifest.xml`
+/// (sin faltantes ni huérfanos).
+/// 3. Claves de privacidad (`NS*UsageDescription` / `NFCReaderUsageDescription`)
+/// en `ios/Runner/Info.plist` (sin faltantes ni huérfanas).
+/// 4. Versiones exactas de dependencias en `pubspec.yaml`.
+/// 5. Paridad byte-a-byte de archivos nativos espejo (`platform/native/android/`
+/// y `platform/native/ios/`) contra `android/` e `ios/Runner/`.
 ///
 /// Uso:
-///   dart run tool/sync_platform_declarations.dart [--check]
+/// dart run tool/sync_platform_declarations.dart [--check]
 void main(List<String> args) {
   final featuresDir = Directory('lib/features');
   if (!featuresDir.existsSync()) {

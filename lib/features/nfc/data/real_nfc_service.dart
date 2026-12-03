@@ -13,7 +13,7 @@ import 'package:nfc_manager/nfc_manager_ios.dart';
 
 import '../domain/nfc_service.dart';
 
-/// NFC real con `nfc_manager` 4.x (Req. 8.11–8.14, 8.16, 15.3).
+/// NFC real con `nfc_manager` 4.x.
 ///
 /// Mantiene como máximo una sesión; cada operación termina siempre con
 /// `stopSession` (éxito, error, tiempo agotado o cancelación).

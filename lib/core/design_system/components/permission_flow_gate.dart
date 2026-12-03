@@ -20,7 +20,7 @@ abstract final class PermissionGateStrings {
       'que el sistema autoriza.';
 }
 
-/// Envuelve el contenido de una demo con el flujo Just-In-Time (Req. 12).
+/// Envuelve el contenido de una demo con el flujo Just-In-Time.
 ///
 /// Crea un [PermissionFlowBloc] que consulta el estado al abrirse la demo
 /// (nunca en el arranque de la app), muestra el [_JustificationDialog],
@@ -224,7 +224,7 @@ abstract final class _JustificationStrings {
 }
 
 /// Diálogo que explica el motivo de un permiso antes de solicitarlo al
-/// sistema (Req. 12.2, Stitch MOL·10). Reutilizable por todas las demos.
+/// sistema. Reutilizable por todas las demos.
 class _JustificationDialog extends StatelessWidget {
   const _JustificationDialog({required this.reason});
 

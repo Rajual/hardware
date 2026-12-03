@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-/// Directorio de destino del archivo (Req. 10.4).
+/// Directorio de destino del archivo.
 enum StorageLocation { documents, temporary }
 
 class StorageState extends Equatable {
@@ -17,7 +17,7 @@ class StorageState extends Equatable {
   final String? message;
   final bool isError;
 
-  /// Contenido leído (Req. 10.7); `null` si no se ha leído o no existe.
+  /// Contenido leído; `null` si no se ha leído o no existe.
   final String? content;
 
   StorageState copyWith({

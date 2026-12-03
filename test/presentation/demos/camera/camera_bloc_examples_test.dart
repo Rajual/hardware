@@ -113,7 +113,7 @@ void main() {
     );
   });
 
-  group('video y límite de 60 s (Req. 6.6)', () {
+  group('video y límite de 60 s', () {
     test('el límite por defecto es de 60 s', () {
       expect(CameraBloc(service: service).recordingLimit,
           const Duration(seconds: 60));
@@ -154,7 +154,7 @@ void main() {
       await bloc.close();
     });
 
-    test('fallo al detener (Req. 6.11): conserva archivos previos', () async {
+    test('fallo al detener: conserva archivos previos', () async {
       when(() => service.stopVideo())
           .thenAnswer((_) async => const Left(IoFailure('Error de E/S')));
       final bloc = CameraBloc(service: service)

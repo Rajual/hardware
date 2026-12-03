@@ -134,7 +134,7 @@ void main() {
     );
 
     blocTest<BleBloc, BleState>(
-      'conexión con éxito usa el límite de 15 s (Req. 8.8)',
+      'conexión con éxito usa el límite de 15 s',
       build: () {
         when(() => service.connect(any(), timeout: any(named: 'timeout')))
             .thenAnswer((_) async => _ok());
@@ -211,7 +211,7 @@ void main() {
     );
 
     blocTest<NfcBloc, NfcState>(
-      'lectura con éxito usa el límite de 30 s (Req. 8.13)',
+      'lectura con éxito usa el límite de 30 s',
       build: () {
         when(() => service.readTag(timeout: any(named: 'timeout')))
             .thenAnswer((_) async => const Right(tag));

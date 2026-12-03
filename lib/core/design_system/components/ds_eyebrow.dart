@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:hardware/core/design_system/theme/ds_spacing.dart';
 import 'package:hardware/core/design_system/theme/ds_typography.dart';
 
-/// Átomo A3: Etiqueta técnica superior (eyebrow) en mayúsculas con espaciado
-/// `0.06em` y punto de acento opcional (Stitch ATOM·03).
+/// Etiqueta técnica superior (eyebrow) en mayúsculas con espaciado
+/// `0.06em` y punto de acento opcional.
 class DsEyebrow extends StatelessWidget {
   const DsEyebrow({
     required this.text,

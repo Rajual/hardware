@@ -15,17 +15,17 @@ import 'audio_state.dart';
 export 'audio_event.dart';
 export 'audio_state.dart';
 
-/// Duración máxima de una grabación de audio: 5 minutos (Req. 9.6).
+/// Duración máxima de una grabación de audio: 5 minutos.
 const Duration kAudioRecordingLimit = Duration(minutes: 5);
 
-/// Plazo máximo para detener y liberar recursos al cerrar (Req. 9.12).
+/// Plazo máximo para detener y liberar recursos al cerrar.
 const Duration kAudioCloseBudget = Duration(milliseconds: 450);
 
-/// Borra archivos de audio temporales (Req. 14.8). Nunca debe lanzar.
+/// Borra archivos de audio temporales. Nunca debe lanzar.
 typedef AudioFilesDeleter =
     Future<DeletionReport> Function(Iterable<String> paths);
 
-/// BLoC de la demo de audio (Req. 9.1-9.6, 9.12, 14.7, 14.8).
+/// BLoC de la demo de audio.
 class AudioBloc extends Bloc<AudioEvent, AudioState> {
   AudioBloc({
     required AudioRecorderService recorder,
@@ -237,7 +237,7 @@ class AudioBloc extends Bloc<AudioEvent, AudioState> {
   String _describe(HardwareFailure f) => f.message;
 
   /// Detiene grabación y reproducción, libera recursos y borra los archivos
-  /// en menos de 500 ms (Req. 9.12, 14.8).
+  /// en menos de 500 ms.
   @override
   Future<void> close() async {
     _timer?.cancel();

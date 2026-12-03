@@ -43,7 +43,7 @@ abstract final class BleStrings {
   };
 }
 
-/// Vista de la demo BLE (Req. 8.5–8.10, 8.16, Stitch Feature 09).
+/// Vista de la demo BLE.
 class BleView extends StatelessWidget {
   const BleView({
     required this.createBloc,
@@ -257,26 +257,6 @@ class _BleContentState extends State<_BleContent> {
                 ),
               ),
             const SizedBox(height: 16),
-            DsMissionChecklistCard(
-              title: 'Reto Cazador de Balizas BLE',
-              missions: [
-                DsMissionItem(
-                  title: '1. Detectar periféricos en 2.4 GHz',
-                  subtitle: 'Inicia el escaneo y descubre al menos un nodo BLE.',
-                  done: state.devices.isNotEmpty,
-                ),
-                DsMissionItem(
-                  title: '2. Localizar baliza cercana (≥ -75 dBm)',
-                  subtitle: 'Acércate a un dispositivo para obtener señal fuerte.',
-                  done: hasStrongBeacon,
-                ),
-                DsMissionItem(
-                  title: '3. Seleccionar e interrogar nodo GATT',
-                  subtitle: 'Toca un dispositivo de la lista para iniciar conexión.',
-                  done: state.selectedId != null,
-                ),
-              ],
-            ),
           ],
         );
       },

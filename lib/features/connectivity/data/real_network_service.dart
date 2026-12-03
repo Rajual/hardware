@@ -15,7 +15,7 @@ typedef ConnectivityStream = Stream<List<ConnectivityResult>> Function();
 typedef WifiValueReader = Future<String?> Function();
 
 /// Servicio de red real con `connectivity_plus` y `network_info_plus`
-/// (Req. 8.1–8.4, 15.3). SSID e IP nunca se escriben en registros.
+///. SSID e IP nunca se escriben en registros.
 class RealNetworkService implements NetworkService {
   RealNetworkService({
     PermissionGateway? permissions,
@@ -102,7 +102,7 @@ class RealNetworkService implements NetworkService {
   }
 }
 
-/// Traduce los resultados de `connectivity_plus` al dominio (Req. 8.1).
+/// Traduce los resultados de `connectivity_plus` al dominio.
 Set<NetworkKind> mapConnectivity(List<ConnectivityResult> results) {
   final kinds = <NetworkKind>{};
   for (final r in results) {

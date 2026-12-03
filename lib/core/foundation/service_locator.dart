@@ -15,7 +15,7 @@ final GetIt serviceLocator = GetIt.instance;
 /// Registrador de dependencias por defecto.
 HardwareRegistrar? defaultHardwareRegistrar;
 
-/// Configura la inyección de dependencias (Req. 15.3, 15.4, 15.6, 15.9, 15.10).
+/// Configura la inyección de dependencias.
 HardwareRegistry setupServiceLocator({
   GetIt? locator,
   AppPlatform? platform,
@@ -66,11 +66,11 @@ Future<void> resetServiceLocator({GetIt? locator}) async {
 /// Destino de los mensajes ya enmascarados (sustituible en pruebas).
 typedef ErrorLogSink = void Function(String maskedMessage);
 
-/// Instala el manejo global de errores (Req. 13.9, 15.7).
+/// Instala el manejo global de errores.
 ///
 /// - `FlutterError.onError` y `PlatformDispatcher.onError` registran el error
-///   con [SecureLogger] (enmascarando IP, coordenadas, SSID y MAC) y evitan
-///   que la excepción termine la aplicación.
+/// con [SecureLogger] (enmascarando IP, coordenadas, SSID y MAC) y evitan
+/// que la excepción termine la aplicación.
 /// - Devuelve una función que restaura los manejadores previos.
 VoidCallback installGlobalErrorHandlers({
   ErrorLogSink? sink,

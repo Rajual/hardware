@@ -8,10 +8,10 @@ import '../domain/proximity_service.dart';
 typedef ProximityEventStreamFactory = Stream<dynamic> Function();
 
 /// Sensor de proximidad real vía EventChannel `hardware/proximity` (solo
-/// Android, Req. 7.6). El canal emite `true` o un mapa de telemetría física
+/// Android). El canal emite `true` o un mapa de telemetría física
 /// si hay un objeto cerca. Sin implementación nativa, devuelve un
 /// [UnsupportedFailure] tipado; nunca cambia a una implementación simulada
-/// (Req. 7.7).
+///.
 class RealProximityService implements ProximityService {
   RealProximityService({ProximityEventStreamFactory? streamFactory})
     : _factory = streamFactory ?? _defaultFactory;

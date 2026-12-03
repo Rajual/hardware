@@ -124,7 +124,7 @@ class DeletionResult extends Equatable {
   List<Object?> get props => [path, success];
 }
 
-/// Informe de borrado de datos (Requisitos 14.9, 14.10).
+/// Informe de borrado de datos.
 class DeletionReport extends Equatable {
   const DeletionReport({
     required this.status,

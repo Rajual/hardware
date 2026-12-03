@@ -3,7 +3,7 @@ import 'package:hardware/core/design_system/theme/ds_colors.dart';
 import 'package:hardware/core/design_system/theme/ds_spacing.dart';
 import 'package:hardware/core/design_system/theme/ds_typography.dart';
 
-/// Molécula M6: Contenedor terminal oscuro `#0F172A` (Stitch MOL·06)
+/// Contenedor terminal oscuro `#0F172A`
 /// con barra superior de consola, ruta de archivo y código monoespaciado.
 class DsCodeBlock extends StatelessWidget {
   const DsCodeBlock({

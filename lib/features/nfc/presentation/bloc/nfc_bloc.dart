@@ -13,13 +13,13 @@ import 'nfc_state.dart';
 export 'nfc_event.dart';
 export 'nfc_state.dart';
 
-/// Espera máxima de etiqueta (Req. 8.13).
+/// Espera máxima de etiqueta.
 const Duration kNfcSessionTimeout = Duration(seconds: 30);
 
-/// Tiempo máximo para cerrar la sesión al salir (Req. 8.16).
+/// Tiempo máximo para cerrar la sesión al salir.
 const Duration kNfcCloseBudget = Duration(milliseconds: 450);
 
-/// Demo NFC (Req. 8.11–8.14, 8.16, 8.17).
+/// Demo NFC.
 class NfcBloc extends Bloc<NfcEvent, NfcState> {
   NfcBloc({required NfcService service})
     : _service = service,
@@ -94,7 +94,7 @@ class NfcBloc extends Bloc<NfcEvent, NfcState> {
       values: [SensitiveValue(text)],
       name: 'nfc',
     );
-    // El texto del usuario se conserva en ambos casos (Req. 8.13).
+    // El texto del usuario se conserva en ambos casos.
     r.fold(
       (f) => emit(state.copyWith(activity: NfcActivity.idle, failure: f)),
       (_) => emit(

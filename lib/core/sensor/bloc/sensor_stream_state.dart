@@ -12,7 +12,7 @@ class SensorStreamState<T> extends Equatable {
 
   final T? lastSample;
 
-  /// Por defecto la de menor tasa de muestras (200 ms, Req. 13.5).
+  /// Por defecto la de menor tasa de muestras (200 ms).
   final SamplingRate rate;
   final bool subscriptionActive;
   final HardwareFailure? error;

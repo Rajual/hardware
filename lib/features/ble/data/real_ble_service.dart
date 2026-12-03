@@ -8,7 +8,7 @@ import 'package:hardware/core/foundation/result_guard.dart';
 
 import '../domain/ble_service.dart';
 
-/// BLE real con `flutter_blue_plus` (Req. 8.5–8.9, 8.16, 15.3).
+/// BLE real con `flutter_blue_plus`.
 ///
 /// [license] debe reflejar el uso real de la app según la licencia de
 /// `flutter_blue_plus`; por defecto se asume uso sin fines de lucro
@@ -72,7 +72,7 @@ class RealBleService implements BleService {
             },
           );
           await FlutterBluePlus.startScan(timeout: timeout);
-          // Respaldo del límite de escaneo en Dart (Req. 8.5).
+          // Respaldo del límite de escaneo en Dart.
           timer = Timer(timeout, finish);
         } on Object catch (e) {
           controller.add(left(mapExceptionToFailure(e)));

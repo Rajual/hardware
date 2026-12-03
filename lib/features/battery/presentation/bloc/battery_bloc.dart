@@ -9,7 +9,7 @@ import 'battery_state.dart';
 export 'battery_event.dart';
 export 'battery_state.dart';
 
-/// BLoC de la demo de batería (Req. 10.1, 10.2, 10.3, 10.14).
+/// BLoC de la demo de batería.
 ///
 /// Si el servicio real falla, se muestra el motivo tipado; un reintento
 /// vuelve a suscribirse al mismo servicio real (nunca cambia a una

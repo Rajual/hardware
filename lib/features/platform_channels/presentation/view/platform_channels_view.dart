@@ -23,7 +23,7 @@ abstract final class PlatformChannelsViewStrings {
 }
 
 /// Vista de Platform Channels y Direct JNI Interop (`package:jni` / `jnigen`)
-/// (Req. 11.1-11.5, 11.12, Stitch Feature 19).
+///.
 class PlatformChannelsView extends StatelessWidget {
   const PlatformChannelsView({this.onOpenTheory, this.onBack, super.key});
 
@@ -219,26 +219,6 @@ class PlatformChannelsView extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 16),
-              DsMissionChecklistCard(
-                title: 'Reto Puente Nativo & Direct JNI',
-                missions: [
-                  DsMissionItem(
-                    title: '1. Invocar Pigeon / Direct JNI (package:jni)',
-                    subtitle: 'Consulta android.os.Build y compara la latencia en µs.',
-                    done: info != null || jniSample != null,
-                  ),
-                  DsMissionItem(
-                    title: '2. Abrir flujo EventChannel',
-                    subtitle: 'Inicia la suscripción al contador nativo.',
-                    done: state.listening || state.lastTick != null,
-                  ),
-                  DsMissionItem(
-                    title: '3. Recibir ≥ 3 emisiones del kernel',
-                    subtitle: 'Mantén el stream abierto hasta superar 3 ticks.',
-                    done: (state.lastTick ?? 0) >= 3,
-                  ),
-                ],
-              ),
               const SizedBox(height: 16),
               const FederatedPluginsCard(),
               const SizedBox(height: 16),

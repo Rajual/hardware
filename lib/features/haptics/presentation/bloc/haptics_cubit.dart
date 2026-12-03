@@ -23,7 +23,7 @@ abstract final class HapticsStrings {
 /// Máximo de entradas conservadas en el registro visual.
 const int kHapticLogLimit = 50;
 
-/// Cubit de la demo de háptica (Req. 9.7-9.11).
+/// Cubit de la demo de háptica.
 class HapticsCubit extends Cubit<HapticsState> {
   HapticsCubit({required HapticsService service})
     : _service = service,
@@ -31,7 +31,7 @@ class HapticsCubit extends Cubit<HapticsState> {
 
   final HapticsService _service;
 
-  /// Comprueba el motor de vibración y registra si no existe (Req. 9.10).
+  /// Comprueba el motor de vibración y registra si no existe.
   Future<void> init() async {
     final result = await _service.hasVibrator();
     if (isClosed) return;
@@ -50,7 +50,7 @@ class HapticsCubit extends Cubit<HapticsState> {
   void setDuration(int ms) =>
       emit(state.copyWith(durationMs: clampHapticDuration(ms)));
 
-  /// Añade un segmento (máximo 10) (Req. 9.9).
+  /// Añade un segmento (máximo 10).
   void addSegment(int ms) {
     if (state.pattern.length >= kHapticMaxPatternSegments) return;
     emit(state.copyWith(pattern: [...state.pattern, clampHapticDuration(ms)]));

@@ -12,7 +12,7 @@ abstract final class PlatformViewsViewStrings {
   static String colorName(int i) => 'Color ${i + 1}';
 }
 
-/// Vista de Platform Views (Req. 11.9-11.11, Stitch Feature 20).
+/// Vista de Platform Views.
 class PlatformViewsView extends StatefulWidget {
   const PlatformViewsView({
     this.onOpenTheory,
@@ -141,26 +141,6 @@ class _PlatformViewsViewState extends State<PlatformViewsView> {
                 ),
               ),
               const SizedBox(height: 16),
-              DsMissionChecklistCard(
-                title: 'Reto Composición Híbrida',
-                missions: [
-                  const DsMissionItem(
-                    title: '1. Montar contenedor de vista nativa',
-                    subtitle: 'Incrusta la vista de plataforma en el árbol Flutter.',
-                    done: true,
-                  ),
-                  DsMissionItem(
-                    title: '2. Actualizar texto hacia la vista nativa',
-                    subtitle: 'Edita el campo de texto para propagar el cambio.',
-                    done: state.text != 'Vista nativa',
-                  ),
-                  DsMissionItem(
-                    title: '3. Cambiar color de superficie nativa',
-                    subtitle: 'Selecciona otra muestra cromática del panel.',
-                    done: state.color != kNativeViewColors.first,
-                  ),
-                ],
-              ),
             ],
           ),
         );

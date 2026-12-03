@@ -3,8 +3,7 @@ import 'package:hardware/core/design_system/theme/app_theme.dart';
 import 'package:hardware/core/design_system/theme/ds_colors.dart';
 import 'package:hardware/core/design_system/theme/ds_spacing.dart';
 
-/// Molécula M1: Banner semántico "Instrumental Nativo" (Stitch MOL·01)
-/// con radio 14px, borde hairline 1px, barra lateral de acento de 4px e ícono mecanizado.
+/// Banner semántico para mostrar avisos, advertencias o errores con acciones opcionales.
 class DsBanner extends StatelessWidget {
   const DsBanner({
     required this.message,

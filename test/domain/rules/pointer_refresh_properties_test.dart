@@ -15,10 +15,8 @@ PointerInput _decode(int v) {
 }
 
 void main() {
-  // Feature: native-hardware-showcase-app, Property 15: El contador de punteros nunca es negativo
-  // Validates: Requirements 7.9, 7.10
   Glados(any.list(any.intInRange(0, 24)), _cfg).test(
-    'Property 15: active >= 0, 0 tras retirar todos y se conserva el último gesto',
+    'active >= 0, 0 tras retirar todos y se conserva el último gesto',
     (codes) {
       final events = codes.map(_decode).toList();
       var state = const PointerState();
@@ -41,10 +39,8 @@ void main() {
     },
   );
 
-  // Feature: native-hardware-showcase-app, Property 16: Tasa de refresco a partir de duraciones de fotograma
-  // Validates: Requirements 7.11
   Glados2(any.intInRange(1, 1000), any.intInRange(1, 30), _cfg).test(
-    'Property 16: refreshRateHz = 1000/d para duración constante d ms',
+    'refreshRateHz = 1000/d para duración constante d ms',
     (dMs, count) {
       final durations = List.filled(count, Duration(milliseconds: dMs));
       final hz = refreshRateHz(durations);

@@ -25,7 +25,7 @@ abstract final class NfcStrings {
   static const String noRecords = 'La etiqueta no contiene registros NDEF.';
 }
 
-/// Vista de la demo NFC (Req. 8.11–8.14, 8.16, Stitch Feature 10).
+/// Vista de la demo NFC.
 class NfcView extends StatelessWidget {
   const NfcView({
     required this.createBloc,
@@ -208,26 +208,6 @@ class _NfcContentState extends State<_NfcContent> {
               ),
             ],
             const SizedBox(height: 16),
-            DsMissionChecklistCard(
-              title: 'Reto Laboratorio NDEF',
-              missions: [
-                DsMissionItem(
-                  title: '1. Activar campo de lectura/escritura',
-                  subtitle: 'Inicia una sesión de acoplamiento inductivo.',
-                  done: state.busy || state.tag != null || state.writeSucceeded,
-                ),
-                DsMissionItem(
-                  title: '2. Decodificar etiqueta NFC',
-                  subtitle: 'Lee la tecnología y registros NDEF de una tarjeta.',
-                  done: state.tag != null,
-                ),
-                DsMissionItem(
-                  title: '3. Grabar payload de texto NDEF',
-                  subtitle: 'Escribe un mensaje válido de 1 a 500 caracteres.',
-                  done: state.writeSucceeded,
-                ),
-              ],
-            ),
           ],
         );
       },

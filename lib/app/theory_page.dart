@@ -25,7 +25,7 @@ abstract final class TheoryStrings {
 }
 
 /// Sección teórica alimentada dinámicamente por los temas de cada feature
-/// (Req. 11.12, 14.11, 17.1–17.7, 17.11).
+///.
 class TheoryPage extends StatefulWidget {
   const TheoryPage({
     required this.topics,
@@ -343,7 +343,7 @@ class _PrivacySummary extends StatelessWidget {
   }
 }
 
-/// Template T4: Plantilla para páginas editoriales, de referencia técnica o
+/// Plantilla para páginas editoriales, de referencia técnica o
 /// diagnóstico del dispositivo con soporte de tecla Escape y almacenamiento
 /// de desplazamiento.
 class DsReferenceTemplate extends StatelessWidget {

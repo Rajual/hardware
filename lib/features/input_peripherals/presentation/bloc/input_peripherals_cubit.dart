@@ -7,10 +7,10 @@ import 'input_peripherals_state.dart';
 
 export 'input_peripherals_state.dart';
 
-/// Plazo sin eventos tras el cual se avisa en móvil (Req. 10.13).
+/// Plazo sin eventos tras el cual se avisa en móvil.
 const Duration kNoPeripheralsNoticeDelay = Duration(seconds: 10);
 
-/// Cubit de la demo de periféricos de entrada (Req. 10.10-10.14).
+/// Cubit de la demo de periféricos de entrada.
 ///
 /// En móvil ([isMobile]) arranca un temporizador de [noticeDelay]; si no
 /// llega ningún evento de teclado ni de puntero, muestra el aviso.

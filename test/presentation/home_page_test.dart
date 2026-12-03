@@ -15,7 +15,7 @@ import 'package:hardware/features/home/presentation/widgets/hardware_card.dart';
 
 import '../support/mocks/mock_permission_gateway.dart';
 
-/// Pruebas de widget del Menu_Principal (Req. 1.1, 1.2, 1.5, 1.8, 16.4).
+/// Pruebas de widget del Menu_Principal.
 void main() {
   late MockPermissionGateway gateway;
   late HomeBloc bloc;

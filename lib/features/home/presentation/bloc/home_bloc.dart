@@ -15,16 +15,15 @@ import 'home_state.dart';
 export 'home_event.dart';
 export 'home_state.dart';
 
-/// Plazo para consultar el permiso de una tarjeta (Req. 1.5).
+/// Plazo para consultar el permiso de una tarjeta.
 const Duration kPermissionQueryTimeout = Duration(seconds: 1);
 
 /// Calcula la disponibilidad real en el dispositivo (con `resolveAll`, sondas
-/// nativas y sondas de feature, 3 s por componente) y el permiso de cada
-/// tarjeta (Req. 1.1–1.9, 2.9, 15.10).
+/// nativas y sondas de cada feature) y consulta el estado de permisos de cada
+/// tarjeta sin solicitarlos al sistema.
 ///
-/// El estado inicial sale de la matriz de soporte, de forma inmediata; cada
-/// resultado posterior actualiza solo su parte. Nunca solicita permisos: solo
-/// los consulta.
+/// El estado inicial parte de `availabilityMatrix` de forma inmediata y cada
+/// resultado posterior actualiza únicamente su parte.
 class HomeBloc extends Bloc<HomeEvent, HomeState> {
   HomeBloc({
     required AppPlatform platform,

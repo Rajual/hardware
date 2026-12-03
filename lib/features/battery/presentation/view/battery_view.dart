@@ -25,7 +25,7 @@ abstract final class BatteryStrings {
 
 enum _DrainProfile { low5Hz, ui20Hz, high50HzGps }
 
-/// Página de la demo de batería: crea y libera el [BatteryBloc] (Req. 10.14).
+/// Página de la demo de batería: crea y libera el [BatteryBloc].
 class BatteryDemoPage extends StatelessWidget {
   const BatteryDemoPage({
     required this.service,

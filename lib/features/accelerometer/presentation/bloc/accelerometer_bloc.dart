@@ -14,7 +14,7 @@ import 'accelerometer_state.dart';
 export 'accelerometer_event.dart';
 export 'accelerometer_state.dart';
 
-/// BLoC de la demo de acelerómetro (Req. 4.1, 4.5, 4.7-4.9, 13.5, 13.6, 13.8).
+/// BLoC de la demo de acelerómetro.
 class AccelerometerBloc extends Bloc<AccelerometerEvent, AccelerometerState> {
   AccelerometerBloc({
     required AccelerometerService service,

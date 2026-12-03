@@ -17,7 +17,7 @@ void main() {
 
   setUp(() => storage = _MockStorage());
 
-  group('guardar (Req. 10.5)', () {
+  group('guardar', () {
     blocTest<StorageBloc, StorageState>(
       'éxito con texto válido',
       build: () {
@@ -81,7 +81,7 @@ void main() {
     );
   });
 
-  group('leer (Req. 10.6)', () {
+  group('leer', () {
     blocTest<StorageBloc, StorageState>(
       'éxito: muestra el contenido guardado',
       build: () {

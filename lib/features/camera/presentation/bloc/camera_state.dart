@@ -35,16 +35,16 @@ final class CameraState extends Equatable {
   final double zoomMax;
   final bool recording;
 
-  /// Tiempo transcurrido de grabación (Req. 6.4).
+  /// Tiempo transcurrido de grabación.
   final Duration elapsed;
   final CapturedMedia? photo;
   final CapturedMedia? video;
   final CapturedMedia? picked;
 
-  /// Aviso de límite de 60 s alcanzado (Req. 6.6).
+  /// Aviso de límite de 60 s alcanzado.
   final bool limitReached;
 
-  /// Último fallo; los archivos ya guardados se conservan (Req. 6.11).
+  /// Último fallo; los archivos ya guardados se conservan.
   final HardwareFailure? failure;
 
   CameraState copyWith({

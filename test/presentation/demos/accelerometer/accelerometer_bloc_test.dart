@@ -12,7 +12,7 @@ import 'package:mocktail/mocktail.dart';
 
 class _MockAccelerometerService extends Mock implements AccelerometerService {}
 
-/// Pruebas de `AccelerometerBloc` (Requisitos 4.1-4.9, 16.1).
+/// Pruebas de `AccelerometerBloc`.
 void main() {
   late _MockAccelerometerService service;
   late StreamController<Result<AccelSample>> controller;
@@ -24,7 +24,7 @@ void main() {
 
   setUp(() {
     service = _MockAccelerometerService();
-    // Broadcast: admite resuscripciones y `close()` sin oyentes.
+    // Broadcast: admite resuscripciones y `close` sin oyentes.
     controller = StreamController<Result<AccelSample>>.broadcast();
     when(() => service.watch(any())).thenAnswer((_) => controller.stream);
   });

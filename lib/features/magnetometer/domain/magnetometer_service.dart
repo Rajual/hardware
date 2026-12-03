@@ -27,7 +27,7 @@ const double kNorthHoldSeconds = 2;
 const double kMinFieldMicroTesla = 25;
 const double kMaxFieldMicroTesla = 65;
 
-/// Orientación de la brújula en grados enteros 0–359 (Req. 7.4).
+/// Orientación de la brújula en grados enteros 0–359.
 ///
 /// 0° = +X, crece hacia +Y. Entradas no finitas devuelven 0.
 int compassDegrees(double x, double y) {

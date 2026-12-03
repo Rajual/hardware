@@ -13,7 +13,7 @@ import 'network_state.dart';
 export 'network_event.dart';
 export 'network_state.dart';
 
-/// Demo de red (Req. 8.1–8.4, 8.17).
+/// Demo de red.
 class NetworkBloc extends Bloc<NetworkEvent, NetworkState> {
   NetworkBloc({required NetworkService service})
     : _service = service,

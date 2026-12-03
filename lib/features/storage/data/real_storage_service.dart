@@ -7,10 +7,10 @@ import 'package:path_provider/path_provider.dart';
 
 import '../domain/storage_service.dart';
 
-/// Mensaje cuando el archivo no existe (Req. 10.8).
+/// Mensaje cuando el archivo no existe.
 const String kNoSavedContentMessage = 'No hay contenido guardado';
 
-/// Traduce un error de E/S a un fallo con la causa (Req. 10.6).
+/// Traduce un error de E/S a un fallo con la causa.
 HardwareFailure mapStorageError(Object error) {
   if (error is FileSystemException) {
     final code = error.osError?.errorCode;
@@ -27,7 +27,7 @@ HardwareFailure mapStorageError(Object error) {
   return mapExceptionToFailure(error);
 }
 
-/// Implementación real con `path_provider` (Req. 10.4, 10.6, 10.7, 10.8).
+/// Implementación real con `path_provider`.
 ///
 /// Escribe en un archivo auxiliar y lo renombra, de modo que un fallo
 /// conserva el contenido previo. [directoryProvider] resuelve el directorio

@@ -18,7 +18,7 @@ class DsToneColors {
   final Color? border;
 }
 
-/// Extensión de tema con tokens semánticos "Instrumental Nativo" (Stitch)
+/// Extensión de tema con tokens semánticos "Instrumental Nativo"
 /// verificados WCAG AA (≥ 4.5:1) y AAA en alto contraste (≥ 7:1).
 @immutable
 class DsSemanticColors extends ThemeExtension<DsSemanticColors> {

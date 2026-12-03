@@ -20,10 +20,8 @@ bool _grantedLike(PermissionState s) =>
     s == PermissionState.granted || s == PermissionState.notRequired;
 
 void main() {
-  // Feature: native-hardware-showcase-app, Property 1: La etiqueta de tarjeta contiene nombre, disponibilidad y permiso y mide a lo sumo 80 caracteres
-  // Validates: Requirements 1.2, 18.2
   Glados3(any.letterOrDigits, any.availability, any.permissionState, _cfg).test(
-    'Property 1: cardLabel contiene los tres textos y <= 80 caracteres',
+    'cardLabel contiene los tres textos y <= 80 caracteres',
     (shortName, availability, permission) {
       final suffix =
           ', ${availabilityText(availability)}, ${permissionText(permission)}';
@@ -47,10 +45,8 @@ void main() {
     },
   );
 
-  // Feature: native-hardware-showcase-app, Property 2: Una demo solo se abre si el componente está disponible
-  // Validates: Requirements 1.3, 1.4, 17.4
   Glados(any.availability, _cfg).test(
-    'Property 2: canOpenDemo sii available; si no, motivo no vacío',
+    'canOpenDemo sii available; si no, motivo no vacío',
     (availability) {
       final expected = availability == Availability.available;
       ft.expect(canOpenDemo(availability), expected);
@@ -64,19 +60,15 @@ void main() {
     },
   );
 
-  // Feature: native-hardware-showcase-app, Property 5: availabilityText nunca usa la etiqueta "Simulado"
-  // Validates: Requirements 15.4, 15.9, 15.10
   Glados(any.availability, _cfg).test(
-    'Property 5: availabilityText nunca contiene "Simulado"',
+    'availabilityText nunca contiene "Simulado"',
     (availability) {
       ft.expect(availabilityText(availability), isNot(contains('Simulado')));
     },
   );
 
-  // Feature: native-hardware-showcase-app, Property 22: Flujo de permisos Just-In-Time
-  // Validates: Requirements 12.2, 12.3, 12.4, 12.5, 12.6, 12.7, 12.8
   Glados3(any.permissionState, any.bool, any.permissionState, _cfg).test(
-    'Property 22: decisión del flujo de permisos',
+    'decisión del flujo de permisos',
     (state, accepts, osResponse) {
       final o = permissionFlow(state, accepts, osResponse);
 
@@ -112,10 +104,8 @@ void main() {
     },
   );
 
-  // Feature: native-hardware-showcase-app, Property 27: El informe de borrado es incompleto sii algún borrado falló
-  // Validates: Requirements 14.8, 14.9, 14.10
   Glados(any.list(any.bool), _cfg).test(
-    'Property 27: incomplete sii algún fallo y se intentan todos los archivos',
+    'incomplete sii algún fallo y se intentan todos los archivos',
     (successes) {
       final results = [
         for (var i = 0; i < successes.length; i++)

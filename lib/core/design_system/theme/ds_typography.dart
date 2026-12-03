@@ -4,7 +4,7 @@ import 'package:hardware/core/design_system/theme/app_theme.dart';
 /// Estilos tipográficos semánticos del sistema de diseño "Instrumental Nativo".
 ///
 /// Todos respetan el mínimo accesible `kMinFontSize` (18 sp) e incorporan
-/// `FontFeature.tabularFigures()` para lecturas de telemetría sin saltos.
+/// `FontFeature.tabularFigures` para lecturas de telemetría sin saltos.
 abstract final class DsTypography {
   static const List<FontFeature> tabularFigures = [
     FontFeature.tabularFigures(),

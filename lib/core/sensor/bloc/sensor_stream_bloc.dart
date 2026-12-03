@@ -15,17 +15,17 @@ export 'sensor_stream_state.dart';
 /// Función que abre el stream de un sensor con la frecuencia dada.
 typedef SensorWatch<T> = Stream<Result<T>> Function(SamplingRate rate);
 
-/// BLoC genérico de las demos de sensores con suscripción (Req. 7.1, 7.2,
+/// BLoC genérico de las demos de sensores con suscripción (,
 /// 7.8, 7.12, 13.5, 13.6).
 ///
-/// - `restartable()` en los eventos de suscripción: un cambio de frecuencia
-///   cancela la suscripción previa y crea otra de inmediato (< 500 ms).
+/// - `restartable` en los eventos de suscripción: un cambio de frecuencia
+/// cancela la suscripción previa y crea otra de inmediato (< 500 ms).
 /// - Frecuencia por defecto: 200 ms (la de menor tasa).
 /// - [UiRateLimiter] a 30 emisiones/s hacia la interfaz.
 /// - Pausa/reanudación por ciclo de vida.
 /// - Un reintento vuelve a suscribirse al mismo sensor real; si vuelve a
-///   fallar, se muestra el mismo error tipado con la misma acción de
-///   reintento (nunca cambia a una implementación simulada).
+/// fallar, se muestra el mismo error tipado con la misma acción de
+/// reintento (nunca cambia a una implementación simulada).
 class SensorStreamBloc<T>
     extends Bloc<SensorStreamEvent, SensorStreamState<T>> {
   SensorStreamBloc({
@@ -124,7 +124,7 @@ class SensorStreamBloc<T>
     Emitter<SensorStreamState<T>> emit,
   ) async {
     await _cancel();
-    // Conserva la última muestra (Req. 7.12).
+    // Conserva la última muestra.
     emit(state.copyWith(subscriptionActive: false, error: event.failure));
   }
 

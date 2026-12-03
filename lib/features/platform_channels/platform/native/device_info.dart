@@ -1,6 +1,6 @@
 import 'package:pigeon/pigeon.dart';
 
-/// Definición única del canal de información del dispositivo (Req. 11.13).
+/// Definición única del canal de información del dispositivo.
 /// Regenerar con: dart run pigeon --input lib/features/platform_channels/platform/native/device_info.dart
 @ConfigurePigeon(
   PigeonOptions(

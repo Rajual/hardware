@@ -20,7 +20,7 @@ const String kStorageLimitMessage =
 const String kStorageSavedMessage = 'Archivo guardado correctamente.';
 const String kStorageNothingSavedMessage = 'No hay contenido guardado.';
 
-/// BLoC de la demo de almacenamiento (Req. 10.4-10.9).
+/// BLoC de la demo de almacenamiento.
 ///
 /// [serviceFor] resuelve el servicio según el directorio elegido.
 class StorageBloc extends Bloc<StorageEvent, StorageState> {

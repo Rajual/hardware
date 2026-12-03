@@ -10,7 +10,7 @@ import '../domain/geo_position.dart';
 import '../domain/gps_rules.dart';
 import '../domain/gps_service.dart';
 
-/// Tiempo máximo para obtener una posición (Req. 5.3).
+/// Tiempo máximo para obtener una posición.
 const Duration kGpsTimeout = Duration(seconds: 15);
 
 /// Implementación de [GpsService] sobre `geolocator`.

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hardware/core/design_system/design_system.dart';
 
-/// Plugin federado del proyecto con sus paquetes de plataforma (Req. 11.12).
+/// Plugin federado del proyecto con sus paquetes de plataforma.
 class FederatedPlugin {
   const FederatedPlugin(this.name, this.platformPackages);
   final String name;

@@ -8,10 +8,10 @@ import '../domain/device_info.dart';
 import '../domain/device_info_channel.dart';
 import 'device_info_api.g.dart';
 
-/// Tiempo máximo de la llamada al canal (Req. 11.2).
+/// Tiempo máximo de la llamada al canal.
 const Duration kDeviceInfoTimeout = Duration(seconds: 2);
 
-/// [DeviceInfoChannel] real basado en Pigeon (Req. 11.1, 11.2, 11.13).
+/// [DeviceInfoChannel] real basado en Pigeon.
 ///
 /// Sin canal nativo (`MissingPluginException`), devuelve un
 /// [UnsupportedFailure] tipado; nunca sustituye los datos por valores

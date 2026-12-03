@@ -43,10 +43,8 @@ String _mac(int code) => List.generate(
 String _ssid(int code) => 'Red${code}Casa';
 
 void main() {
-  // Feature: interactive-hardware-demos, Property 15: El explicador de fallos es total y distingue subtipos
-  // Validates: Requirements 7.1, 7.2, 7.3, 7.4, 7.5
   Glados2(any.intInRange(0, _subtypeCount), any.letters, _cfg).test(
-    'Property 15: causa y al menos una acción para cualquier fallo',
+    'causa y al menos una acción para cualquier fallo',
     (index, message) {
       final e = explainFailure(_failure(index, message));
       ft.expect(e.actions.isNotEmpty, isTrue);
@@ -62,14 +60,12 @@ void main() {
     },
   );
 
-  // Feature: interactive-hardware-demos, Property 15: El explicador de fallos es total y distingue subtipos
-  // Validates: Requirements 7.1, 7.5
   Glados3(
     any.intInRange(0, _subtypeCount),
     any.intInRange(0, _subtypeCount),
     any.letters,
     _cfg,
-  ).test('Property 15: subtipos distintos producen causas distintas', (
+  ).test('subtipos distintos producen causas distintas', (
     a,
     b,
     message,
@@ -83,14 +79,12 @@ void main() {
     }
   });
 
-  // Feature: interactive-hardware-demos, Property 16: El detalle técnico visible no contiene datos sensibles
-  // Validates: Requirements 7.8, 17.2
   Glados3(
     any.intInRange(0, _subtypeCount),
     any.intInRange(0, 1 << 20),
     any.letters,
     _cfg,
-  ).test('Property 16: el detalle técnico enmascarado no contiene datos '
+  ).test('el detalle técnico enmascarado no contiene datos '
       'sensibles', (index, code, prefix) {
     final coord = _coordinate(code);
     final ip = _ip(code);

@@ -9,17 +9,17 @@ sealed class SensorStreamEvent extends Equatable {
   List<Object?> get props => [];
 }
 
-/// Eventos que controlan la suscripción (se procesan con `restartable()`).
+/// Eventos que controlan la suscripción (se procesan con `restartable`).
 sealed class SensorSubscriptionEvent extends SensorStreamEvent {
   const SensorSubscriptionEvent();
 }
 
-/// La demo se abre: suscribe con la frecuencia por defecto (Req. 7.1).
+/// La demo se abre: suscribe con la frecuencia por defecto.
 final class SensorStarted extends SensorSubscriptionEvent {
   const SensorStarted();
 }
 
-/// El usuario cambia la frecuencia de muestreo (Req. 7.2).
+/// El usuario cambia la frecuencia de muestreo.
 final class SensorRateChanged extends SensorSubscriptionEvent {
   const SensorRateChanged(this.rate);
   final SamplingRate rate;
@@ -28,17 +28,17 @@ final class SensorRateChanged extends SensorSubscriptionEvent {
   List<Object?> get props => [rate];
 }
 
-/// Botón de reintento (Req. 7.12).
+/// Botón de reintento.
 final class SensorRetryRequested extends SensorSubscriptionEvent {
   const SensorRetryRequested();
 }
 
-/// La app pasa a segundo plano (Req. 13.2).
+/// La app pasa a segundo plano.
 final class SensorPaused extends SensorSubscriptionEvent {
   const SensorPaused();
 }
 
-/// La app vuelve a primer plano (Req. 13.3).
+/// La app vuelve a primer plano.
 final class SensorResumed extends SensorSubscriptionEvent {
   const SensorResumed();
 }

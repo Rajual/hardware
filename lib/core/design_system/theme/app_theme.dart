@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:hardware/core/design_system/theme/ds_colors.dart';
 
-/// Tamaño mínimo de tipografía en sp (Req. 17.8).
+/// Tamaño mínimo de tipografía en sp.
 const double kMinFontSize = 18;
 
 /// Par texto/fondo declarado en una paleta.
@@ -45,7 +45,7 @@ class AppPalette {
   final Color error;
   final Color onError;
 
-  /// Todos los pares texto/fondo declarados (Property 29).
+  /// Todos los pares texto/fondo declarados.
   List<ColorPair> get pairs => [
     ColorPair('texto/superficie', onSurface, surface),
     ColorPair(
@@ -63,9 +63,9 @@ class AppPalette {
   static const AppPalette standard = AppPalette(
     brightness: Brightness.light,
     minContrast: kMinContrastStandard,
-    primary: Color(0xFF0B57A4),
+    primary: Color(0xFF2563EB),
     onPrimary: Color(0xFFFFFFFF),
-    surface: Color(0xFFF8FAFC),
+    surface: Color(0xFFFAFAFA),
     onSurface: Color(0xFF0F172A),
     secondarySurface: Color(0xFFFFFFFF),
     onSecondarySurface: Color(0xFF0F172A),
@@ -208,11 +208,11 @@ abstract final class AppTheme {
   }
 }
 
-/// Grosor del indicador de foco (Req. 18.9).
+/// Grosor del indicador de foco.
 const double kFocusRingWidth = 3;
 
 /// Borde de un botón que se vuelve un anillo visible de [ring] al recibir el
-/// foco del teclado (Req. 18.9). Sin foco usa [base] si se indica.
+/// foco del teclado. Sin foco usa [base] si se indica.
 WidgetStateProperty<BorderSide?> focusRingSide(Color ring, {Color? base}) =>
     WidgetStateProperty.resolveWith<BorderSide?>((states) {
       if (states.contains(WidgetState.focused)) {
@@ -228,7 +228,7 @@ abstract final class ThemeStrings {
       'Activa una paleta con mayor contraste entre texto y fondo';
 }
 
-/// Estado de alto contraste, conservado durante la sesión (Req. 17.10).
+/// Estado de alto contraste, conservado durante la sesión.
 ///
 /// Al notificar, los widgets que lo escuchan se reconstruyen en el siguiente
 /// fotograma, muy por debajo del plazo de 500 ms. Es solo en memoria: se
@@ -246,10 +246,10 @@ class HighContrastController extends ValueNotifier<bool> {
   ThemeData get theme => AppTheme.forMode(highContrast: value);
 }
 
-/// Relación de contraste mínima para el tema estándar (Req. 18.5).
+/// Relación de contraste mínima para el tema estándar.
 const double kMinContrastStandard = 4.5;
 
-/// Relación de contraste mínima para el tema de alto contraste (Req. 17.9).
+/// Relación de contraste mínima para el tema de alto contraste.
 const double kMinContrastHigh = 7.0;
 
 /// Luminancia relativa WCAG de [color], en el rango [0, 1].

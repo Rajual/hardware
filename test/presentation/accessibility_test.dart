@@ -11,7 +11,7 @@ import 'package:hardware/features/home/domain/hardware_card_model.dart';
 import 'package:hardware/features/home/presentation/home_strings.dart';
 import 'package:hardware/features/home/presentation/widgets/hardware_card.dart';
 
-/// Pruebas de widget de accesibilidad (Req. 18.1, 18.2, 18.6, 18.7, 18.8).
+/// Pruebas de widget de accesibilidad.
 void main() {
   HardwareCardModel model(
     ComponentId id, {

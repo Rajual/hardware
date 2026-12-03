@@ -3,7 +3,7 @@ import 'package:hardware/core/design_system/theme/ds_colors.dart';
 import 'package:hardware/core/design_system/theme/ds_spacing.dart';
 import 'package:hardware/core/design_system/theme/ds_typography.dart';
 
-/// Átomo A1: Píldora semántica de estado ("Instrumental Nativo" Stitch)
+/// Píldora semántica de estado ("Instrumental Nativo" Stitch)
 /// con borde hairline de 1px, cifras tabulares y punto indicador opcional.
 class DsBadge extends StatelessWidget {
   const DsBadge({

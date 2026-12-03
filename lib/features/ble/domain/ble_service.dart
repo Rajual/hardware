@@ -11,7 +11,7 @@ class BleDevice {
 
 enum BleAdapterState { on, off, unauthorized, unsupported }
 
-/// Estado de la conexión con un dispositivo BLE (Req. 8.7).
+/// Estado de la conexión con un dispositivo BLE.
 enum BleConnectionStatus { connecting, connected, disconnected, failed }
 
 abstract interface class BleService {
@@ -20,7 +20,7 @@ abstract interface class BleService {
   Future<Result<void>> stopScan();
 
   /// Conecta con [deviceId]; `Right` solo si queda conectado antes de
-  /// [timeout] (Req. 8.8). En caso contrario cancela el intento y devuelve
+  /// [timeout]. En caso contrario cancela el intento y devuelve
   /// un fallo con el motivo.
   Future<Result<void>> connect(
     String deviceId, {
@@ -33,6 +33,6 @@ abstract interface class BleService {
   /// Abre los ajustes del sistema o solicita activación si la plataforma lo permite.
   Future<Result<void>> requestEnable();
 
-  /// Cierra todas las conexiones y recursos activos (Req. 8.16).
+  /// Cierra todas las conexiones y recursos activos.
   Future<void> closeSession();
 }

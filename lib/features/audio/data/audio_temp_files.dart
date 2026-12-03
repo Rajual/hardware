@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import 'package:hardware/core/foundation/feature_manifest.dart';
 
-/// Borra los archivos de audio generados por la demo (Req. 14.7, 14.8).
+/// Borra los archivos de audio generados por la demo.
 ///
 /// Intenta borrar todos aunque alguno falle. Un archivo inexistente (o una
 /// ruta simulada / Web) cuenta como borrado correcto. Nunca lanza.

@@ -16,11 +16,11 @@ abstract final class DemoScaffoldStrings {
   static const String back = 'Volver';
 }
 
-/// Envoltorio común de las demos (Req. 2.7, 13.1, 13.8, 17.5, 17.6, 18.8,
-/// Stitch TPL-01).
+/// Envoltorio común de las demos (,
+///.
 ///
 /// - Muestra el indicador de suscripción activa/inactiva ([DsLiveIndicator])
-///   cuando [subscriptionActive] no es nulo; se actualiza al reconstruirse.
+/// cuando [subscriptionActive] no es nulo; se actualiza al reconstruirse.
 /// - Ofrece un acceso visible al tema teórico mediante [onOpenTheory].
 /// - Vuelve a la pantalla anterior con la tecla Escape.
 /// - Ejecuta [onDispose] en `dispose` para cancelar suscripciones.
@@ -150,14 +150,23 @@ class _DemoScaffoldState extends State<DemoScaffold> {
           policy: ReadingOrderTraversalPolicy(),
           child: Scaffold(
             appBar: AppBar(
-              title: Text(widget.title),
-              bottom: PreferredSize(
-                preferredSize: const Size.fromHeight(1),
-                child: Divider(
-                  height: 1,
-                  thickness: 1,
-                  color: ds.subtleBorder,
-                ),
+              title: Row(
+                children: [
+                  Flexible(
+                    child: Text(
+                      widget.title,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  if (active != null) ...[
+                    const SizedBox(width: DsSpacing.sm),
+                    DsLiveIndicator(
+                      active: active,
+                      activeLabel: DemoScaffoldStrings.subscriptionActive,
+                      inactiveLabel: DemoScaffoldStrings.subscriptionInactive,
+                    ),
+                  ],
+                ],
               ),
               actions: [
                 if (onTheory != null)
@@ -167,55 +176,20 @@ class _DemoScaffoldState extends State<DemoScaffold> {
                     excludeSemantics: true,
                     child: TextButton.icon(
                       onPressed: onTheory,
-                      icon: const Icon(Icons.menu_book),
+                      icon: const Icon(Icons.menu_book_outlined, size: 18),
                       label: const Text(DemoScaffoldStrings.theory),
-                      style:
-                          TextButton.styleFrom(
-                            foregroundColor: Theme.of(
-                              context,
-                            ).appBarTheme.foregroundColor,
-                            minimumSize: const Size(48, 48),
-                          ).copyWith(
-                            side: focusRingSide(
-                              Theme.of(context).colorScheme.onSurface,
-                            ),
-                          ),
+                      style: TextButton.styleFrom(
+                        foregroundColor: Theme.of(
+                          context,
+                        ).appBarTheme.foregroundColor,
+                        minimumSize: const Size(48, 48),
+                      ),
                     ),
                   ),
                 ...widget.actions,
               ],
             ),
-            body: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (active != null)
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: DsSpacing.lg,
-                      vertical: DsSpacing.sm,
-                    ),
-                    decoration: BoxDecoration(
-                      color: ds.highContrast ? ds.neutralBg : Colors.white,
-                      border: Border(
-                        bottom: BorderSide(color: ds.subtleBorder),
-                      ),
-                    ),
-                    child: Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        DsLiveIndicator(
-                          active: active,
-                          activeLabel: DemoScaffoldStrings.subscriptionActive,
-                          inactiveLabel:
-                              DemoScaffoldStrings.subscriptionInactive,
-                        ),
-                      ],
-                    ),
-                  ),
-                Expanded(child: widget.body),
-              ],
-            ),
+            body: widget.body,
           ),
         ),
       ),
@@ -223,8 +197,8 @@ class _DemoScaffoldState extends State<DemoScaffold> {
   }
 }
 
-/// Átomo A7: Indicador visual y semántico de suscripción activa/inactiva
-/// (Stitch ATOM·07: punto esmeralda activo / carmesí inactivo).
+/// Indicador visual y semántico de suscripción activa/inactiva
+///.
 class DsLiveIndicator extends StatelessWidget {
   const DsLiveIndicator({
     required this.active,
@@ -253,7 +227,7 @@ class DsLiveIndicator extends StatelessWidget {
   }
 }
 
-/// Template T2: Plantilla estándar para demos de sensores con telemetría viva,
+/// Plantilla estándar para demos de sensores con telemetría viva,
 /// visualización, retos y controles de muestreo.
 class DsSensorLabTemplate extends StatelessWidget {
   const DsSensorLabTemplate({
@@ -288,16 +262,16 @@ class DsSensorLabTemplate extends StatelessWidget {
       onDispose: onDispose,
       actions: actions,
       body: ListView.separated(
-        padding: DsSpacing.pagePadding,
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
         itemCount: sections.length,
-        separatorBuilder: (_, _) => const SizedBox(height: DsSpacing.lg),
+        separatorBuilder: (_, _) => const SizedBox(height: DsSpacing.md),
         itemBuilder: (_, index) => sections[index],
       ),
     );
   }
 }
 
-/// Template T3: Plantilla estándar para demos orientadas a acciones, captura
+/// Plantilla estándar para demos orientadas a acciones, captura
 /// multimedia, sesiones de radio o almacenamiento.
 class DsActionDemoTemplate extends StatelessWidget {
   const DsActionDemoTemplate({

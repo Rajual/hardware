@@ -27,7 +27,7 @@ class GpsState extends Equatable {
   final bool tracking;
   final bool loading;
 
-  /// Oculto por defecto (Requisito 5.12).
+  /// Oculto por defecto.
   final bool coordinatesVisible;
 
   /// `true` cuando la UI debe mostrar el diálogo de consentimiento IP.
