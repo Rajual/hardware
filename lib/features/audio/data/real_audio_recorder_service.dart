@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:hardware/core/foundation/hardware_failure.dart';
 import 'package:hardware/core/foundation/result_guard.dart';
 import 'package:path_provider/path_provider.dart';
@@ -24,8 +25,11 @@ class RealAudioRecorderService implements AudioRecorderService {
   final Future<String> Function() _tempPath;
 
   static Future<String> _defaultTempPath() async {
-    final dir = await getTemporaryDirectory();
     final ms = DateTime.now().millisecondsSinceEpoch;
+    if (kIsWeb) {
+      return 'audio_demo_$ms.webm';
+    }
+    final dir = await getTemporaryDirectory();
     return '${dir.path}/audio_demo_$ms.m4a';
   }
 
@@ -35,7 +39,10 @@ class RealAudioRecorderService implements AudioRecorderService {
       throw const DeviceBusyFailure('El micrófono ya está en uso');
     }
     final path = await _tempPath();
-    await _recorder.start(const RecordConfig(), path: path);
+    const config = kIsWeb
+        ? RecordConfig(encoder: AudioEncoder.opus)
+        : RecordConfig();
+    await _recorder.start(config, path: path);
   });
 
   @override

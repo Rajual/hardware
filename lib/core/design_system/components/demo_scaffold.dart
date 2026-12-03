@@ -326,6 +326,7 @@ class DsActionDemoTemplate extends StatelessWidget {
     this.onDispose,
     this.actions = const [],
     this.padded = false,
+    this.maxWidth = 960,
     super.key,
   });
 
@@ -338,6 +339,7 @@ class DsActionDemoTemplate extends StatelessWidget {
   final FutureOr<void> Function()? onDispose;
   final List<Widget> actions;
   final bool padded;
+  final double maxWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -349,12 +351,22 @@ class DsActionDemoTemplate extends StatelessWidget {
       onBack: onBack,
       onDispose: onDispose,
       actions: actions,
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 900),
-          child: padded
-              ? Padding(padding: DsSpacing.pagePadding, child: body)
-              : body,
+      body: LayoutBuilder(
+        builder: (context, constraints) => Center(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: maxWidth),
+            child: padded
+                ? Padding(
+                    padding: constraints.maxWidth >= 720
+                        ? const EdgeInsets.symmetric(
+                            horizontal: 24,
+                            vertical: 20,
+                          )
+                        : DsSpacing.pagePadding,
+                    child: body,
+                  )
+                : body,
+          ),
         ),
       ),
     );

@@ -9,6 +9,7 @@ import 'package:hardware/core/platform/permission_gateway.dart';
 import 'package:network_info_plus/network_info_plus.dart' as nip;
 
 import '../domain/network_service.dart';
+import 'web_network_probe_bridge.dart';
 
 typedef ConnectivityChecker = Future<List<ConnectivityResult>> Function();
 typedef ConnectivityStream = Stream<List<ConnectivityResult>> Function();
@@ -67,11 +68,15 @@ class RealNetworkService implements NetworkService {
     } else {
       cause = SsidUnavailableCause.platformRestriction;
     }
+    final webMetrics = readWebNetworkMetrics();
     return NetworkInfo(
       kinds: kinds,
       ssid: ssid,
       ipAddress: ip,
       ssidCause: cause,
+      effectiveType: webMetrics.effectiveType,
+      downlinkMbps: webMetrics.downlinkMbps,
+      rttMs: webMetrics.rttMs,
     );
   }
 

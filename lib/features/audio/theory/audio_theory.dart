@@ -43,7 +43,10 @@ const CodeInsight audioCodeInsight = CodeInsight(
       throw const DeviceBusyFailure('El micrófono ya está en uso');
     }
     final path = await _tempPath();
-    await _recorder.start(const RecordConfig(), path: path);
+    const config = kIsWeb
+        ? RecordConfig(encoder: AudioEncoder.opus)
+        : RecordConfig();
+    await _recorder.start(config, path: path);
   });''',
   summaryLabel: 'Código que inicia la grabación de micrófono en un archivo del directorio temporal',
   relatedDemo: ComponentId.audio,

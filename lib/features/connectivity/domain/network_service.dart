@@ -17,6 +17,9 @@ class NetworkInfo {
     this.ssid,
     this.ipAddress,
     this.ssidCause,
+    this.effectiveType,
+    this.downlinkMbps,
+    this.rttMs,
   });
   final Set<NetworkKind> kinds;
 
@@ -28,6 +31,15 @@ class NetworkInfo {
 
   /// Motivo por el que [ssid] es nulo; `null` si no aplica.
   final SsidUnavailableCause? ssidCause;
+
+  /// Perfil de enlace en Web (`4g`, `3g`, etc.) vía `navigator.connection`.
+  final String? effectiveType;
+
+  /// Ancho de banda estimado en Mbps en Web.
+  final double? downlinkMbps;
+
+  /// Latencia estimada (RTT) en ms en Web.
+  final int? rttMs;
 }
 
 abstract interface class NetworkService {

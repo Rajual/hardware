@@ -5,11 +5,14 @@ platform_files:
   - lib/features/connectivity/platform/web/connectivity_probe_web.dart
   - lib/features/connectivity/platform/web/index.html.fragment
   - lib/features/connectivity/platform/web/permissions.fragment.json
+  - lib/features/connectivity/platform/web/web_network_probe.dart
 shared_native_files:
   []
 dart_files:
   - lib/features/connectivity/connectivity_feature.dart
   - lib/features/connectivity/data/real_network_service.dart
+  - lib/features/connectivity/data/web_network_probe_bridge.dart
+  - lib/features/connectivity/data/web_network_probe_stub.dart
   - lib/features/connectivity/domain/network_service.dart
   - lib/features/connectivity/presentation/bloc/network_bloc.dart
   - lib/features/connectivity/presentation/bloc/network_event.dart
