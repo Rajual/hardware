@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" width="900" height="280" font-family="Inter, system-ui, -apple-system, sans-serif">
+  <rect width="900" height="280" rx="16" fill="#F8FAFC"/>
+  <text x="450" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#0F172A">4. Memoria y Fugas (Devolver las «sillas prestadas»)</text>
+  <text x="450" y="60" text-anchor="middle" font-size="13" fill="#475569">Prueba en DevTools → Memory: entrar y salir 10 veces de Cámara/Audio/Bluetooth y pulsar GC</text>
+
+  <!-- Healthy Memory Chart -->
+  <rect x="45" y="85" width="390" height="165" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="240" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#047857">Sano: Streams y punteros cerrados</text>
+  <polyline points="75,215 115,155 150,215 190,155 225,215 265,155 300,215 395,215" fill="none" stroke="#10B981" stroke-width="3.5" stroke-linejoin="round"/>
+  <text x="240" y="238" text-anchor="middle" font-size="12" fill="#065F46">Tras GC vuelve al nivel inicial (sin fuga)</text>
+
+  <!-- Leaky Memory Chart -->
+  <rect x="465" y="85" width="390" height="165" rx="12" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="2"/>
+  <text x="660" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#B91C1C">Fuga (Leak): Olvida hacer dispose/release</text>
+  <polyline points="495,220 535,190 570,200 610,170 645,180 685,150 720,160 760,130 815,120" fill="none" stroke="#EF4444" stroke-width="3.5" stroke-linejoin="round"/>
+  <text x="660" y="238" text-anchor="middle" font-size="12" fill="#7F1D1D">Sube en escalera cada vez que entras y sales</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" width="900" height="260" font-family="Inter, system-ui, -apple-system, sans-serif">
+  <rect width="900" height="260" rx="16" fill="#F8FAFC"/>
+  <text x="450" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#0F172A">3. Control de Avalancha (Backpressure / Rate Limiter)</text>
+  <text x="450" y="60" text-anchor="middle" font-size="13" fill="#475569">Analogía del embudo: protege la batería y evita redibujar la pantalla 200 veces por segundo</text>
+
+  <!-- Sensor 200 Hz -->
+  <rect x="45" y="95" width="220" height="115" rx="12" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="2"/>
+  <text x="155" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="#B91C1C">Grifo del Sensor</text>
+  <text x="155" y="154" text-anchor="middle" font-size="22" font-weight="800" fill="#DC2626">200 eventos/s</text>
+  <text x="155" y="182" text-anchor="middle" font-size="12" fill="#7F1D1D">Acelerómetro / Giroscopio</text>
+
+  <text x="295" y="158" text-anchor="middle" font-size="26" font-weight="700" fill="#64748B">→</text>
+
+  <!-- Funnel UiRateLimiter -->
+  <polygon points="330,95 570,95 505,210 395,210" fill="#2563EB" opacity="0.92"/>
+  <text x="450" y="138" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">Embudo</text>
+  <text x="450" y="160" text-anchor="middle" font-size="14" font-weight="600" fill="#DBEAFE">UiRateLimiter</text>
+  <text x="450" y="185" text-anchor="middle" font-size="11" fill="#EFF6FF">Descarta exceso</text>
+
+  <text x="605" y="158" text-anchor="middle" font-size="26" font-weight="700" fill="#64748B">→</text>
+
+  <!-- UI 30 Hz -->
+  <rect x="635" y="95" width="220" height="115" rx="12" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+  <text x="745" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="#047857">Pantalla Fluida</text>
+  <text x="745" y="154" text-anchor="middle" font-size="22" font-weight="800" fill="#059669">≤ 30 rebuilds/s</text>
+  <text x="745" y="182" text-anchor="middle" font-size="12" fill="#065F46">Menor CPU y menor batería</text>
+</svg>

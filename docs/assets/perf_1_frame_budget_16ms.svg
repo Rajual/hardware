@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" font-family="Inter, system-ui, -apple-system, sans-serif">
+  <rect width="900" height="300" rx="16" fill="#F8FAFC"/>
+  <text x="450" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#0F172A">1. La Regla de los 16.6 ms (60 fotos por segundo = 60 FPS)</text>
+  <text x="450" y="60" text-anchor="middle" font-size="13" fill="#475569">Cada fotograma debe calcularse (UI) y pintarse (Raster) antes de la línea roja — medir siempre con flutter run --profile</text>
+
+  <!-- Threshold line -->
+  <line x1="70" y1="125" x2="830" y2="125" stroke="#EF4444" stroke-width="2.5" stroke-dasharray="7,5"/>
+  <text x="830" y="117" text-anchor="end" font-size="12" font-weight="700" fill="#DC2626">Límite: 16.6 ms (60 Hz)</text>
+
+  <!-- Baseline -->
+  <line x1="70" y1="235" x2="830" y2="235" stroke="#94A3B8" stroke-width="2"/>
+
+  <!-- Frame 1 (OK) -->
+  <rect x="105" y="170" width="60" height="65" rx="6" fill="#10B981"/>
+  <text x="135" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">9 ms</text>
+  <text x="135" y="255" text-anchor="middle" font-size="12" fill="#334155">Foto 1</text>
+
+  <!-- Frame 2 (OK) -->
+  <rect x="215" y="155" width="60" height="80" rx="6" fill="#10B981"/>
+  <text x="245" y="145" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">11 ms</text>
+  <text x="245" y="255" text-anchor="middle" font-size="12" fill="#334155">Foto 2</text>
+
+  <!-- Frame 3 (JANK) -->
+  <rect x="325" y="85" width="60" height="150" rx="6" fill="#EF4444"/>
+  <text x="355" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="#DC2626">26 ms ¡JANK!</text>
+  <text x="355" y="255" text-anchor="middle" font-size="12" font-weight="700" fill="#DC2626">Foto 3 (Tirón)</text>
+
+  <!-- Frame 4 (OK) -->
+  <rect x="435" y="165" width="60" height="70" rx="6" fill="#10B981"/>
+  <text x="465" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">10 ms</text>
+  <text x="465" y="255" text-anchor="middle" font-size="12" fill="#334155">Foto 4</text>
+
+  <!-- Explanation box -->
+  <rect x="545" y="140" width="285" height="85" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="562" y="165" font-size="13" font-weight="700" fill="#0F172A">DevTools → Performance</text>
+  <text x="562" y="185" font-size="12" fill="#334155">• Verde (&lt; 16.6 ms): animación fluida</text>
+  <text x="562" y="205" font-size="12" fill="#DC2626">• Rojo (&gt; 16.6 ms): salto visual visible</text>
+</svg>

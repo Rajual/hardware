@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" font-family="Inter, system-ui, -apple-system, sans-serif">
+  <rect width="900" height="480" rx="16" fill="#F8FAFC"/>
+  <text x="450" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">Pirámide de Pruebas en Hardware Nativo</text>
+  <text x="450" y="66" text-anchor="middle" font-size="14" fill="#475569">De lo más rápido y frecuente (base) al dispositivo físico real (cima)</text>
+
+  <!-- Layer 4 (Top): Dispositivo Real -->
+  <polygon points="450,95 360,175 540,175" fill="#F59E0B" opacity="0.92"/>
+  <text x="450" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">4. Teléfono Real</text>
+  <text x="565" y="140" font-size="14" font-weight="600" fill="#0F172A">Vuelo real (integration_test + adb)</text>
+  <text x="565" y="160" font-size="12" fill="#475569">Prueba el hardware físico, permisos y batería reales.</text>
+
+  <!-- Layer 3: Código Nativo -->
+  <polygon points="352,185 548,185 605,255 295,255" fill="#6366F1" opacity="0.92"/>
+  <text x="450" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">3. Código Nativo (C / Kotlin / Swift)</text>
+  <text x="620" y="218" font-size="14" font-weight="600" fill="#0F172A">Piezas del motor por separado</text>
+  <text x="620" y="238" font-size="12" fill="#475569">JUnit, XCTest y pruebas C/FFI sin levantar Flutter.</text>
+
+  <!-- Layer 2: Mensajero Simulado -->
+  <polygon points="287,265 613,265 675,335 225,335" fill="#2563EB" opacity="0.92"/>
+  <text x="450" y="306" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">2. Mensajero Simulado (Mock MethodChannel)</text>
+  <text x="690" y="298" font-size="14" font-weight="600" fill="#0F172A">Simulador de vuelo</text>
+  <text x="690" y="318" font-size="12" fill="#475569">Actor de doblaje que imita errores y respuestas del SO.</text>
+
+  <!-- Layer 1 (Base): Laboratorio Dart -->
+  <polygon points="217,345 683,345 750,425 150,425" fill="#10B981" opacity="0.92"/>
+  <text x="450" y="390" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">1. Laboratorio Dart (Unit &amp; Property Tests)</text>
+  <text x="450" y="454" text-anchor="middle" font-size="13" fill="#475569">Base rápida: prueba 100+ escenarios aleatorios y reglas puras en milisegundos sin teléfono.</text>
+</svg>
