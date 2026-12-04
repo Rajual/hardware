@@ -22,6 +22,7 @@ import com.example.hardware.probes.PlatformChannelsProbe
 import com.example.hardware.probes.PlatformViewsProbe
 import com.example.hardware.probes.ProximityProbe
 import com.example.hardware.probes.StorageProbe
+import com.example.hardware.probes.TemperatureProbe
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
@@ -64,6 +65,7 @@ object HardwareProbeRegistrar {
                             "platformChannels" to PlatformChannelsProbe.probe(),
                             "ffi" to FfiProbe.probe(),
                             "platformViews" to PlatformViewsProbe.probe(),
+                            "temperature" to TemperatureProbe.probe(appContext),
                         ),
                     )
                 } catch (t: Throwable) {

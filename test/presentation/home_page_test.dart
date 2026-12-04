@@ -106,10 +106,10 @@ void main() {
         verifyCards(tester);
       });
 
-      testWidgets('muestra las 21 tarjetas', (tester) async {
+      testWidgets('muestra las 22 tarjetas', (tester) async {
         await pumpHome(tester, entry.value);
-        expect(find.byType(HardwareCard), findsNWidgets(21));
-        expect(ComponentId.values.length, 21);
+        expect(find.byType(HardwareCard), findsNWidgets(22));
+        expect(ComponentId.values.length, 22);
       });
 
       testWidgets('ordena Biometría, Acelerómetro y GPS primero', (
@@ -195,7 +195,7 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.text(HomeStrings.hardwareSummary(20, 21)),
+        find.text(HomeStrings.hardwareSummary(21, 22)),
         findsOneWidget,
       );
     },
@@ -205,7 +205,7 @@ void main() {
     'filtra tarjetas por categoría, búsqueda de texto y permite limpiar filtros',
     (tester) async {
       await pumpHome(tester, const Size(1200, 900));
-      expect(find.byType(HardwareCard), findsNWidgets(21));
+      expect(find.byType(HardwareCard), findsNWidgets(22));
 
       // Filtrar por categoría "Nativo (3)"
       await tester.tap(find.byKey(const ValueKey('home_category_native')));
@@ -235,7 +235,7 @@ void main() {
 
       await tester.tap(find.byKey(const Key('home_clear_filters_button')));
       await tester.pumpAndSettle();
-      expect(find.byType(HardwareCard), findsNWidgets(21));
+      expect(find.byType(HardwareCard), findsNWidgets(22));
     },
   );
 }

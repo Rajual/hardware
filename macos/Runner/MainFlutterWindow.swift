@@ -13,6 +13,7 @@ class MainFlutterWindow: NSWindow {
     DeviceInfoRegistrar.register(controller: flutterViewController)
     TickerRegistrar.register(controller: flutterViewController)
     NativeViewRegistrar.register(controller: flutterViewController)
+    TemperatureRegistrar.register(controller: flutterViewController)
 
     super.awakeFromNib()
   }

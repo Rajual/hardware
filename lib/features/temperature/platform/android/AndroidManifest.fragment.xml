@@ -1,0 +1,4 @@
+<!-- [FEATURE: temperature] No requiere permisos adicionales en AndroidManifest.xml.
+     Requiere TemperatureRegistrar en MainActivity.kt. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+</manifest>

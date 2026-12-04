@@ -38,7 +38,7 @@ void main() {
       expect(ids.toSet().length, ids.length);
     });
 
-    test('los 21 módulos de hardware tienen al menos un CodeInsight real', () {
+    test('los 22 módulos de hardware tienen al menos un CodeInsight real', () {
       for (final id in ComponentId.values) {
         expect(
           codeInsightFor(id),

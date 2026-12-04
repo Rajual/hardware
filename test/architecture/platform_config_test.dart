@@ -115,7 +115,7 @@ void main() {
     const platforms = ['android', 'ios', 'macos', 'linux', 'windows', 'web'];
     const nonHardware = {'home', 'permissions_debug', '_template'};
 
-    test('Los 21 features tienen files.yaml válido en las 6 plataformas', () {
+    test('Los 22 features tienen files.yaml válido en las 6 plataformas', () {
       final featureDirs = Directory('lib/features')
           .listSync()
           .whereType<Directory>()
@@ -127,7 +127,7 @@ void main() {
           })
           .toList();
 
-      expect(featureDirs.length, 21);
+      expect(featureDirs.length, 22);
 
       for (final dir in featureDirs) {
         for (final plat in platforms) {

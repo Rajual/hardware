@@ -9,6 +9,7 @@ import 'package:hardware/features/gps/platform/web/gps_probe_web.dart';
 import 'package:hardware/features/platform_channels/platform/web/platform_channels_probe_web.dart';
 import 'package:hardware/features/platform_views/platform/web/platform_views_probe_web.dart';
 import 'package:hardware/features/storage/platform/web/storage_probe_web.dart';
+import 'package:hardware/features/temperature/platform/web/temperature_probe_web.dart';
 
 typedef WebProbeFn = HardwareProbeDetail Function();
 
@@ -23,5 +24,6 @@ DeviceHardwareProbe createAppDeviceProbe() => const WebDeviceHardwareProbe(
     ComponentId.platformChannels: probePlatformChannelsWeb,
     ComponentId.platformViews: probePlatformViewsWeb,
     ComponentId.storage: probeStorageWeb,
+    ComponentId.temperature: probeTemperatureWeb,
   },
 );

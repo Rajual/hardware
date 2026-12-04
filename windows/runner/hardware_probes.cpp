@@ -10,6 +10,7 @@
 #include "../../lib/features/connectivity/platform/windows/connectivity_probe_windows.h"
 #include "../../lib/features/platform_channels/platform/windows/platform_channels_probe_windows.h"
 #include "../../lib/features/storage/platform/windows/storage_probe_windows.h"
+#include "../../lib/features/temperature/platform/windows/temperature_probe_windows.h"
 
 void RegisterWindowsHardwareProbes(flutter::FlutterEngine* engine) {
   auto* messenger = engine->messenger();
@@ -32,6 +33,8 @@ void RegisterWindowsHardwareProbes(flutter::FlutterEngine* engine) {
         flutter::EncodableValue(ProbeConnectivityWindows());
     map[flutter::EncodableValue("platformChannels")] =
         flutter::EncodableValue(ProbePlatformChannelsWindows());
+    map[flutter::EncodableValue("temperature")] =
+        flutter::EncodableValue(ProbeTemperatureWindows());
     result->Success(flutter::EncodableValue(map));
   });
   probe_channel.release();

@@ -12,6 +12,7 @@ add_executable(${BINARY_NAME} WIN32
   "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/features/battery/platform/windows/battery_probe_windows.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/features/storage/platform/windows/storage_probe_windows.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/features/connectivity/platform/windows/connectivity_probe_windows.cpp"
+  "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/features/temperature/platform/windows/temperature_probe_windows.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/features/platform_channels/platform/windows/platform_channels_probe_windows.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/features/platform_channels/platform/windows/platform_channels_windows.cpp"
   "main.cpp"

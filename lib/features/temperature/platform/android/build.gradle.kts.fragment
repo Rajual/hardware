@@ -1,0 +1,6 @@
+// [FEATURE: temperature] android/app/build.gradle.kts -> android/app/CMakeLists.txt
+externalNativeBuild {
+    cmake {
+        path = file("CMakeLists.txt")
+    }
+}

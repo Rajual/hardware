@@ -1,6 +1,6 @@
 
 
-/// Los 21 componentes de hardware del menú principal.
+/// Los 22 componentes de hardware del menú principal.
 enum ComponentId {
   camera,
   biometrics,
@@ -23,6 +23,7 @@ enum ComponentId {
   platformChannels,
   ffi,
   platformViews,
+  temperature,
 }
 
 /// Convierte el nombre de un [ComponentId] (lowerCamelCase) a su identificador

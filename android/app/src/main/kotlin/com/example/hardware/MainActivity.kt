@@ -27,5 +27,8 @@ class MainActivity : FlutterFragmentActivity() {
 
         // [FEATURE: proximity] EventChannel `hardware/proximity` (TYPE_PROXIMITY + fusión óptica)
         ProximitySensorRegistrar.register(flutterEngine, applicationContext)
+
+        // [FEATURE: temperature] MethodChannel `hardware/temperature` (térmico + batería)
+        TemperatureRegistrar.register(flutterEngine, applicationContext)
     }
 }

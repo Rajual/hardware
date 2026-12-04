@@ -1,0 +1,6 @@
+{
+  "feature": "temperature",
+  "webApis": [
+    "PressureObserver"
+  ]
+}

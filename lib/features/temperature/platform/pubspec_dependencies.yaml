@@ -1,0 +1,2 @@
+# [FEATURE: temperature] Sin dependencias externas (usa dart:ffi y MethodChannel).
+dependencies: {}

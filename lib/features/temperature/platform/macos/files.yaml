@@ -1,0 +1,35 @@
+# Inventario completo de archivos para temperature en macos
+feature: temperature
+platform: macos
+platform_files:
+  - lib/features/temperature/platform/macos/Entitlements.fragment
+  - lib/features/temperature/platform/macos/Info.plist.fragment
+  - lib/features/temperature/platform/macos/MainFlutterWindow.fragment.swift
+  - lib/features/temperature/platform/macos/TemperatureProbe.swift
+  - lib/features/temperature/platform/macos/TemperatureRegistrar.swift
+shared_native_files:
+  - lib/features/temperature/platform/native/CMakeLists.txt
+  - lib/features/temperature/platform/native/temperature.c
+  - lib/features/temperature/platform/native/temperature.h
+  - lib/features/temperature/platform/native/temperature_ffi_io.dart
+dart_files:
+  - lib/features/temperature/data/real_temperature_service.dart
+  - lib/features/temperature/data/temperature_channel_datasource.dart
+  - lib/features/temperature/data/temperature_ffi_datasource.dart
+  - lib/features/temperature/data/temperature_native.dart
+  - lib/features/temperature/data/temperature_native_stub.dart
+  - lib/features/temperature/data/temperature_web_datasource.dart
+  - lib/features/temperature/domain/temperature_sample.dart
+  - lib/features/temperature/domain/temperature_service.dart
+  - lib/features/temperature/presentation/bloc/temperature_cubit.dart
+  - lib/features/temperature/presentation/bloc/temperature_state.dart
+  - lib/features/temperature/presentation/view/temperature_view.dart
+  - lib/features/temperature/temperature_feature.dart
+  - lib/features/temperature/theory/temperature_theory.dart
+runner_targets:
+  - macos/Runner/DebugProfile.entitlements
+  - macos/Runner/Info.plist
+  - macos/Runner/MainFlutterWindow.swift
+  - macos/Runner/Release.entitlements
+  - macos/Runner/TemperatureProbe.swift
+  - macos/Runner/TemperatureRegistrar.swift

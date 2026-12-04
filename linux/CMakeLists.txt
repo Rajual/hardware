@@ -78,6 +78,10 @@ include(flutter/generated_plugins.cmake)
 add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../lib/features/ffi/platform/native" "${CMAKE_BINARY_DIR}/fibonacci_ffi")
 list(APPEND PLUGIN_BUNDLED_LIBRARIES $<TARGET_FILE:fibonacci>)
 
+# [FEATURE: temperature] Módulo FFI de temperatura (libtemperature.so)
+add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../lib/features/temperature/platform/native" "${CMAKE_BINARY_DIR}/temperature_ffi")
+list(APPEND PLUGIN_BUNDLED_LIBRARIES $<TARGET_FILE:temperature>)
+
 
 # === Installation ===
 # By default, "installing" just makes a relocatable bundle in the build

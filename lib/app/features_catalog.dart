@@ -27,6 +27,7 @@ import '../features/platform_channels/platform_channels_feature.dart';
 import '../features/platform_views/platform_views_feature.dart';
 import '../features/proximity/proximity_feature.dart';
 import '../features/storage/storage_feature.dart';
+import '../features/temperature/temperature_feature.dart';
 
 /// Catálogo central de features de la aplicación.
 ///
@@ -55,6 +56,7 @@ final List<FeatureManifest> featuresCatalog = <FeatureManifest>[
   platformChannelsFeature,
   ffiFeature,
   platformViewsFeature,
+  temperatureFeature,
 ];
 
 /// Registra las dependencias de todos los features del catálogo en [locator].

@@ -1,6 +1,6 @@
 import 'dart:io';
 
-/// Valida la sincronización 1:1 entre los 21 features de `lib/features/*/platform/`
+/// Valida la sincronización 1:1 entre los 22 features de `lib/features/*/platform/`
 /// y los archivos raíz del repositorio para las 6 plataformas:
 /// 1. Esquema canónico de `platform/` (`android/`, `ios/`, `macos/`, `linux/`,
 ///    `windows/`, `web/` y `pubspec_dependencies.yaml`).
@@ -364,7 +364,7 @@ void main(List<String> args) {
   }
 
   stdout.writeln(
-    'OK: ${featureDirs.length}/21 features sincronizados 1:1 en las 6 plataformas '
+    'OK: ${featureDirs.length}/22 features sincronizados 1:1 en las 6 plataformas '
     '(Android, iOS, macOS, Linux, Windows, Web y pubspec.yaml).',
   );
   exit(0);

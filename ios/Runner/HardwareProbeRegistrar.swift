@@ -39,6 +39,7 @@ enum HardwareProbeRegistrar {
       "platformChannels": PlatformChannelsProbe.probe(),
       "ffi": FfiProbe.probe(),
       "platformViews": PlatformViewsProbe.probe(),
+      "temperature": TemperatureProbe.probe(),
     ]
   }
 }

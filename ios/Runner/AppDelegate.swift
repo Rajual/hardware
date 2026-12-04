@@ -16,6 +16,8 @@ import UIKit
       NativeViewRegistrar.register(with: registrar)
       // [CORE] Sonda de disponibilidad física de hardware en iOS
       HardwareProbeRegistrar.register(with: registrar.messenger())
+      // [FEATURE: temperature] MethodChannel `hardware/temperature`
+      TemperatureRegistrar.register(with: registrar.messenger())
     }
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }

@@ -20,7 +20,8 @@
     "inputPeripherals",
     "platformChannels",
     "ffi",
-    "platformViews"
+    "platformViews",
+    "temperature"
   ],
   "routes": {
     "camera": "/demo/camera",
@@ -43,7 +44,8 @@
     "inputPeripherals": "/demo/inputPeripherals",
     "platformChannels": "/demo/platformChannels",
     "ffi": "/demo/ffi",
-    "platformViews": "/demo/platformViews"
+    "platformViews": "/demo/platformViews",
+    "temperature": "/demo/temperature"
   },
   "supportMatrix": {
     "camera": {
@@ -213,6 +215,14 @@
       "macos": "available",
       "windows": "unsupported",
       "linux": "unsupported"
+    },
+    "temperature": {
+      "android": "available",
+      "ios": "available",
+      "macos": "available",
+      "linux": "available",
+      "windows": "available",
+      "web": "available"
     }
   }
 }

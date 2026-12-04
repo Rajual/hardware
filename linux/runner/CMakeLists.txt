@@ -15,6 +15,7 @@ add_executable(${BINARY_NAME}
   "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/features/camera/platform/linux/camera_probe_linux.cc"
   "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/features/connectivity/platform/linux/connectivity_probe_linux.cc"
   "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/features/storage/platform/linux/storage_probe_linux.cc"
+  "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/features/temperature/platform/linux/temperature_probe_linux.cc"
   "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/features/platform_channels/platform/linux/platform_channels_probe_linux.cc"
   "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/features/platform_channels/platform/linux/platform_channels_linux.cc"
   "${FLUTTER_MANAGED_DIR}/generated_plugin_registrant.cc"

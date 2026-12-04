@@ -80,11 +80,11 @@ void main() {
 
   group('SupportMatrix', () {
     test(
-      'tiene entrada para las 21 x 6 celdas, solo available/unsupported',
+      'tiene entrada para las 22 x 6 celdas, solo available/unsupported',
       () {
-        ft.expect(ComponentId.values.length, 21);
+        ft.expect(ComponentId.values.length, 22);
         ft.expect(AppPlatform.values.length, 6);
-        ft.expect(catalogAvailabilityMatrix.length, 21);
+        ft.expect(catalogAvailabilityMatrix.length, 22);
         for (final id in ComponentId.values) {
           ft.expect(catalogAvailabilityMatrix.containsKey(id), isTrue, reason: '$id');
           for (final platform in AppPlatform.values) {
@@ -104,7 +104,7 @@ void main() {
       },
     );
 
-    test('en Android los 21 componentes están disponibles', () {
+    test('en Android los 22 componentes están disponibles', () {
       for (final id in ComponentId.values) {
         ft.expect(
           catalogAvailabilityMatrix[id]![AppPlatform.android],

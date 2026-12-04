@@ -6,6 +6,7 @@
 #include "../../lib/features/connectivity/platform/linux/connectivity_probe_linux.h"
 #include "../../lib/features/platform_channels/platform/linux/platform_channels_probe_linux.h"
 #include "../../lib/features/storage/platform/linux/storage_probe_linux.h"
+#include "../../lib/features/temperature/platform/linux/temperature_probe_linux.h"
 
 namespace {
 
@@ -25,6 +26,7 @@ static void probe_method_call_cb(FlMethodChannel* channel,
   fl_value_set_string_take(result, "storage", ProbeStorageLinux());
   fl_value_set_string_take(
       result, "platformChannels", ProbePlatformChannelsLinux());
+  fl_value_set_string_take(result, "temperature", ProbeTemperatureLinux());
 
   fl_method_call_respond_success(method_call, result, nullptr);
 }

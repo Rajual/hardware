@@ -20,6 +20,7 @@ enum HardwareProbeRegistrar {
         "connectivity": ConnectivityProbe.probe(),
         "platformChannels": PlatformChannelsProbe.probe(),
         "platformViews": PlatformViewsProbe.probe(),
+        "temperature": TemperatureProbe.probe(),
       ])
     }
   }

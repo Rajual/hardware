@@ -40,6 +40,8 @@
 		BB16000000000000000014B0 /* PlatformChannelsProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB16000000000000000014A0 /* PlatformChannelsProbe.swift */; };
 		BB16000000000000000015B0 /* FfiProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB16000000000000000015A0 /* FfiProbe.swift */; };
 		BB16000000000000000016B0 /* PlatformViewsProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB16000000000000000016A0 /* PlatformViewsProbe.swift */; };
+		DD17000000000000000001B0 /* TemperatureRegistrar.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD17000000000000000001A0 /* TemperatureRegistrar.swift */; };
+		DD17000000000000000002B0 /* TemperatureProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD17000000000000000002A0 /* TemperatureProbe.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -107,6 +109,8 @@
 		BB16000000000000000014A0 /* PlatformChannelsProbe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PlatformChannelsProbe.swift; sourceTree = "<group>"; };
 		BB16000000000000000015A0 /* FfiProbe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FfiProbe.swift; sourceTree = "<group>"; };
 		BB16000000000000000016A0 /* PlatformViewsProbe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PlatformViewsProbe.swift; sourceTree = "<group>"; };
+		DD17000000000000000001A0 /* TemperatureRegistrar.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TemperatureRegistrar.swift; sourceTree = "<group>"; };
+		DD17000000000000000002A0 /* TemperatureProbe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TemperatureProbe.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -161,6 +165,8 @@
 		97C146F01CF9000F007C117D /* Runner */ = {
 			isa = PBXGroup;
 			children = (
+				DD17000000000000000001A0 /* TemperatureRegistrar.swift */,
+				DD17000000000000000002A0 /* TemperatureProbe.swift */,
 				BB16000000000000000001A0 /* HardwareProbeRegistrar.swift */,
 				BB16000000000000000002A0 /* BiometricsProbe.swift */,
 				BB16000000000000000003A0 /* AccelerometerProbe.swift */,
@@ -346,6 +352,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DD17000000000000000001B0 /* TemperatureRegistrar.swift in Sources */,
+				DD17000000000000000002B0 /* TemperatureProbe.swift in Sources */,
 				BB16000000000000000001B0 /* HardwareProbeRegistrar.swift in Sources */,
 				BB16000000000000000002B0 /* BiometricsProbe.swift in Sources */,
 				BB16000000000000000003B0 /* AccelerometerProbe.swift in Sources */,

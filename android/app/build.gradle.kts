@@ -30,10 +30,10 @@ android {
         versionName = flutter.versionName
     }
 
-    // [FEATURE: ffi] Módulo nativo C de Fibonacci, compilado como libfibonacci.so
+    // [FEATURE: ffi] + [FEATURE: temperature] Módulos nativos C (libfibonacci.so, libtemperature.so)
     externalNativeBuild {
         cmake {
-            path = file("../../lib/features/ffi/platform/native/CMakeLists.txt")
+            path = file("CMakeLists.txt")
         }
     }
     buildTypes {

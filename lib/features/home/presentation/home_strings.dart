@@ -70,6 +70,7 @@ const List<ComponentId> homeOrder = [
   ComponentId.platformChannels,
   ComponentId.ffi,
   ComponentId.platformViews,
+  ComponentId.temperature,
 ];
 
 /// Categoría de cada componente en el riel de filtros.
@@ -79,7 +80,8 @@ HomeCategory componentCategory(ComponentId id) => switch (id) {
   ComponentId.magnetometer ||
   ComponentId.barometer ||
   ComponentId.lightSensor ||
-  ComponentId.proximity => HomeCategory.sensors,
+  ComponentId.proximity ||
+  ComponentId.temperature => HomeCategory.sensors,
   ComponentId.gps ||
   ComponentId.connectivity ||
   ComponentId.ble ||
@@ -120,6 +122,7 @@ String componentCategoryEyebrow(ComponentId id) => switch (id) {
   ComponentId.platformChannels => 'PIGEON · DIRECT JNI',
   ComponentId.ffi => 'DART:FFI · FFIGEN C',
   ComponentId.platformViews => 'COMPOSICIÓN HÍBRIDA',
+  ComponentId.temperature => 'TÉRMICO · FFI + CANAL',
 };
 
 /// Subtítulo técnico conciso de 1 línea para cada tarjeta.
@@ -145,6 +148,7 @@ String componentSubtitle(ComponentId id) => switch (id) {
   ComponentId.platformChannels => 'MethodChannel, EventChannel y benchmark Direct JNI',
   ComponentId.ffi => 'Biblioteca C nativa con ffigen y modo Isolate.run',
   ComponentId.platformViews => 'AndroidView y UiKitView incrustados en Flutter',
+  ComponentId.temperature => 'Termómetro y estado térmico vía FFI + MethodChannel',
 };
 
 /// Nombre visible de cada componente.
@@ -170,6 +174,7 @@ String componentName(ComponentId id) => switch (id) {
   ComponentId.platformChannels => 'Platform Channels',
   ComponentId.ffi => 'FFI',
   ComponentId.platformViews => 'Platform Views',
+  ComponentId.temperature => 'Temperatura',
 };
 
 /// Icono de cada componente.
@@ -195,4 +200,5 @@ IconData componentIcon(ComponentId id) => switch (id) {
   ComponentId.platformChannels => Icons.swap_horiz,
   ComponentId.ffi => Icons.memory,
   ComponentId.platformViews => Icons.view_in_ar,
+  ComponentId.temperature => Icons.thermostat,
 };

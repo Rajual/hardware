@@ -1,0 +1,31 @@
+# Inventario completo de archivos para temperature en linux
+feature: temperature
+platform: linux
+platform_files:
+  - lib/features/temperature/platform/linux/CMakeLists.fragment.cmake
+  - lib/features/temperature/platform/linux/system_dependencies.yaml
+  - lib/features/temperature/platform/linux/temperature_probe_linux.cc
+  - lib/features/temperature/platform/linux/temperature_probe_linux.h
+shared_native_files:
+  - lib/features/temperature/platform/native/CMakeLists.txt
+  - lib/features/temperature/platform/native/temperature.c
+  - lib/features/temperature/platform/native/temperature.h
+  - lib/features/temperature/platform/native/temperature_ffi_io.dart
+dart_files:
+  - lib/features/temperature/data/real_temperature_service.dart
+  - lib/features/temperature/data/temperature_channel_datasource.dart
+  - lib/features/temperature/data/temperature_ffi_datasource.dart
+  - lib/features/temperature/data/temperature_native.dart
+  - lib/features/temperature/data/temperature_native_stub.dart
+  - lib/features/temperature/data/temperature_web_datasource.dart
+  - lib/features/temperature/domain/temperature_sample.dart
+  - lib/features/temperature/domain/temperature_service.dart
+  - lib/features/temperature/presentation/bloc/temperature_cubit.dart
+  - lib/features/temperature/presentation/bloc/temperature_state.dart
+  - lib/features/temperature/presentation/view/temperature_view.dart
+  - lib/features/temperature/temperature_feature.dart
+  - lib/features/temperature/theory/temperature_theory.dart
+runner_targets:
+  - linux/CMakeLists.txt
+  - linux/runner/CMakeLists.txt
+  - linux/runner/hardware_probes.cc
